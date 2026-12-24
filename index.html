@@ -637,6 +637,9 @@
   .btn-hero-start:disabled{opacity:.55; cursor:default; box-shadow:none}
   .hero-info{color:var(--muted); font-size:.9rem; line-height:1.55; margin:0 0 14px}
   .hero-info b{color:var(--ink)}
+  .hero-field.drive-wrap{align-items:stretch}
+  .hero-model-note{color:var(--muted); font-size:.88rem; line-height:1.5; margin:-2px 0 8px}
+  .hero-model-note b{color:var(--ink)}
   .hero-stage{position:relative; max-width:620px; margin:0 auto; border-radius:20px;
     overflow:hidden; border:1px solid #0f0903; background:#170e05;
     box-shadow:var(--shadow-lg), inset 0 1px 0 rgba(255,240,210,.12);
@@ -1122,7 +1125,7 @@
     <div class="section-head">
       <div class="titles">
         <h2 id="heroGameTitle">Senara Hero</h2>
-        <p class="note">Game ritme lima jalur dari katalog yang sama, lengkap dengan musiknya: <b>band pengiring Senara</b> (drum, bass, dan gitar mengikuti chord serta energi tiap bagian lagu) atau <b>file lagu dari HP-mu sendiri</b>. Pilih part-nya: <b>Melodi</b> memainkan garis vokal/lead lagunya — nada rendah di jalur kiri, nada tinggi di jalur kanan — atau <b>Ritme/Chord</b> memainkan pola genjreng/petikan chord-nya. Pukulanmu jadi lead-nya.</p>
+        <p class="note">Game ritme lima jalur dari katalog yang sama, lengkap dengan musiknya: <b>band pengiring Senara</b> (drum, bass, dan gitar mengikuti chord serta energi tiap bagian lagu) atau <b>file lagu dari HP-mu sendiri</b>. Pilih part-nya: <b>Melodi</b> memainkan garis vokal/lead lagunya — nada rendah di jalur kiri, nada tinggi di jalur kanan — atau <b>Ritme/Chord</b> memainkan pola genjreng/petikan chord-nya. Pukulanmu jadi lead-nya. Bunyi lead dan gitar band-nya mengikuti <b>model gitar pilihanmu</b> — Akustik, Strat, atau Tele lengkap dengan Clean/Crunch-nya, dipilih langsung di bawah ini.</p>
       </div>
       <span class="count-badge">53 lagu · 2 part · 3 kesulitan</span>
     </div>
@@ -1149,8 +1152,22 @@
           <button type="button" data-mode="file" aria-pressed="false">File laguku</button>
         </div>
       </div>
+      <div class="hero-field"><span>Gitar</span>
+        <div class="hero-diff" role="group" aria-label="Model gitar Senara Hero">
+          <button type="button" data-model="akustik" aria-pressed="true">Akustik</button>
+          <button type="button" data-model="strat" aria-pressed="false">Strat</button>
+          <button type="button" data-model="tele" aria-pressed="false">Tele</button>
+        </div>
+      </div>
+      <div class="hero-field drive-wrap" hidden><span>Drive</span>
+        <div class="hero-diff" role="group" aria-label="Drive gitar listrik Senara Hero">
+          <button type="button" data-drive="clean" aria-pressed="true">Clean</button>
+          <button type="button" data-drive="crunch" aria-pressed="false">Crunch</button>
+        </div>
+      </div>
       <button type="button" class="btn-hero-start" id="heroStart">▶ Mulai main</button>
     </div>
+    <p class="hero-model-note" id="heroModelNote" aria-live="polite"></p>
     <p class="hero-info" id="heroInfo"></p>
     <div class="hero-file-panel" id="heroFilePanel" hidden>
       <h3>Pakai file lagu sendiri</h3>
@@ -1251,7 +1268,7 @@
       <div class="guide-item"><span class="guide-num" aria-hidden="true">6</span><div><h3>Sumber chord &amp; kunci asli</h3><p>Semua 53 lagu punya tautan tab <b>Ultimate Guitar</b> versi original di bawah urutan chord-nya, dan progresinya mengikuti tab tersebut. Bila isi tab tidak terbaca penuh dari luar, progresi dicocokkan dengan aransemen yang sama dari sumber chord publik dan capo disimpulkan dari bentuk chord serta kunci asli rekaman — jadi tidak semua capo terverifikasi langsung dari header tab UG. Pola genjreng/petikan ditandai <b>hasil riset tab/tutorial</b> bila tab-nya memang memuat cara memainkannya (mis. intro Menghapus Jejakmu, Rumah Ke Rumah, Desember, Sebelah Mata, arpeggio Street Spirit dan Let Down, genjreng Wonderwall), dan <b>pendekatan karakter</b> bila Ultimate Guitar tidak mencantumkan pola genjreng — yang terakhir meniru rasa rekamannya, bukan transkripsi persis. Bila tab memakai capo (misalnya Kata Mereka capo 2 bentuk G, Berjalan Lebih Jauh capo 3 bentuk A, Best Friend capo 2 bentuk E, Television capo 5 bentuk C, Hannah Montana capo 3 bentuk D, Wonderwall capo 2 bentuk Em7, No Surprises bentuk D capo 3 sebagai alternatif tab-nya), Senara membuka lagu itu <b>dengan capo tersebut terpasang</b>: yang ditampilkan besar adalah bentuk chord tab-nya, sedangkan yang berbunyi tetap nada asli rekaman. Khusus <b>Lautan Bunga Warna Terang</b>: chord-nya dari tab Ultimate Guitar tanpa capo (kunci asli F#m), dan capo fret 2 bentuk Cmaj7–B7–Am7 yang terpasang saat lagu dibuka berasal dari tutorial akustiknya, bukan dari tab UG. Tempo bertanda <b>± / estimasi</b> berarti sumber publiknya berbeda-beda — geser slider-nya hingga nyaman di suaramu.</p></div></div>
       <div class="guide-item"><span class="guide-num" aria-hidden="true">7</span><div><h3>Bagian Naif di Kisah Sedih Kontemporer</h3><p>Chorus lagu ini menyisipkan interpolasi <b>“Air dan Api”</b> dari Naif. Perhatikan chord-nya: <b>B mayor</b>, bukan Bm — di situlah letak fals-nya bila tertukar.</p></div></div>
       <div class="guide-item"><span class="guide-num" aria-hidden="true">8</span><div><h3>Capo: bentuk vs bunyi</h3><p>Kontrol <b>Capo</b> di panel gitar (fret 0–7, slider atau tombol −/+) bekerja seperti capo beneran. Lagu tetap berbunyi di kunci aslinya, tetapi <b>bentuk chord yang ditampilkan turun sesuai fret capo</b> — contohnya No Surprises berbunyi F, dengan capo 3 bentuknya D, Bbm menjadi Gm, Gm menjadi Em, C menjadi A, Bb menjadi G. Panel gitar, chip urutan chord, bar lirik, dan pad chord semuanya menampilkan <b>Bentuk · Bunyi</b>, dan garis hitam di senar menunjukkan posisi caponya. Setiap lagu membuka dengan <b>capo rekomendasi tab-nya</b> (Wonderwall 2, Television 5, Hannah Montana 3, lagu tanpa capo di tab-nya membuka di 0); tombol <b>Capo asli lagu</b> mengembalikan ke rekomendasi itu, <b>Reset</b> melepas capo. Bentuk yang paling enak dipencet biasanya yang chord-nya terbuka (C, G, D, A, E, Am, Em) — coba geser caponya sampai bentuknya ramah di jari, bunyinya tidak akan fals.</p></div></div>
-      <div class="guide-item"><span class="guide-num" aria-hidden="true">9</span><div><h3>Senara Hero — part Melodi &amp; Ritme/Chord</h3><p>Di bagian <b>Senara Hero</b>, semua 53 lagu katalog bisa dimainkan sebagai game lima jalur lengkap dengan musiknya, dalam dua part. <b>Part Melodi</b>: nada yang jatuh mengikuti garis vokal/lead lagu — kontur dan ritme frasanya berubah per bagian (intro, verse, chorus, bridge, outro) — dan jalurnya dipetakan dari tinggi nada, rendah di kiri dan tinggi di kanan; pukulan yang kena membunyikan nada melodi itu sebagai lead di atas backing. Sepuluh lagu andalan (lima Dongker, Menghapus Jejakmu, Wonderwall, No Surprises, Creep, Let Down) chart-nya diriset sampai level tab dan ditandai <b>Chart: riset tab</b> di atas arena: chord per bagian persis tab-nya, pola ritme khasnya (genjrengan sinkop Wonderwall, arpeggio Creep + hentakan senar mati sebelum chorus, motif 5 nada Let Down yang berputar melawan 4/4, F 6 ketuk + Bbm 2 ketuk No Surprises, D-D-U-U-D-U Disarankan di Bandung, power-chord break Lautan), dan garis melodi per bagian dari tab/letter-notes publik — untuk Dongker, yang tab publiknya hanya memuat chord, garis vokalnya mengikuti penempatan chord &amp; frasa liriknya. Lagu lain ditandai <b>Melodi: riset tab</b> atau <b>Melodi: pendekatan</b>. Semuanya bukan transkripsi persis rekaman. <b>Part Ritme/Chord</b> memainkan pola genjreng/petikan chord-nya. Bunyi lead dan backing Hero mengikuti model gitar terpilih — akustik, Strat, atau Tele, lengkap dengan Clean/Crunch-nya. Musiknya <b>Band Senara</b> (drum, bass, gitar pengiring sintesis — verse lebih pelan, chorus lebih penuh) atau <b>File laguku</b> (file audio dari HP-mu, diputar lokal dan tersimpan hanya di perangkat ini per lagu — otomatis termuat lagi kunjungan berikutnya, tidak diunggah, tidak ikut ke perangkat lain, bisa dihapus lewat <b>Hapus file tersimpan</b>; selaraskan pakai <b>offset ± milidetik</b> atau <b>ketuk kalibrasi</b>, lagu bertanda terselaraskan offset-nya otomatis, jeda/ulang ikut mengendalikan file-nya) — keduanya jalan di kedua part. Ketuk jalur di HP atau tekan <b>D F G H J</b> (atau 1–5) di desktop tepat saat nada menyentuh garis pukul; <b>Santai</b> nadanya jarang dan jatuhnya pelan, <b>Ngebut</b> rapat dan cepat — di chart riset tab kerapatannya dari pola aslinya sendiri, bukan nada tambahan. Skor, combo, dan akurasi berjalan langsung, dan di akhir outro kamu dapat grade <b>S/A/B/C</b>.</p></div></div>
+      <div class="guide-item"><span class="guide-num" aria-hidden="true">9</span><div><h3>Senara Hero — part Melodi &amp; Ritme/Chord</h3><p>Di bagian <b>Senara Hero</b>, semua 53 lagu katalog bisa dimainkan sebagai game lima jalur lengkap dengan musiknya, dalam dua part. <b>Part Melodi</b>: nada yang jatuh mengikuti garis vokal/lead lagu — kontur dan ritme frasanya berubah per bagian (intro, verse, chorus, bridge, outro) — dan jalurnya dipetakan dari tinggi nada, rendah di kiri dan tinggi di kanan; pukulan yang kena membunyikan nada melodi itu sebagai lead di atas backing. Sepuluh lagu andalan (lima Dongker, Menghapus Jejakmu, Wonderwall, No Surprises, Creep, Let Down) chart-nya diriset sampai level tab dan ditandai <b>Chart: riset tab</b> di atas arena: chord per bagian persis tab-nya, pola ritme khasnya (genjrengan sinkop Wonderwall, arpeggio Creep + hentakan senar mati sebelum chorus, motif 5 nada Let Down yang berputar melawan 4/4, F 6 ketuk + Bbm 2 ketuk No Surprises, D-D-U-U-D-U Disarankan di Bandung, power-chord break Lautan), dan garis melodi per bagian dari tab/letter-notes publik — untuk Dongker, yang tab publiknya hanya memuat chord, garis vokalnya mengikuti penempatan chord &amp; frasa liriknya. Lagu lain ditandai <b>Melodi: riset tab</b> atau <b>Melodi: pendekatan</b>. Semuanya bukan transkripsi persis rekaman. <b>Part Ritme/Chord</b> memainkan pola genjreng/petikan chord-nya. Bunyi lead dan backing Hero mengikuti model gitar terpilih — akustik, Strat, atau Tele, lengkap dengan Clean/Crunch-nya — dan pemilihnya ada langsung di layar Hero, tersinkron dengan panel gitar. Musiknya <b>Band Senara</b> (drum, bass, gitar pengiring sintesis — verse lebih pelan, chorus lebih penuh) atau <b>File laguku</b> (file audio dari HP-mu, diputar lokal dan tersimpan hanya di perangkat ini per lagu — otomatis termuat lagi kunjungan berikutnya, tidak diunggah, tidak ikut ke perangkat lain, bisa dihapus lewat <b>Hapus file tersimpan</b>; selaraskan pakai <b>offset ± milidetik</b> atau <b>ketuk kalibrasi</b>, lagu bertanda terselaraskan offset-nya otomatis, jeda/ulang ikut mengendalikan file-nya) — keduanya jalan di kedua part. Ketuk jalur di HP atau tekan <b>D F G H J</b> (atau 1–5) di desktop tepat saat nada menyentuh garis pukul; <b>Santai</b> nadanya jarang dan jatuhnya pelan, <b>Ngebut</b> rapat dan cepat — di chart riset tab kerapatannya dari pola aslinya sendiri, bukan nada tambahan. Skor, combo, dan akurasi berjalan langsung, dan di akhir outro kamu dapat grade <b>S/A/B/C</b>.</p></div></div>
       <div class="guide-item"><span class="guide-num" aria-hidden="true">10</span><div><h3>Audio &amp; volume</h3><p>Gunakan <b>earphone atau speaker</b> agar bunyi senar terasa penuh; speaker HP saja cenderung tipis. Bila bunyi pecah saat genjreng keras, turunkan slider <b>Volume</b> di panel Semua chord — speaker kecil mudah jebol pada nada bass.</p></div></div>
       <div class="guide-item"><span class="guide-num" aria-hidden="true">11</span><div><h3>Gitar 3D</h3><p>Panel gitar membuka dengan gitar 3D dan tiga pilihan model: <b>Akustik</b> (bodi kayu + soundhole), <b>Strat</b> (bodi solid double-cutaway, tiga single-coil, tremolo), dan <b>Tele</b> (single-cutaway, bridge plate, dua pickup) — pilihanmu tersimpan, dan bunyinya ikut model: akustik hangat beresonansi bodi, Strat clean bright, Tele lebih tajam, plus toggle <b>Clean/Crunch</b> untuk drive ringan gitar listriknya (limiter tetap menjaga tidak clipping). Semua model sama interaktifnya: <b>seret</b> untuk memutar (sudutnya dibatasi supaya tidak terbalik membingungkan), <b>cubit atau scroll</b> untuk zoom, tombol <b>− / +</b> dan <b>Reset sudut</b> di atasnya, dan <b>ketuk senar</b> di modelnya untuk memetik senar itu. Label senar <b>E–A–D–G–B–e</b> dan nomor fret tetap terbaca selagi diputar. <b>Titik oranye</b> di fretboard adalah posisi jari bentuk chord yang sedang berjalan — senar kosong ditandai cincin emas, senar yang tidak dipetik tanda × merah, dan chord barre digambar sebagai palang — sedangkan <b>capo</b> terlihat menempel melintang di fretnya dan ikut berpindah saat kamu menggeser kontrol capo. Senar yang berbunyi, termasuk saat lagu dimainkan otomatis, <b>bergetar dan menyala emas</b> sesuai senarnya. Kalau HP-mu terasa berat, ganti ke <b>Senar 2D</b> — tampilan senar lama tetap ada dan semua fitur berjalan sama.</p></div></div>
     </div>
@@ -2648,8 +2665,9 @@
      atau electricGain -> preGain -> waveshaper (crunch) -> tone
      stack -> hp. Keduanya bertemu di EQ/compressor/limiter yang
      sama, jadi drive sekeras apa pun tetap tidak clipping. */
-  var acousticGain=null, electricGain=null, ampPre=null, ampShaper=null,
-      ampOut=null, ampTone=null, ampPresence=null, ampLP=null;
+  var acousticGain=null, electricGain=null, ampComp=null, ampPre=null,
+      ampShaper=null, ampOut=null, ampTone=null, ampBite=null,
+      ampPresence=null, ampLP=null;
   var bufferCache={};
   var stringVoices=[null,null,null,null,null,null];
 
@@ -2691,25 +2709,27 @@
     var hp = actx.createBiquadFilter();
     hp.type="highpass"; hp.frequency.value=70; hp.Q.value=0.5;
 
-    // Resonansi body gitar akustik: udara di lubang suara ~105 Hz,
-    // papan atas ~196 Hz, mode body berikutnya ~392 Hz, plus dip
-    // kecil di 800 Hz biar nggak boxy. Ini yang bikin bunyinya penuh
-    // dan hangat, bukan senar kaleng di ruang hampa.
-    var bodyChain = hp;
+    hp.connect(shelf);
+
+    master = actx.createGain();
+    master.gain.value = masterGainFor($("volume").value);
+
+    // Jalur akustik: resonansi body gitar akustik — udara di lubang
+    // suara ~105 Hz, papan atas ~196 Hz, mode body berikutnya
+    // ~392 Hz, plus dip kecil di 800 Hz biar nggak boxy. Ini yang
+    // bikin akustiknya penuh dan hangat. PENTING: rantai body ini
+    // HANYA dilewati jalur akustik. Dulu gitar listrik dan band
+    // ikut lewat sini, jadi Strat/Tele pun tetap kedengaran kayu
+    // akustik; sekarang listrik langsung ke amp-nya sendiri.
+    acousticGain = actx.createGain();
+    master.connect(acousticGain);
+    var bodyChain = acousticGain;
     [[105,1.0,2.0],[196,1.15,2.5],[392,1.3,2.0],[800,0.9,-1.2]].forEach(function(cfg){
       var f = actx.createBiquadFilter();
       f.type="peaking"; f.frequency.value=cfg[0]; f.Q.value=cfg[1]; f.gain.value=cfg[2];
       bodyChain.connect(f); bodyChain = f;
     });
-    bodyChain.connect(shelf);
-
-    master = actx.createGain();
-    master.gain.value = masterGainFor($("volume").value);
-
-    // Jalur akustik: resonansi body di atas (hp -> body -> shelf).
-    acousticGain = actx.createGain();
-    master.connect(acousticGain);
-    acousticGain.connect(hp);
+    bodyChain.connect(hp);
 
     // Jalur listrik: pickup -> preamp -> saturasi -> tone stack amp
     // kecil. Strat: mid-scoop ringan + presence halus (quack
@@ -2718,27 +2738,38 @@
     // tanh; ampOut mengompensasi levelnya supaya tidak meledak.
     electricGain = actx.createGain();
     master.connect(electricGain);
+    // Kompresor amp: serangan pick dirapikan, ekor nada diangkat —
+    // sustain listrik yang "nyanyi" itu dari sini, bukan cuma senar.
+    ampComp = actx.createDynamicsCompressor();
+    ampComp.threshold.value=-26; ampComp.knee.value=18; ampComp.ratio.value=3;
+    ampComp.attack.value=0.003; ampComp.release.value=0.18;
+    var ampMakeup = actx.createGain(); ampMakeup.gain.value=1.35;
     ampPre = actx.createGain();
     ampShaper = actx.createWaveShaper();
     var curve = new Float32Array(1024);
     for(var ci=0;ci<1024;ci++){
       var cx = ci/512-1;
-      curve[ci] = Math.tanh(2.6*cx)/Math.tanh(2.6);
+      curve[ci] = Math.tanh(3.2*cx)/Math.tanh(3.2);
     }
     ampShaper.curve = curve;
     ampShaper.oversample = "2x";
     ampOut = actx.createGain();
     ampTone = actx.createBiquadFilter();      // scoop / body amp
     ampTone.type="peaking"; ampTone.frequency.value=420; ampTone.Q.value=0.7;
+    ampBite = actx.createBiquadFilter();      // gigitan pickup ~2,8 kHz
+    ampBite.type="peaking"; ampBite.frequency.value=2800; ampBite.Q.value=0.9;
     ampPresence = actx.createBiquadFilter();  // presence pickup
     ampPresence.type="highshelf"; ampPresence.frequency.value=3200;
     ampLP = actx.createBiquadFilter();        // speaker amp kecil
     ampLP.type="lowpass"; ampLP.Q.value=0.4;
-    electricGain.connect(ampPre);
+    electricGain.connect(ampComp);
+    ampComp.connect(ampMakeup);
+    ampMakeup.connect(ampPre);
     ampPre.connect(ampShaper);
     ampShaper.connect(ampOut);
     ampOut.connect(ampTone);
-    ampTone.connect(ampPresence);
+    ampTone.connect(ampBite);
+    ampBite.connect(ampPresence);
     ampPresence.connect(ampLP);
     ampLP.connect(hp);
     applyAmp(true);
@@ -2788,21 +2819,28 @@
     // Clean: preGain rendah, waveshaper hampir linear.
     // Crunch: didorong sampai saturasi ringan, output diturunkan
     // supaya levelnya setara clean (limiter tetap penjaga akhir).
-    ampPre.gain.setTargetAtTime(crunch ? 3.4 : 0.85, t, tc);
-    ampOut.gain.setTargetAtTime(crunch ? 0.42 : 0.92, t, tc);
+    // Kurva tanh kemiringan sinyal-kecilnya ~3,2x, jadi preGain
+    // clean kecil saja (hampir linear, cuma hangat tipis di puncak
+    // genjrengan); crunch didorong ~7x lipat sampai saturasi amp
+    // kecil beneran, ampOut menahan levelnya setara clean.
+    ampPre.gain.setTargetAtTime(crunch ? 2.3 : 0.34, t, tc);
+    ampOut.gain.setTargetAtTime(crunch ? 0.38 : 0.95, t, tc);
     if(guitarModel==="tele"){
-      ampTone.gain.setTargetAtTime(-1.2, t, tc);
-      ampPresence.gain.setTargetAtTime(4.2, t, tc);
-      ampLP.frequency.setTargetAtTime(crunch ? 6200 : 7600, t, tc);
-    } else { /* strat */
-      ampTone.gain.setTargetAtTime(-3.4, t, tc);
-      ampPresence.gain.setTargetAtTime(2.6, t, tc);
-      ampLP.frequency.setTargetAtTime(crunch ? 5600 : 6800, t, tc);
+      // Tele: bridge pickup nempel plate — twang tajam, bite maju.
+      ampTone.gain.setTargetAtTime(-1.8, t, tc);
+      ampBite.gain.setTargetAtTime(crunch ? 2.6 : 3.6, t, tc);
+      ampPresence.gain.setTargetAtTime(6.0, t, tc);
+      ampLP.frequency.setTargetAtTime(crunch ? 6000 : 8400, t, tc);
+    } else { /* strat: mid-scoop + quack terang */
+      ampTone.gain.setTargetAtTime(-4.5, t, tc);
+      ampBite.gain.setTargetAtTime(crunch ? 1.6 : 2.4, t, tc);
+      ampPresence.gain.setTargetAtTime(4.0, t, tc);
+      ampLP.frequency.setTargetAtTime(crunch ? 5400 : 7400, t, tc);
     }
     if(shelf) shelf.gain.setTargetAtTime(
-      elec ? 0.4 : (tone==="nylon" ? -2 : -1.5), t, tc);
+      elec ? 0.8 : (tone==="nylon" ? -2 : -1.5), t, tc);
     if(wetGain) wetGain.gain.setTargetAtTime(
-      elec ? (crunch ? 0.05 : 0.075) : 0.11, t, tc);
+      elec ? (crunch ? 0.04 : 0.06) : 0.11, t, tc);
   }
   function makeImpulse(dur, decay){
     var rate=actx.sampleRate, len=Math.floor(rate*dur);
@@ -2844,13 +2882,13 @@
     // Listrik: senar solid-body sustain lebih panjang dan harmonik
     // tinggi meluruh lebih lambat (b kecil) — pickup menangkap
     // senar apa adanya, tanpa penyerapan body akustik.
-    var b = elec ? 0.045 : (steel ? 0.08 : 0.16);
-    var t60 = elec ? Math.max(3.6, Math.min(7.5, 6.8*Math.pow(110/freq,0.28)))
+    var b = elec ? 0.032 : (steel ? 0.08 : 0.16);
+    var t60 = elec ? Math.max(4.2, Math.min(8.5, 7.6*Math.pow(110/freq,0.28)))
                     : steel ? Math.max(2.9, Math.min(6.0, 5.6*Math.pow(110/freq,0.28)))
                     : Math.max(1.9, Math.min(3.8, 3.6*Math.pow(110/freq,0.28)));
     var hMag = Math.abs(1-4*b*Math.pow(Math.sin(Math.PI*freq/rate),2));
     var damp = Math.min(0.9995, Math.exp(-6.908/(freq*t60))/hMag);
-    var dur = Math.max(1.8, Math.min(3.8, t60*0.8));
+    var dur = Math.max(1.8, Math.min(elec ? 4.4 : 3.8, t60*0.8));
     var len = Math.floor(rate*dur);
     var buf = actx.createBuffer(1,len,rate);
     var d = buf.getChannelData(0);
@@ -2859,17 +2897,22 @@
     // Deret harmonik excitation. Listrik dipetik lebih dekat
     // bridge (beta kecil) dan harmoniknya lebih rata: Strat
     // terang berdenting, Tele lebih tipis dan tajam lagi.
-    var beta = (elec ? (guitarModel==="tele" ? 0.085 : 0.105) : 0.13)
+    var beta = (elec ? (guitarModel==="tele" ? 0.07 : 0.09) : 0.13)
       + 0.02*(((midi*7)%5)/4);
-    var p = elec ? (guitarModel==="tele" ? 0.34 : 0.42)
+    var p = elec ? (guitarModel==="tele" ? 0.26 : 0.33)
                  : (steel ? 0.55 : 0.80);
     var kMax = Math.max(2, Math.floor(
-      (elec ? (guitarModel==="tele" ? 11000 : 9500)
+      (elec ? (guitarModel==="tele" ? 13000 : 11000)
             : (steel?8000:6000))/freq));
+    // Posisi pickup menyaring harmonik kayak comb: Strat (pickup
+    // tengah) quack-nya dari sini, Tele bridge pickup lebih dekat
+    // bridge jadi comb-nya lebih tinggi dan twang-nya lebih tajam.
+    var pickupPos = guitarModel==="tele" ? 0.16 : 0.24;
     var exc = new Float32Array(N);
     for(k=1;k<=kMax;k++){
       var notch = 0.35 + 0.65*Math.abs(Math.sin(Math.PI*k*beta));
       var amp = Math.pow(1/k,p)*notch;
+      if(elec) amp *= 0.45 + 0.55*Math.abs(Math.sin(Math.PI*k*pickupPos));
       var w = 2*Math.PI*k/N, ph = Math.random()*2*Math.PI;
       for(i=0;i<N;i++) exc[i] += amp*Math.sin(w*i+ph);
     }
@@ -2881,7 +2924,7 @@
     // di sambungan perioda, levelnya relatif terhadap harmoniknya.
     var noise = new Float32Array(N);
     for(i=0;i<N;i++) noise[i] = Math.random()*2-1;
-    var alpha = elec ? 0.85 : (steel ? 0.75 : 0.45);
+    var alpha = elec ? 0.9 : (steel ? 0.75 : 0.45);
     for(var pass=0;pass<2;pass++){
       var prev = noise[N-1];
       for(i=0;i<N;i++){ prev = prev*(1-alpha)+noise[i]*alpha; noise[i]=prev; }
@@ -2889,7 +2932,7 @@
     var nrms=0;
     for(i=0;i<N;i++) nrms += noise[i]*noise[i];
     nrms = Math.sqrt(nrms/N);
-    var nScale = (elec?0.38:(steel?0.55:0.30))*rms/Math.max(nrms,1e-9);
+    var nScale = (elec?0.30:(steel?0.55:0.30))*rms/Math.max(nrms,1e-9);
 
     var peak=0; rms=0;
     for(i=0;i<N;i++){
@@ -2991,11 +3034,12 @@
       ps.playbackRate.value = 0.9+Math.random()*0.25;
       var bp = actx.createBiquadFilter();
       bp.type="bandpass"; bp.Q.value=0.7;
-      bp.frequency.value = isElectric() ? 3400
+      bp.frequency.value = isElectric()
+        ? (guitarModel==="tele" ? 4600 : 3800)
         : (tone==="nylon" ? 1500 : 2600);
       var pg = actx.createGain();
       pg.gain.setValueAtTime(
-        (isElectric() ? 0.035 : (tone==="nylon"?0.03:0.045))*vel, t);
+        (isElectric() ? 0.045 : (tone==="nylon"?0.03:0.045))*vel, t);
       pg.gain.exponentialRampToValueAtTime(0.0001, t+0.03);
       ps.connect(bp); bp.connect(pg); pg.connect(master);
       ps.start(t); ps.stop(t+0.05);
@@ -4102,7 +4146,17 @@
         b.setAttribute("aria-pressed",
           b.getAttribute("data-drive")===driveMode ? "true" : "false");
       });
-    var dw=$("driveWrap"); if(dw) dw.hidden=!isElectric();
+    Array.prototype.forEach.call(
+      document.querySelectorAll(".drive-wrap"), function(dw){
+        dw.hidden=!isElectric();
+      });
+    var hmn=$("heroModelNote");
+    if(hmn) hmn.innerHTML = isElectric()
+      ? "Bunyi Senara Hero: <b>"+MODEL_INFO[guitarModel].name+" "+
+        (driveMode==="crunch" ? "Crunch" : "Clean")+"</b> — lead pukulanmu "+
+        "dan gitar band pengiringnya lewat amp listrik, bukan akustik."
+      : "Bunyi Senara Hero: <b>Akustik</b> — lead dan gitar band-nya "+
+        "akustik hangat. Mau listrik? Pilih <b>Strat</b> atau <b>Tele</b> di atas.";
     var tw=$("toneWrap"); if(tw) tw.hidden=isElectric();
     var note=$("modelNote");
     if(note) note.innerHTML=MODEL_INFO[guitarModel].note;
@@ -5369,7 +5423,8 @@
       var leadVel=(hero.mode==="file" ? 0.92 : 1.08)*(perfect?1:0.92);
       pluckMidi(note.string, note.midi+transpose, leadVel,
         actx.currentTime+0.005);
-      pluckMidi(note.string, note.midi+12+transpose, 0.20*leadVel,
+      pluckMidi(note.string, note.midi+12+transpose,
+        (isElectric() ? 0.28 : 0.20)*leadVel,
         actx.currentTime+0.005, {voice:50+note.lane});
       return;
     }
