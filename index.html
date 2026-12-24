@@ -4505,7 +4505,10 @@
   function heroMelodyLabel(song){
     if(typeof HERO_DEMO!=="undefined" && HERO_DEMO[song.id])
       return "Melodi: riset tab";
-    return "Melodi: pendekatan chord";
+    var mel=heroMelodyFor(song);
+    if(mel && mel.k==="tab")
+      return "Melodi: intro riff riset tab, vokal pendekatan frasa";
+    return "Melodi: pendekatan frasa vokal";
   }
   /* Derajat tangga nada -> MIDI. Satu-satunya pemakai token
      derajat di demo set adalah Creep (tonika G): penempatan
@@ -4596,148 +4599,291 @@
      nada terakhirnya jadi nada panjang (hold). Motif per
      bagian konsisten (benih dari id lagu + jenis bagian),
      chorus registernya lebih tinggi dari verse. */
+
+  /* ============================================================
+     Profil Senara Hero per lagu di luar demo set (43 lagu).
+     Audit 24 Des 2026: sebelumnya lagu-lagu ini memakai satu
+     resep generik — tonika pria 45-52 (melodi kerendahan
+     seoktaf dari vokal Ariel/Once/Liam/Thom), pad sintesis
+     menyala di semua chorus, drum pop yang sama buat balada
+     folk/piano, dan frasa per lagu di HERO_MELODY tidak
+     pernah dipakai (melodinya jalan acak nada chord).
+     Profil ini memperlakukan tiap lagu seperti demo set:
+     lo/hi = wilayah vokal artisnya di lagu ini (MIDI),
+     v/c = gaya band verse/chorus mengikuti karakter
+     rekaman, g = gain drum/bass, cap = batas energi,
+     pad = 2 hanya bila rekaman aslinya memang ada
+     keys/pad/strings di chorus (0 = tanpa pad sintesis),
+     intro = bunyi bagian intro (riff lead / fingerpick /
+     piano / vokal), dens = kepadatan frasa vokal
+     (sparse balada, talky folk/rap-ish, anthem chorus).
+     Garis vokalnya tetap pendekatan frasa + nada chord —
+     ditandai jujur di info lagu, bukan transkripsi persis.
+     ============================================================ */
+  var HERO_PROFILE = {
+    "noah-separuh-aku":{lo:57,hi:71,v:"soft",c:"rock",g:0.85,cap:1,pad:2,intro:"finger",dens:"anthem",note:"Ariel tenor; verse Bm ditahan, chorus modulasi B mayor dibuka penuh dengan strings"},
+    "noah-walau-habis-terang":{lo:57,hi:70,v:"pop",c:"pop",g:0.85,cap:0.98,pad:0,intro:"finger",dens:"",note:"pop rock terang, band gitar penuh tanpa pad"},
+    "noah-yang-terdalam":{lo:55,hi:69,v:"brush",c:"soft",g:0.5,cap:0.82,pad:0,intro:"finger",dens:"sparse",note:"balada sparse, drum brush pelan, gitar petik di depan"},
+    "noah-semua-tentang-kita":{lo:55,hi:68,v:"brush",c:"soft",g:0.55,cap:0.84,pad:0,intro:"finger",dens:"sparse",note:"fingerstyle let-ring, band sangat pelan"},
+    "dewa-kangen":{lo:57,hi:71,v:"soft",c:"pop",g:0.6,cap:0.9,pad:2,intro:"finger",dens:"sparse",note:"balada keys Dewa; intro fingerpick, pad keys tipis di chorus saja"},
+    "dewa-pupus":{lo:57,hi:72,v:"soft",c:"pop",g:0.6,cap:0.9,pad:2,intro:"finger",dens:"sparse",note:"Once naik tinggi di chorus; arpeggio ala piano, keys tipis di chorus"},
+    "dewa-risalah-hati":{lo:57,hi:71,v:"soft",c:"pop",g:0.65,cap:0.92,pad:2,intro:"finger",dens:"",note:"balada keys, chorus membuka, solo bridge riff gitar"},
+    "dewa-separuh-nafas":{lo:57,hi:71,v:"rock",c:"rock",g:0.9,cap:1,pad:0,intro:"riff",dens:"anthem",note:"paling ngegas di folder Dewa, band rock penuh tanpa pad"},
+    "dewa-roman-picisan":{lo:57,hi:72,v:"soft",c:"pop",g:0.6,cap:0.9,pad:2,intro:"riff",dens:"sparse",note:"intro lead gitar dari tab, badan lagu balada keys pelan"},
+    "bernadya-satu-bulan":{lo:55,hi:70,v:"soft",c:"pop",g:0.55,cap:0.88,pad:2,intro:"finger",dens:"",note:"vokal perempuan lembut; petikan verse, synth/piano tipis di chorus"},
+    "bernadya-untungnya":{lo:55,hi:69,v:"brush",c:"soft",g:0.5,cap:0.85,pad:2,intro:"finger",dens:"sparse",note:"reflektif pelan, drum brush, keys sangat tipis di chorus"},
+    "bernadya-kata-mereka":{lo:55,hi:70,v:"soft",c:"pop",g:0.55,cap:0.88,pad:2,intro:"vocal",dens:"",note:"balada perempuan, mulai langsung vokal, keys tipis di chorus"},
+    "hindia-evaluasi":{lo:53,hi:67,v:"pop",c:"pop",g:0.8,cap:0.95,pad:2,intro:"vocal",dens:"talky",note:"Baskara talky berulang, synth pop di chorus"},
+    "hindia-secukupnya":{lo:53,hi:66,v:"soft",c:"pop",g:0.6,cap:0.9,pad:2,intro:"finger",dens:"sparse",note:"verse sparse sendu, chorus membuka dengan synth tipis"},
+    "hindia-rumah-ke-rumah":{lo:53,hi:67,v:"brush",c:"soft",g:0.55,cap:0.85,pad:0,intro:"finger",dens:"",note:"fingerpicking Eadd9 dari tab, band pelan tanpa pad"},
+    "feast-nina":{lo:53,hi:66,v:"soft",c:"pop",g:0.6,cap:0.9,pad:2,intro:"finger",dens:"sparse",note:"intro fingerpicked, piano/strings tipis di chorus"},
+    "feast-tarot":{lo:53,hi:69,v:"rock",c:"rock",g:0.85,cap:1,pad:2,intro:"riff",dens:"",note:"verse palm mute tegang, chorus rock dengan synth"},
+    "feast-peradaban":{lo:55,hi:70,v:"rock",c:"rock",g:0.9,cap:1,pad:0,intro:"riff",dens:"anthem",note:"chant anthem, band rock penuh tanpa pad"},
+    "jason-lagunya-begini":{lo:50,hi:64,v:"brush",c:"soft",g:0.45,cap:0.8,pad:0,intro:"finger",dens:"talky",note:"folk talky Jason Ranti, register pria rendah, drum brush saja"},
+    "jason-variasi-pink":{lo:50,hi:63,v:"lullaby",c:"brush",g:0.4,cap:0.75,pad:0,intro:"finger",dens:"sparse",note:"maj7 melayang sangat pelan, nyaris tanpa drum"},
+    "jason-sekilas-info":{lo:50,hi:65,v:"brush",c:"soft",g:0.55,cap:0.88,pad:0,intro:"vocal",dens:"talky",note:"folk upbeat talky, hook langsung vokal"},
+    "banda-sampai-jadi-debu":{lo:55,hi:69,v:"lullaby",c:"brush",g:0.45,cap:0.8,pad:0,intro:"finger",dens:"sparse",note:"vokal perempuan hangat Banda Neira, fingerpick intro, drum nyaris tak terdengar"},
+    "banda-yang-patah":{lo:55,hi:69,v:"brush",c:"soft",g:0.5,cap:0.82,pad:0,intro:"finger",dens:"sparse",note:"folk pelan, verse jatuh rendah chorus tumbuh naik"},
+    "banda-berjalan-lebih-jauh":{lo:55,hi:70,v:"brush",c:"soft",g:0.55,cap:0.88,pad:0,intro:"finger",dens:"",note:"folk berjalan, band ringan tanpa pad"},
+    "erk-desember":{lo:55,hi:68,v:"brush",c:"soft",g:0.5,cap:0.82,pad:0,intro:"finger",dens:"sparse",note:"fingerpick let-ring dari tab, band pelan"},
+    "erk-sebelah-mata":{lo:55,hi:69,v:"pop",c:"rock",g:0.85,cap:1,pad:0,intro:"riff",dens:"",note:"riff arpeggio intro, chorus rock dibuka"},
+    "erk-di-udara":{lo:55,hi:69,v:"soft",c:"rock",g:0.8,cap:1,pad:0,intro:"finger",dens:"",note:"verse tegang sparse, chorus downstroke tegas"},
+    "rex-sunflower":{lo:55,hi:69,v:"soft",c:"soft",g:0.55,cap:0.85,pad:2,intro:"finger",dens:"",note:"jazz maj7 lembut, keys tipis di chorus, tanpa drum keras"},
+    "rex-loving-is-easy":{lo:55,hi:69,v:"pop",c:"pop",g:0.75,cap:0.92,pad:2,intro:"vocal",dens:"",note:"groove funk santai, keys/horn tipis di chorus"},
+    "rex-pluto-projector":{lo:55,hi:68,v:"lullaby",c:"soft",g:0.45,cap:0.8,pad:2,intro:"finger",dens:"sparse",note:"sparse dengan strings, drum sangat pelan"},
+    "rex-television":{lo:55,hi:69,v:"pop",c:"rock",g:0.85,cap:1,pad:0,intro:"riff",dens:"talky",note:"verse ngebut berulang, band pop-rock penuh"},
+    "rex-corduroy-dreams":{lo:55,hi:68,v:"brush",c:"soft",g:0.5,cap:0.82,pad:0,intro:"finger",dens:"sparse",note:"maj7 lembut, outro siulan dimainkan lead pelan",outroInstr:"riff"},
+    "rex-best-friend":{lo:55,hi:69,v:"pop",c:"pop",g:0.8,cap:0.95,pad:0,intro:"vocal",dens:"talky",note:"pop cepat berulang, band penuh tanpa pad"},
+    "rex-hannah-montana":{lo:55,hi:68,v:"soft",c:"soft",g:0.55,cap:0.85,pad:2,intro:"finger",dens:"",note:"kalem menurun, synth lembut tipis di chorus"},
+    "radiohead-karma-police":{lo:53,hi:69,v:"soft",c:"pop",g:0.6,cap:0.9,pad:2,intro:"piano",dens:"",note:"piano-led; intro piano, Thom rendah verse naik di chorus"},
+    "radiohead-fake-plastic-trees":{lo:50,hi:67,v:"lullaby",c:"soft",g:0.45,cap:0.85,pad:0,intro:"finger",dens:"sparse",note:"verse bernapas sangat rendah, band baru masuk pelan, tanpa pad"},
+    "radiohead-high-and-dry":{lo:55,hi:69,v:"pop",c:"pop",g:0.85,cap:0.98,pad:0,intro:"riff",dens:"",note:"riff oktav intro dari tab, band gitar pop-rock"},
+    "radiohead-street-spirit":{lo:53,hi:67,v:"soft",c:"soft",g:0.55,cap:0.85,pad:0,intro:"finger",dens:"sparse",note:"arpeggio Am menurun terus, drum pelan, tanpa pad"},
+    "oasis-dont-look-back":{lo:55,hi:70,v:"soft",c:"pop",g:0.8,cap:1,pad:2,intro:"piano",dens:"anthem",note:"intro piano Noel, chorus sing-along dengan strings tipis"},
+    "oasis-champagne-supernova":{lo:53,hi:69,v:"soft",c:"pop",g:0.65,cap:0.95,pad:2,intro:"finger",dens:"sparse",note:"verse sparse melayang, chorus supernova membuka, mellotron tipis"},
+    "oasis-live-forever":{lo:57,hi:72,v:"pop",c:"rock",g:0.9,cap:1,pad:2,intro:"riff",dens:"anthem",note:"Liam naik tinggi, band rock penuh, strings tipis di chorus"},
+    "oasis-slide-away":{lo:57,hi:72,v:"soft",c:"pop",g:0.75,cap:1,pad:2,intro:"finger",dens:"anthem",note:"intro arpeggio dari tab, chorus Liam meledak tinggi"},
+    "oasis-half-the-world-away":{lo:53,hi:67,v:"brush",c:"soft",g:0.6,cap:0.9,pad:0,intro:"finger",dens:"",note:"Noel akustik santai, drum brush, tanpa pad"}
+  };
+  function heroProfileFor(song){ return HERO_PROFILE[song.id] || null; }
+  function heroProfileBandStyle(prof, kind){
+    if(!prof) return null;
+    if(kind==="chorus"||kind==="bridge"||kind==="pre") return prof.c;
+    if(kind==="outro")
+      return (prof.v==="rock"||prof.v==="pop") ? "soft" : prof.v;
+    return prof.v;
+  }
+  function heroMidiName(midi){
+    return HERO_NOTE_NAMES[((midi%12)+12)%12]+(Math.floor(midi/12)-1);
+  }
+
   function heroBuildMelodyNotes(song, bars, diff, eighth){
     var mel=heroMelodyFor(song);
     var notes=[];
     if(!mel) return notes;
-    var seed=0;
-    for(var ci=0;ci<song.id.length;ci++)
-      seed=(seed*31+song.id.charCodeAt(ci))%9973;
-    function rnd(n){ seed=(seed*1103515245+12345)%2147483648;
-      return seed%n; }
-    /* Register vokal, bukan lead gitar: tonika pria di MIDI
-       45–52 (garis verse sekitar 52–59, puncak chorus ±64),
-       perempuan seperlima lebih tinggi (verse ±57–64, puncak
-       ±69). Dulu tonikanya 57–65 sehingga melodinya jalan
-       seoktaf di atas vokal aslinya. */
+    var prof=heroProfileFor(song);
     var female=heroVocalType(song)==="female";
-    var tonicBase=(female?50:45)+mel.t;
-    if(tonicBase>(female?57:52)) tonicBase-=12;
-    var loMidi=female?50:43, hiMidi=female?69:65;
-    var prevMidi=tonicBase+7;
-    var sectionStartBar=0, prevSection=null, kindCount={};
-    /* Target nada chord per birama dihitung dulu (lookahead),
-       supaya nada lintasan tahu mau pulang ke mana. */
-    var targets=bars.map(function(bar, bi){
-      var kind=heroSectionKind(bar.section);
-      var pcs=heroChordPcs(bar.chord);
-      var lift=(kind==="chorus"||kind==="bridge") ? 5
-        : kind==="pre" ? 3 : kind==="intro"||kind==="lead" ? 2 : 0;
-      var ref=tonicBase+7+lift+((bi%4===3)?-2:0);
-      var best=pcs[0], bestScore=1e9;
-      pcs.forEach(function(pc){
-        var m=heroNearestPcMidi(pc, ref);
-        var score=Math.abs(m-ref)+((pc===((mel.t)%12))?1.5:0);
-        if(score<bestScore){ bestScore=score; best=pc; }
-      });
-      return heroNearestPcMidi(best, ref);
-    });
-    bars.forEach(function(bar, bi){
-      if(bar.section!==prevSection){
-        sectionStartBar=bi; prevSection=bar.section;
-        var k0=heroSectionKind(bar.section);
-        kindCount[k0]=(kindCount[k0]||0)+1;
-      }
-      var barInSection=bi-sectionStartBar;
-      var kind=heroSectionKind(bar.section);
-      var mode=(kind==="chorus"||kind==="bridge") ? (mel.cm||mel.m) : mel.m;
+    var lo=prof ? prof.lo : (female?55:52);
+    var hi=prof ? prof.hi : (female?70:67);
+    var dens=prof ? prof.dens : "";
+    /* Penempatan tonika: dipilih supaya frasa verse duduk di
+       wilayah vokal artisnya dan puncak chorus mendekati hi
+       profil — bukan tonika tetap yang membuat Noah/Dewa/
+       Oasis kerendahan seoktaf atau Bernadya ketinggian.
+       Interval frasa dihitung dari derajat HERO_MELODY lagu
+       ini sendiri (v = verse, c = chorus). */
+    function degInterval(mode, tok){
+      var m=/^(-?\d+)(#|b)?$/.exec(tok);
+      if(!m) return null;
+      var deg=parseInt(m[1],10);
       var scale=HERO_SCALES[mode]||HERO_SCALES.maj;
-      var scalePcs=scale.map(function(iv){ return (mel.t+iv)%12; });
-      var chordPcs=heroChordPcs(bar.chord);
-      var target=targets[bi];
-      var nextTarget=targets[bi+1]!==undefined ? targets[bi+1] : target;
-      /* Ritme frasa per jenis bagian (langkah ke-8 dalam birama).
-         Unit 2 birama: birama genap membuka, birama ganjil
-         menutup lalu napas (langkah 6-7 kosong) -> hold. */
-      var slots;
-      if(kind==="chorus"||kind==="bridge")
-        slots=barInSection%2===0 ? [0,2,3,4,6] : [0,2,4];
-      else if(kind==="pre")
-        slots=[0,2,4,5,6,7];
-      else if(kind==="intro"||kind==="lead")
-        slots=barInSection%2===0 ? [0,3,4,6] : [0,2,4];
-      else if(kind==="outro")
-        slots=barInSection%2===0 ? [0,4] : [0];
-      else
-        slots=barInSection%2===0 ? [0,2,4,6] : [0,2,4];
-      if(diff==="santai")
-        slots=slots.filter(function(e){ return e%2===0; });
-      if(diff==="ngebut" && (kind==="chorus"||kind==="pre") &&
-         barInSection%2===0 && slots.indexOf(7)<0)
-        slots=slots.concat([7]).sort(function(a,b){return a-b;});
-      slots.forEach(function(e, si){
-        var strong=(e%4===0);
-        var midi;
-        if(strong){
-          /* Nada chord terdekat dari nada sebelumnya, condong
-             ke target birama ini. */
-          var ref2=si===0 ? target : prevMidi;
-          var bestM=null, bestS=1e9;
-          chordPcs.forEach(function(pc){
-            for(var oct=-1;oct<=1;oct++){
-              var m=heroNearestPcMidi(pc, ref2)+oct*12;
-              if(m<loMidi||m>hiMidi) continue;
-              var sc=Math.abs(m-prevMidi)*1.4+Math.abs(m-target);
-              if(sc<bestS){ bestS=sc; bestM=m; }
-            }
-          });
-          midi=bestM===null ? target : bestM;
-        } else {
-          /* Nada lintasan: selangkah di tangga nada kunci dari
-             nada sebelumnya ke arah target berikutnya; kalau
-             langkah itu bertabrakan setengah nada dengan nada
-             chord, pakai nada chord terdekat saja. */
-          var goal=(e>=6) ? nextTarget : target;
-          var dir=goal>prevMidi ? 1 : goal<prevMidi ? -1 :
-            (rnd(2)?1:-1);
-          midi=prevMidi;
-          for(var stepTry=0;stepTry<4;stepTry++){
-            var cand=midi+dir;
-            if(scalePcs.indexOf(((cand%12)+12)%12)>=0){ midi=cand; break; }
-            midi=cand;
+      var oct=Math.floor(deg/7), idx=((deg%7)+7)%7;
+      var iv=oct*12+scale[idx];
+      if(m[2]==="#") iv+=1; else if(m[2]==="b") iv-=1;
+      return iv;
+    }
+    function phraseIntervals(phrase, mode){
+      var out=[];
+      (phrase||"").split(/\s+/).forEach(function(tok){
+        if(tok && tok!=="."){
+          var iv=degInterval(mode,tok);
+          if(iv!==null) out.push(iv);
+        }
+      });
+      return out;
+    }
+    var vIvs=phraseIntervals(mel.v, mel.m);
+    var cIvs=phraseIntervals(mel.c, mel.cm||mel.m);
+    var tonic=lo, bestScore=1e18;
+    for(var cand=lo-12;cand<=hi;cand++){
+      if(((cand%12)+12)%12!==mel.t) continue;
+      var score=0, verseCenter=lo+(hi-lo)*0.36;
+      vIvs.forEach(function(iv){
+        var m=cand+iv;
+        if(m<lo) score+=(lo-m)*4;
+        if(m>hi) score+=(m-hi)*4;
+        score+=Math.abs(m-verseCenter)*0.35;
+      });
+      var cMax=cand+Math.max.apply(null,cIvs.concat([0]));
+      cIvs.forEach(function(iv){
+        var m=cand+iv;
+        if(m<lo) score+=(lo-m)*4;
+        if(m>hi) score+=(m-hi)*5;
+      });
+      score+=Math.abs(cMax-(hi-1))*1.6;
+      if(score<bestScore){ bestScore=score; tonic=cand; }
+    }
+    function foldRange(midi, instr){
+      var top=instr ? hi+5 : hi;
+      while(midi>top) midi-=12;
+      while(midi<lo) midi+=12;
+      return midi;
+    }
+    bars.forEach(function(bar){
+      var kind=heroSectionKind(bar.section);
+      var phrase, mode=mel.m, shift=0;
+      if(kind==="chorus"){ phrase=mel.c; mode=mel.cm||mel.m; }
+      else if(kind==="bridge"){ phrase=mel.c; mode=mel.cm||mel.m; shift=-1; }
+      else if(kind==="pre"){ phrase=mel.v; shift=1; }
+      else if(kind==="intro"||kind==="lead"){ phrase=mel.i||mel.v; }
+      else { phrase=mel.v; }
+      var toks=(phrase||"").split(/\s+/).filter(function(t){ return t; });
+      if(!toks.length) return;
+      var label=(bar.section||"").toLowerCase();
+      var isInstr=(kind==="intro"||kind==="lead"||
+        (kind==="outro" && prof && prof.outroInstr));
+      var instrType=null;
+      if(isInstr){
+        if(kind==="outro") instrType=prof.outroInstr;
+        else if(/solo|riff|lead/.test(label)) instrType="riff";
+        else instrType=prof ? prof.intro : "riff";
+        if(instrType==="vocal"){ isInstr=false; instrType=null; }
+      }
+      var sparseHere=(dens==="sparse" && kind!=="chorus") ||
+        kind==="outro";
+      for(var e=0;e<8;e++){
+        var idx=(bar.barInSection%2)*8+e;
+        var tok=toks[idx%toks.length];
+        if(!tok || tok===".") continue;
+        if(diff==="santai" && idx%4!==0) continue;
+        if(sparseHere && diff!=="ngebut" && e%2===1 && idx%4!==2)
+          continue;
+        var m=/^(-?\d+)(#|b)?$/.exec(tok);
+        if(!m) continue;
+        var degTok=String(parseInt(m[1],10)+shift)+(m[2]||"");
+        var iv=degInterval(mode,degTok);
+        if(iv===null) continue;
+        var midi=foldRange(tonic+iv, isInstr);
+        /* Ketukan kuat menempel nada chord terdekat (maks 2
+           semitone) supaya frasa tidak fals melawan harmoni;
+           nada lemah dibiarkan sebagai nada lintasan kecuali
+           bertabrakan semitone dengan nada chord. */
+        var chordPcs=heroChordPcs(bar.chord);
+        var pc=((midi%12)+12)%12;
+        if(idx%4===0){
+          if(chordPcs.indexOf(pc)<0){
+            var bestM=midi, bestD=99;
+            chordPcs.forEach(function(cp){
+              for(var d=-2;d<=2;d++){
+                if(((midi+d)%12+12)%12===cp && Math.abs(d)<bestD){
+                  bestD=Math.abs(d); bestM=midi+d;
+                }
+              }
+            });
+            if(bestD<=2) midi=foldRange(bestM,isInstr);
           }
-          var pc2=((midi%12)+12)%12, clash=false;
-          chordPcs.forEach(function(pc){
-            var d=Math.abs(pc-pc2);
+        } else {
+          var clash=false;
+          chordPcs.forEach(function(cp){
+            var d=Math.abs(cp-pc);
             if(d===1||d===11) clash=true;
           });
-          if(clash || midi<loMidi || midi>hiMidi){
-            var bestM2=null, bestS2=1e9;
-            chordPcs.forEach(function(pc){
-              var m=heroNearestPcMidi(pc, prevMidi);
-              var sc=Math.abs(m-prevMidi);
-              if(sc<bestS2){ bestS2=sc; bestM2=m; }
-            });
-            midi=bestM2===null ? prevMidi : bestM2;
-          }
+          if(clash) midi=foldRange(heroSnapToChord(midi,bar.chord),isInstr);
         }
-        prevMidi=midi;
         notes.push({t:bar.t+e*eighth, lane:2, midi:midi,
           string:midi>=64?5:midi>=59?4:midi>=55?3:midi>=50?2:midi>=45?1:0,
           chord:bar.chord, section:bar.section, kind:kind,
-          /* Intro/interlude = motif instrumen (lead gitar),
-             verse/pre/chorus/bridge/outro = garis vokal. */
-          instr:(kind==="intro"||kind==="lead"),
-          barInSection:barInSection, perc:false, melody:true,
-          accent:(e===0 && barInSection%2===0), state:"pending"});
-      });
+          instr:isInstr, instrType:instrType,
+          barInSection:bar.barInSection||0, perc:false, melody:true,
+          phraseEnd:(bar.barInSection%4===3)||!!bar.lastOfSection,
+          accent:(e===0), state:"pending"});
+      }
     });
-    /* Nada terakhir pulang ke tonika chord penutup. */
+    notes.sort(function(a,b){ return a.t-b.t; });
+    /* Akhir frasa 4 birama: nada terakhirnya pulang turun ke
+       nada chord terdekat di bawahnya, seperti akhir kalimat
+       vokal — bukan berhenti menggantung di nada acak. */
+    notes.forEach(function(n,i){
+      var next=notes[i+1]||null;
+      var phraseClose=n.phraseEnd &&
+        (!next || next.section!==n.section ||
+         next.barInSection%4===0);
+      if(phraseClose && !n.instr){
+        var pcs=heroChordPcs(n.chord), best=null;
+        pcs.forEach(function(cp){
+          var m=heroNearestPcMidi(cp,n.midi);
+          if(m>n.midi) m-=12;
+          if(m>=lo && (best===null || m>best)) best=m;
+        });
+        if(best!==null && n.midi-best<=5) n.midi=best;
+        n.accent=true;
+      }
+    });
+    /* Talky (Jason Ranti, Hindia, Rex cepat): suku kata
+       berulang di nada yang sama mengisi jeda frasa verse. */
+    if(dens==="talky" && diff!=="santai"){
+      var extra=[];
+      notes.forEach(function(n,i){
+        var next=notes[i+1]||null;
+        if(n.instr || (n.kind!=="verse" && n.kind!=="pre")) return;
+        if(next && next.t-n.t>=2.4*eighth && next.section===n.section)
+          extra.push({t:n.t+eighth, lane:2, midi:n.midi,
+            string:n.string, chord:n.chord, section:n.section,
+            kind:n.kind, instr:false, instrType:null,
+            barInSection:n.barInSection, perc:false, melody:true,
+            phraseEnd:false, accent:false, state:"pending"});
+      });
+      notes=notes.concat(extra).sort(function(a,b){ return a.t-b.t; });
+    }
+    /* Ngebut: nada lintasan chord di tengah jeda panjang
+       chorus/pre, tetap di wilayah vokal yang sama. */
+    if(diff==="ngebut"){
+      var extra2=[];
+      notes.forEach(function(n,i){
+        var next=notes[i+1]||null;
+        if(!next || n.instr) return;
+        if(n.kind!=="chorus" && n.kind!=="pre") return;
+        var gapSteps=Math.round((next.t-n.t)/eighth);
+        if(gapSteps>=3 && next.section===n.section){
+          var dir=next.midi>n.midi?2:next.midi<n.midi?-2:0;
+          if(dir) extra2.push({t:n.t+Math.floor(gapSteps/2)*eighth,
+            lane:2, midi:foldRange(n.midi+dir,false),
+            string:n.string, chord:n.chord, section:n.section,
+            kind:n.kind, instr:false, instrType:null,
+            barInSection:n.barInSection, perc:false, melody:true,
+            phraseEnd:false, accent:false, state:"pending"});
+        }
+      });
+      notes=notes.concat(extra2).sort(function(a,b){ return a.t-b.t; });
+    }
+    /* Nada terakhir pulang ke tonika kunci lagu. */
     if(notes.length){
       var last=notes[notes.length-1];
-      var lastPcs=heroChordPcs(last.chord);
-      if(lastPcs.indexOf(mel.t%12)>=0)
-        last.midi=heroNearestPcMidi(mel.t%12, last.midi);
-      last.accent=true;
+      if(!last.instr){
+        var tm=heroNearestPcMidi(mel.t,last.midi);
+        last.midi=foldRange(tm,false);
+      }
+      last.accent=true; last.phraseEnd=true;
     }
-    /* Jalur dari tinggi nada: nada terendah lagu ini di kiri,
-       tertinggi di kanan; nada yang sama selalu di jalur sama. */
     if(notes.length){
-      var lo=notes[0].midi, hi=notes[0].midi;
-      notes.forEach(function(n){ if(n.midi<lo)lo=n.midi; if(n.midi>hi)hi=n.midi; });
-      if(hi-lo<5){ hi+=2; lo-=2; }
+      var loN=notes[0].midi, hiN=notes[0].midi;
       notes.forEach(function(n){
-        n.lane=Math.max(0,Math.min(4,Math.round((n.midi-lo)/(hi-lo)*4)));
+        if(n.midi<loN)loN=n.midi; if(n.midi>hiN)hiN=n.midi;
+      });
+      if(hiN-loN<5){ hiN+=2; loN-=2; }
+      notes.forEach(function(n){
+        n.lane=Math.max(0,Math.min(4,
+          Math.round((n.midi-loN)/(hiN-loN)*4)));
       });
     }
     return notes;
@@ -5538,7 +5684,7 @@
     "oasis-wonderwall":{
        "instr": ["intro"],
        "src": "letter-notes vokal publik (pianokeyboardnotes) + tab Ultimate Guitar capo 2",
-       "sound": {"band":{"intro":"none","verse":"pop","pre":"pop","chorus":"pop","outro":"soft"},"gain":0.78,"cap":0.95,"warm":true,"arpCap":66},
+       "sound": {"band":{"intro":"none","verse":"pop","pre":"pop","chorus":"pop","outro":"soft"},"gain":0.78,"cap":0.95,"warm":true,"arpCap":66,"pad":true},
        "note": "Garis vokal dari letter-notes publiknya: verse C#–B–A berulang, pre-chorus G#–A naik ke C#, chorus C# lalu A panjang ditahan (nada panjangnya jadi ekor hold). Genjrengan sinkop senar atas let-ring dari tab UG capo 2. Intro gitar saja tanpa drum seperti rekamannya, verse/chorus band pop ditahan, outro diturunkan pelan, tanpa pad sintesis.",
        "mel": {
         "intro": [
@@ -5637,7 +5783,7 @@
     "radiohead-let-down":{
        "instr": ["intro", "lead", "outro"],
        "src": "kalimba tab publik (nada chorus/bridge) + analisis vokal MusicRadar + tab arpeggio UG",
-       "sound": {"band":"soft","gain":0.55,"cap":0.86,"warm":true,"arpCap":64},
+       "sound": {"band":"soft","gain":0.55,"cap":0.86,"warm":true,"arpCap":64,"pad":true},
        "note": "Motif arpeggio intro/outro 5 nada (C#–D–C#–D–A, varian G#) berputar melawan 4/4 seperti aslinya; verse vokal turun tangga nada A mayor A ke E sesuai analisis publiknya; chorus D–C#–B–C# dan bridge dari kalimba tab publik lagu ini. Motif arpeggio-nya di register tengah hangat dan band-nya lembut sepanjang lagu, tanpa pad sintesis — bukan petikan terang di register tinggi.",
        "mel": {
         "intro": "C#5 D5 C#5 D5 A5 C#5 D5 C#5 D5 G#5",
@@ -5770,6 +5916,15 @@
         drum("snare",2,0.2); drum("snare",6,0.2);
         for(var hl=0;hl<8;hl+=2) drum("hat",hl,0.15);
         bass(0,root,0.62,7.4);
+      } else if(bar.style==="brush"){
+        /* Folk/balada akustik: kick pelan di 1, snare brush
+           tipis di 2 dan 4, hat per ketukan, bass root-kelima
+           panjang. Bukan drum pop yang dikecilkan. */
+        drum("kick",0,0.6); drum("kick",4,0.4);
+        drum("snare",2,0.28); drum("snare",6,0.28);
+        for(var hb=0;hb<8;hb+=2) drum("hat",hb,0.2);
+        bass(0,root,0.85,3.6);
+        bass(4,bi%2?fifth:root,0.72,3.4);
       } else if(bar.style==="soft"){
         drum("kick",0,0.8); drum("kick",4,0.65);
         drum("snare",2,0.42); drum("snare",6,0.42);
@@ -5797,15 +5952,21 @@
         bass(0,root,0.95,1.7); bass(2,root,0.7,1.4);
         bass(4,fifth,0.85,1.7); bass(6,en>0.8?octave:root,0.75,1.5);
       }
-      if(next && next.chord!==chord && en>0.78 && len===8 && bar.style!=="soft")
+      if(next && next.chord!==chord && en>0.78 && len===8 &&
+         bar.style!=="soft" && bar.style!=="brush" &&
+         bar.style!=="lullaby")
         bass(7,heroRootMidi(next.chord)-1,0.62,0.9);
       if(bar.lastOfSection && next && next.energy>en+0.08 && len===8){
         drum("snare",6.5,0.55); drum("snare",7,0.75); drum("snare",7.5,0.95);
       }
-      if(en>=0.85 && !bar.noPad){
+      /* Pad/keys/strings HANYA bila profil lagu ini memang
+         memintanya (rekaman aslinya ada keys/pad/strings di
+         bagian itu). Dulu pad menyala di semua chorus semua
+         lagu — itu yang bikin folk/piano terdengar sintesis. */
+      if(bar.pad && bar.energy>=0.7){
         var third=heroIsMinor(chord)?3:4;
         [root+12,root+12+third,root+19].forEach(function(pm){
-          band.push({t:barStart, type:"pad", midi:pm, vel:0.5*en,
+          band.push({t:barStart, type:"pad", midi:pm, vel:0.38*en,
             dur:len*eighth});
         });
       }
@@ -5905,7 +6066,8 @@
         bars.push({t:s*eighth, chord:ev.chord, section:sec.label,
           pat:{name:"demo",steps:rhyToks,vel:0.9}, len:8,
           energy:energy, style:bandStyleFor(sec.kind,rhyToks),
-          bandGain:snd.gain||1, noPad:true,
+          bandGain:snd.gain||1,
+          pad:!!(snd.pad && (sec.kind==="chorus"||sec.kind==="bridge")),
           piano:!!demo.piano,
           sectionStart:s===sec.startStep,
           lastOfSection:s+8>=sec.startStep+sec.steps});
@@ -6084,6 +6246,7 @@
       });
     }
     notes=heroApplySync(song,notes,backing,band,duration);
+    notes=heroDedupeNotes(notes);
     heroAssignHolds(notes, part, diff, eighth, duration);
     return {notes:notes, backing:backing, band:band, bars:bars,
       duration:duration, bpm:bpm, part:part, demo:true};
@@ -6190,6 +6353,22 @@
      dijaga supaya chart tetap bisa dimainkan. Santai: gap
      minimum lebih kecil (ekor lebih sering) dan toleransi
      lepasnya lebih besar (lihat HERO_DIFF.grace). */
+  /* Dua nada di waktu yang persis sama (mis. endHits demo
+     menabrak nada pertama bagian berikutnya) digabung jadi
+     satu — pemain tidak bisa memukul dua kepala sekaligus. */
+  function heroDedupeNotes(notes){
+    var out=[];
+    notes.forEach(function(n){
+      var prev=out[out.length-1];
+      if(prev && Math.abs(n.t-prev.t)<0.001){
+        if(n.accent) prev.accent=true;
+        if(n.phraseEnd) prev.phraseEnd=true;
+        return;
+      }
+      out.push(n);
+    });
+    return out;
+  }
   function heroAssignHolds(notes, part, diff, eighth, duration){
     notes.forEach(function(n){ n.dur=0; n.hold=false; });
     if(!notes.length) return;
@@ -6210,7 +6389,7 @@
       var explicit=n.durSteps ? n.durSteps*eighth : 0;
       var melPhraseEnd=part==="melodi" && n.accent &&
         (n.phraseEnd || n.barInSection%4===3) &&
-        gap>=1.9*eighth;
+        gap>=1.4*eighth;
       var phraseAccent=part==="ritme" && n.accent &&
         (((n.kind==="chorus"||n.kind==="bridge"||n.kind==="outro") &&
           n.barInSection%2===1) ||
@@ -6219,9 +6398,11 @@
       if(!explicit && gap<minGapSteps*eighth && !phraseAccent &&
          !melPhraseEnd) return;
       var desired=explicit || Math.min(gap-0.08, maxDur);
+      if(melPhraseEnd && !explicit)
+        desired=Math.min(Math.max(gap-0.08, eighth*4), 1.6);
       if(phraseAccent && !explicit)
         desired=Math.min(Math.max(gap-0.08, eighth*3.2), 1.35);
-      if(nextSame) desired=Math.min(desired, nextSame.t-n.t-0.32);
+      if(nextSame) desired=Math.min(desired, nextSame.t-n.t-0.18);
       if(!next) desired=Math.min(Math.max(desired,1.6), 4.2);
       desired=Math.min(desired, maxDur, duration+0.55-n.t);
       if(desired<0.42) return;
@@ -6235,7 +6416,7 @@
     var minSpacing=diff==="santai" ? 2.6 : diff==="ngebut" ? 1.6 : 2.0;
     var maxFrac=part==="melodi"
       ? (diff==="santai" ? 0.35 : diff==="ngebut" ? 0.14 : 0.16)
-      : (diff==="santai" ? 0.30 : diff==="ngebut" ? 0.06 : 0.07);
+      : (diff==="santai" ? 0.30 : diff==="ngebut" ? 0.08 : 0.11);
     var maxHolds=Math.max(4, Math.ceil(notes.length*maxFrac));
     var chosen=[];
     cands.forEach(function(c){
@@ -6272,13 +6453,26 @@
     var t=0, walk=0, walkDir=1, trebleCycle=0, lastLane=-1, sameLane=0;
     /* Kumpulkan birama dulu supaya band tahu bagian berikutnya
        (buat crash masuk chorus dan fill sebelum naik). */
+    var prof=heroProfileFor(song);
     song.sections.forEach(function(sec){
       var pat=heroPatternFor(song, sec.label);
+      var kind=heroSectionKind(sec.label);
+      var style=prof ? heroProfileBandStyle(prof,kind)
+        : heroStyleFor(pat);
+      var energy=heroEnergyFor(sec.label);
+      if(prof && prof.cap) energy=Math.min(energy,prof.cap);
+      if(kind==="intro") energy=Math.min(energy,0.68);
       sec.chords.forEach(function(chord, ci){
         bars.push({t:t, chord:chord, section:sec.label, pat:pat,
           barInSection:ci,
-          len:pat.steps.length, energy:heroEnergyFor(sec.label),
-          style:heroStyleFor(pat), sectionStart:ci===0,
+          len:pat.steps.length, energy:energy,
+          style:style, sectionStart:ci===0,
+          bandGain:prof ? prof.g : 1,
+          pad:!!(prof && prof.pad===2 &&
+            (kind==="chorus"||kind==="bridge")),
+          warm:!!(prof && (style==="soft"||style==="brush"||
+            style==="lullaby"||prof.g<=0.65)),
+          arpCap:style==="rock" ? 0 : (style==="pop" ? 67 : 66),
           lastOfSection:ci===sec.chords.length-1});
         t+=pat.steps.length*eighth;
       });
@@ -6292,7 +6486,8 @@
       var lo=arr[played[0]], hi=arr[played[played.length-1]];
       for(var e=0;e<len;e++){
         var tok=pat.steps[e], nt=barStart+e*eighth;
-        backing.push({t:nt, tok:tok, chord:chord, vel:pat.vel, energy:bar.energy});
+        backing.push({t:nt, tok:tok, chord:chord, vel:pat.vel,
+          energy:bar.energy, warm:bar.warm, arpCap:bar.arpCap});
         var include = part==="melodi" ? false
           : diff==="ngebut" ? true
           : diff==="santai" ? (!!tok && e%2===0)
@@ -6315,6 +6510,11 @@
           str=played[Math.max(0,Math.min(played.length-1,walk))];
         }
         var midi=arr[str];
+        /* Petikan treble lagu pelan ditahan di register hangat
+           (kelas nada sama, seoktaf turun) — senar atas terang
+           berulang itu bunyi kecapi yang dikeluhkan. */
+        if(bar.arpCap && tok==="p")
+          while(midi>bar.arpCap) midi-=12;
         var lane=hi>lo ? Math.round((midi-lo)/(hi-lo)*4) : 2;
         if(lane===lastLane){ sameLane++; } else { sameLane=0; lastLane=lane; }
         if(sameLane>=2){
@@ -6333,6 +6533,7 @@
     if(part==="melodi")
       notes=heroBuildMelodyNotes(song, bars, diff, eighth);
     notes=heroApplySync(song,notes,backing,band,duration);
+    notes=heroDedupeNotes(notes);
     heroAssignHolds(notes, part, diff, eighth, duration);
     return {notes:notes, backing:backing, band:band, bars:bars,
       duration:duration, bpm:bpm, part:part};
@@ -6368,9 +6569,15 @@
         ? "Part Melodi memainkan garis vokal/lead per bagian (intro, verse, pre-chorus, chorus, bridge/lead, outro), jalur rendah di kiri, tinggi di kanan. "
         : "Part Ritme/Chord memainkan pola genjreng/petikan khas lagu ini per bagian, di atas chord orisinalnya. ";
     } else if(hero.part==="melodi"){
+      var profI=heroProfileFor(song);
       tail+="Part Melodi — "+heroMelodyLabel(song)+
         (mel ? " ("+mel.d+")" : "")+
-        ": garisnya disusun dari nada chord yang sedang berjalan + tangga nada kunci lagunya (ketukan kuat selalu nada chord), bukan transkripsi vokal persis; jalur rendah di kiri, tinggi di kanan. ";
+        ": frasa verse/chorus lagu ini di wilayah vokal "+
+        (profI ? heroMidiName(profI.lo)+"–"+heroMidiName(profI.hi)+" " : "")+
+        "artisnya, ketukan kuat menempel nada chord yang sedang "+
+        "berjalan; ini pendekatan frasa, bukan transkripsi vokal "+
+        "persis rekaman. Jalur rendah di kiri, tinggi di kanan. "+
+        (profI ? profI.note+". " : "");
     } else {
       tail+="Part Ritme/Chord — nada mengikuti pola genjreng/petikan chord-nya. "+
         "("+heroMelodyLabel(song)+" bila kamu pindah ke part Melodi.) ";
@@ -6378,7 +6585,7 @@
     if(hero.part==="melodi"){
       tail+= heroLeadSoundChoice==="vokal"
         ? "Bunyi melodi: vokal sintesis ("+
-          (heroVocalType(song)==="female"?"perempuan hangat":"pria rendah")+
+          (heroVocalType(song)==="female"?"perempuan hangat":"pria, register artisnya")+
           ", aaah/ooh formant) mengikuti melodi asli di register vokal "+
           "lagunya — ini vokal sintesis, bukan rekaman vokal artis; "+
           "rekaman asli hanya lewat mode File laguku. Bagian intro riff/lead"+
@@ -6406,8 +6613,24 @@
         ? "Pukulanmu memainkan melodinya di atas pengiringnya."
         : "Pukulanmu lead ritmenya.";
     } else {
-      tail+="Musik: band Senara (drum, bass, gitar) mengikuti chord & energi tiap bagian — verse pelan, chorus penuh. "+
-        (hero.part==="melodi" ? "Pukulanmu memainkan melodinya di atas band." : "Pukulanmu lead ritmenya.");
+      var profB=heroProfileFor(song);
+      if(profB){
+        var styleName={lullaby:"sangat pelan, drum brush tipis",
+          brush:"folk pelan, drum brush",
+          soft:"pelan, drum/bass lembut, gitar di depan",
+          pop:"pop penuh", rock:"rock penuh"};
+        tail+="Musik: band Senara mengikuti karakter rekaman lagu "+
+          "ini — verse "+(styleName[profB.v]||profB.v)+", chorus "+
+          (styleName[profB.c]||profB.c)+
+          (profB.pad===2
+            ? ", keys/pad tipis hanya di chorus karena rekaman aslinya memang ada. "
+            : ", tanpa pad sintesis. ");
+      } else {
+        tail+="Musik: band Senara (drum, bass, gitar) mengikuti chord & energi tiap bagian — verse pelan, chorus penuh. ";
+      }
+      tail+= hero.part==="melodi"
+        ? "Pukulanmu memainkan melodinya di atas band."
+        : "Pukulanmu lead ritmenya.";
     }
     info.appendChild(document.createTextNode(tail));
     if(hero.state!=="playing")
@@ -7249,6 +7472,14 @@
         heroBellNote(note.midi, leadVel*1.6, nowT,
           Math.max(leadDur,1.2));
         heroWarmLeadBody(note.midi, leadVel*0.7, nowT, leadDur);
+      } else if(note.instr && note.instrType==="piano"){
+        heroPianoNote(note.midi, leadVel*0.9, nowT,
+          Math.max(leadDur,1.4));
+      } else if(note.instr && note.instrType==="finger"){
+        /* Intro/interlude fingerpicking: petikan gitar hangat
+           let-ring, bukan lead elektrik dan bukan vokal. */
+        pluckMidi(note.string, note.midi+transpose,
+          0.85*leadVel, nowT, {warm:true, voice:24+note.lane});
       } else if(note.instr || !vocal){
         heroLeadNote(note.midi, leadVel, nowT, leadDur);
         /* Glockenspiel No Surprises hanya warna sangat tipis di
@@ -7377,8 +7608,10 @@
       var base=((ev.tok==="D"||ev.tok==="U") ? 0.56
         : ev.tok==="m" ? 0.5 : 0.45)*(ev.warm?0.92:1);
       order.forEach(function(si,i){
-        pluckMidi(si, arr[si]+transpose, base*vel*(1-i*0.06),
-          t+i*(up?0.02:0.026), {voice:10+si, mute:ev.tok==="m"});
+        pluckMidi(si, arr[si]+transpose,
+          base*vel*(1-i*(ev.warm?0.1:0.06)),
+          t+i*(up?0.02:0.026),
+          {voice:10+si, mute:ev.tok==="m", warm:!!ev.warm});
       });
     }
   }
