@@ -1197,7 +1197,7 @@
       <audio id="heroFileAudio" preload="metadata" hidden></audio>
     </div>
     <div class="hero-stage" id="heroStage">
-      <canvas id="heroCanvas" aria-label="Arena Senara Hero. Lima jalur berwarna; ketuk jalur atau tekan tombol D F G H J saat nada menyentuh garis pukul. Di part Melodi, jalur kiri nada rendah dan jalur kanan nada tinggi."></canvas>
+      <canvas id="heroCanvas" aria-label="Arena Senara Hero. Lima jalur berwarna; ketuk jalur atau tekan tombol D F G H J saat nada menyentuh garis pukul. Nada berekor panjang ditekan lalu ditahan jalurnya sampai ekornya habis. Di part Melodi, jalur kiri nada rendah dan jalur kanan nada tinggi."></canvas>
       <div class="hero-hud" aria-hidden="true">
         <div class="hero-hud-row">
           <div><span class="lab">Skor</span><span class="hero-score" id="heroScore">0</span></div>
@@ -1249,7 +1249,7 @@
         <button type="button" id="heroStopBtn" hidden>■ Berhenti</button>
       </div>
     </div>
-    <p class="hint"><b>Cara main:</b> di HP, <b>ketuk jalur</b> tepat saat nada menyentuh lingkaran di garis pukul. Di desktop pakai tombol <span class="hero-keys"><i>D</i><i>F</i><i>G</i><i>H</i><i>J</i></span> atau <span class="hero-keys"><i>1</i><i>2</i><i>3</i><i>4</i><i>5</i></span> dari jalur kiri ke kanan; <b>Spasi</b> atau <b>P</b> untuk jeda. <b>Part Melodi:</b> chart-nya mengikuti garis vokal/lead lagu — kontur naik-turun dan ritme frasanya per bagian (intro, verse, chorus, bridge, outro) — dan jalurnya dipetakan dari tinggi nada: <b>rendah di kiri, tinggi di kanan</b>, jadi tanganmu ikut menggambar melodinya. Nada yang kena membunyikan nada melodi itu sebagai lead yang menonjol di atas backing-nya; yang meleset bunyinya redup dan combo putus. <b>Part Ritme/Chord:</b> chart-nya mengikuti pola genjreng/petikan chord lagu seperti sebelumnya. Musiknya dua pilihan: <b>Band Senara</b> — drum, bass, dan gitar sintesis yang mengikuti chord, pola, dan energi tiap bagian (verse lebih pelan, chorus lebih penuh) — atau <b>File laguku</b>, file audio dari perangkatmu yang diputar lokal, tersimpan hanya di perangkat ini (IndexedDB, per lagu — otomatis termuat lagi kunjungan berikutnya, bisa dihapus kapan pun), dan tidak diunggah ke mana pun, dengan offset dan ketuk kalibrasi buat menyelaraskan intro rekamannya; lagu bertanda terselaraskan offset-nya terpasang otomatis. <b>Catatan jujur:</b> tiap lagu ditandai di atas arena. Sepuluh lagu andalan — lima lagu Dongker, Menghapus Jejakmu, Wonderwall, No Surprises, Creep, dan Let Down — bertanda <b>Chart: riset tab</b>: chord per bagian, pola ritme khas, dan garis melodi per bagiannya disusun dari tab Ultimate Guitar, tab intro/lead publik, dan letter-notes yang terdokumentasi (sumber + basisnya ditulis di info lagu; untuk Dongker tab publiknya hanya memuat chord, jadi garis vokalnya mengikuti penempatan chord &amp; frasa lirik tab itu). Lagu lain bertanda <b>Melodi: riset tab</b> atau <b>Melodi: pendekatan</b> dengan arti yang sama. Semuanya bukan transkripsi nada-per-nada persis rekamannya, dan di mode file chart-nya mengikuti tempo/struktur katalog. Lagu berjalan intro sampai outro, lalu berhenti.</p>
+    <p class="hint"><b>Cara main:</b> di HP, <b>ketuk jalur</b> tepat saat nada menyentuh lingkaran di garis pukul. <b>Nada panjang</b> tampil berekor mengikuti durasi aslinya — nada vokal/lead yang ditahan dan chord yang dibiarkan berdengung: tekan kepalanya lalu <b>tahan jalur itu</b> (jari di HP, tombol di desktop) selama ekornya lewat; skor tick berjalan dan combo terjaga, ekor yang ditahan sampai ujung memberi bonus. Melepas di tengah menghentikan tick dan menurunkan penilaian, tapi combo tidak langsung putus, dan kamu bisa menyambung lagi sebentar sesudahnya — tingkat <b>Santai</b> paling toleran. Di desktop pakai tombol <span class="hero-keys"><i>D</i><i>F</i><i>G</i><i>H</i><i>J</i></span> atau <span class="hero-keys"><i>1</i><i>2</i><i>3</i><i>4</i><i>5</i></span> dari jalur kiri ke kanan; <b>Spasi</b> atau <b>P</b> untuk jeda. <b>Part Melodi:</b> chart-nya mengikuti garis vokal/lead lagu — kontur naik-turun dan ritme frasanya per bagian (intro, verse, chorus, bridge, outro) — dan jalurnya dipetakan dari tinggi nada: <b>rendah di kiri, tinggi di kanan</b>, jadi tanganmu ikut menggambar melodinya. Nada yang kena membunyikan nada melodi itu sebagai lead yang menonjol di atas backing-nya; yang meleset bunyinya redup dan combo putus. <b>Part Ritme/Chord:</b> chart-nya mengikuti pola genjreng/petikan chord lagu seperti sebelumnya. Musiknya dua pilihan: <b>Band Senara</b> — drum, bass, dan gitar sintesis yang mengikuti chord, pola, dan energi tiap bagian (verse lebih pelan, chorus lebih penuh) — atau <b>File laguku</b>, file audio dari perangkatmu yang diputar lokal, tersimpan hanya di perangkat ini (IndexedDB, per lagu — otomatis termuat lagi kunjungan berikutnya, bisa dihapus kapan pun), dan tidak diunggah ke mana pun, dengan offset dan ketuk kalibrasi buat menyelaraskan intro rekamannya; lagu bertanda terselaraskan offset-nya terpasang otomatis. <b>Catatan jujur:</b> tiap lagu ditandai di atas arena. Sepuluh lagu andalan — lima lagu Dongker, Menghapus Jejakmu, Wonderwall, No Surprises, Creep, dan Let Down — bertanda <b>Chart: riset tab</b>: chord per bagian, pola ritme khas, dan garis melodi per bagiannya disusun dari tab Ultimate Guitar, tab intro/lead publik, letter-notes, dan not angka yang terdokumentasi (sumber melodi tiap lagu ditulis di info lagu; untuk Dongker sumber nada vokal persisnya tidak ditemukan di publik, jadi garis vokalnya disusun nada-per-nada dari nada chord yang berjalan mengikuti frasa lirik tab, dan itu dikatakan apa adanya). Lagu lain bertanda <b>Melodi: pendekatan chord</b>: garisnya disusun dari nada chord yang sedang berjalan + tangga nada kunci lagunya. Semuanya bukan transkripsi nada-per-nada persis rekamannya, dan di mode file chart-nya mengikuti tempo/struktur katalog. Lagu berjalan intro sampai outro, lalu berhenti.</p>
   </section>
 
   <section class="card guide view-shared" id="panduan" aria-labelledby="guideTitle">
@@ -1266,9 +1266,9 @@
       <div class="guide-item"><span class="guide-num" aria-hidden="true">4</span><div><h3>Pola genjreng otomatis</h3><p>Tekan <b>Main lagu penuh</b> — lagu berjalan dari intro sampai outro mengikuti struktur aslinya, lalu berhenti (loop hanya bila kamu menyalakannya). Indikator di panel gitar menunjukkan bagian dan birama yang sedang dimainkan, dan chip bagian bisa ditekan untuk melompat ke intro/verse/chorus/bridge/outro. Tiap lagu memiliki tempo dan pola sendiri: Lagu Selepas Hujan (115 BPM) petikan sparse, Separuh Aku (150 BPM rasa half-time) palm mute lalu chorus modulasi dibuka, Pupus (70 BPM) balada pelan, Peradaban (150 BPM) palm mute rapat, Nina (90 BPM) lembut, Pluto Projector (81 BPM) dipetik pelan, Best Friend (145 BPM) genjreng D–DU–UDU ngebut, Hannah Montana (±100 BPM) arpeggio bass turun F–C/E–Dm yang kalem, Creep (±92 BPM) verse dipetik lalu chorus dibuka keras, Street Spirit (±75 BPM) arpeggio Am–Asus4–Asus2 tanpa henti, Let Down (±105 BPM) arpeggio berlapis, Wonderwall (87 BPM) genjreng sinkop bentuk Em7 capo 2, bunyinya F#m7, Champagne Supernova (75 BPM) bass Asus2 jalan turun. Mengganti lagu akan mengganti tempo dan polanya; slider tempo tetap dapat digeser manual, dan tombol <b>Reset ke tempo lagu</b> mengembalikannya. Kotak pola di panel gitar menunjukkan langkah yang sedang berbunyi.</p></div></div>
       <div class="guide-item"><span class="guide-num" aria-hidden="true">5</span><div><h3>Mode petikan</h3><p>Ganti <b>Mode pola</b> ke <b>Petikan</b> di panel gitar. Tersedia sepuluh pola: <b>arpeggio P-i-m-a</b> naik-turun, <b>Travis picking</b> (jempol bass bergantian), <b>bass–chord</b> boom-chick, <b>6/8 mengalun</b>, <b>petikan galau</b> folk Indonesia, <b>pinch balada</b> sparse, dan <b>rolling arpeggio</b> (Let Down), <b>arpeggio bass turun</b>, <b>let-ring fingerpick</b> (Desember/Rumah Ke Rumah), dan <b>riff arpeggio</b> (Sebelah Mata). Setiap lagu memiliki <b>rekomendasi pola</b> yang langsung terpilih saat kamu mengganti lagu, tetapi bebas diganti kapan pun — termasuk selagi pola berjalan. Kotak pola menunjukkan jari yang memetik (P jempol, i telunjuk, m tengah, a manis), dan <b>senar yang dipetik menyala emas</b>. Petik manual tetap dapat dilakukan langsung pada senar.</p></div></div>
       <div class="guide-item"><span class="guide-num" aria-hidden="true">6</span><div><h3>Sumber chord &amp; kunci asli</h3><p>Semua 53 lagu punya tautan tab <b>Ultimate Guitar</b> versi original di bawah urutan chord-nya, dan progresinya mengikuti tab tersebut. Bila isi tab tidak terbaca penuh dari luar, progresi dicocokkan dengan aransemen yang sama dari sumber chord publik dan capo disimpulkan dari bentuk chord serta kunci asli rekaman — jadi tidak semua capo terverifikasi langsung dari header tab UG. Pola genjreng/petikan ditandai <b>hasil riset tab/tutorial</b> bila tab-nya memang memuat cara memainkannya (mis. intro Menghapus Jejakmu, Rumah Ke Rumah, Desember, Sebelah Mata, arpeggio Street Spirit dan Let Down, genjreng Wonderwall), dan <b>pendekatan karakter</b> bila Ultimate Guitar tidak mencantumkan pola genjreng — yang terakhir meniru rasa rekamannya, bukan transkripsi persis. Bila tab memakai capo (misalnya Kata Mereka capo 2 bentuk G, Berjalan Lebih Jauh capo 3 bentuk A, Best Friend capo 2 bentuk E, Television capo 5 bentuk C, Hannah Montana capo 3 bentuk D, Wonderwall capo 2 bentuk Em7, No Surprises bentuk D capo 3 sebagai alternatif tab-nya), Senara membuka lagu itu <b>dengan capo tersebut terpasang</b>: yang ditampilkan besar adalah bentuk chord tab-nya, sedangkan yang berbunyi tetap nada asli rekaman. Khusus <b>Lautan Bunga Warna Terang</b>: chord-nya dari tab Ultimate Guitar tanpa capo (kunci asli F#m), dan capo fret 2 bentuk Cmaj7–B7–Am7 yang terpasang saat lagu dibuka berasal dari tutorial akustiknya, bukan dari tab UG. Tempo bertanda <b>± / estimasi</b> berarti sumber publiknya berbeda-beda — geser slider-nya hingga nyaman di suaramu.</p></div></div>
-      <div class="guide-item"><span class="guide-num" aria-hidden="true">7</span><div><h3>Bagian Naif di Kisah Sedih Kontemporer</h3><p>Chorus lagu ini menyisipkan interpolasi <b>“Air dan Api”</b> dari Naif. Perhatikan chord-nya: <b>B mayor</b>, bukan Bm — di situlah letak fals-nya bila tertukar.</p></div></div>
+      <div class="guide-item"><span class="guide-num" aria-hidden="true">7</span><div><h3>Bagian Naif di Kisah Sedih Kontemporer</h3><p>Chorus lagu ini menyisipkan interpolasi <b>“Air dan Api”</b> dari Naif. Perhatikan chord intro/verse-nya: <b>G–B7–Am7–D7</b>, bukan B–Am–D polos — di situlah letak fals-nya bila tertukar. Genjrengannya rapat eighth-note beraksen tiap ketukan dengan sinkop di akhir birama.</p></div></div>
       <div class="guide-item"><span class="guide-num" aria-hidden="true">8</span><div><h3>Capo: bentuk vs bunyi</h3><p>Kontrol <b>Capo</b> di panel gitar (fret 0–7, slider atau tombol −/+) bekerja seperti capo beneran. Lagu tetap berbunyi di kunci aslinya, tetapi <b>bentuk chord yang ditampilkan turun sesuai fret capo</b> — contohnya No Surprises berbunyi F, dengan capo 3 bentuknya D, Bbm menjadi Gm, Gm menjadi Em, C menjadi A, Bb menjadi G. Panel gitar, chip urutan chord, bar lirik, dan pad chord semuanya menampilkan <b>Bentuk · Bunyi</b>, dan garis hitam di senar menunjukkan posisi caponya. Setiap lagu membuka dengan <b>capo rekomendasi tab-nya</b> (Wonderwall 2, Television 5, Hannah Montana 3, lagu tanpa capo di tab-nya membuka di 0); tombol <b>Capo asli lagu</b> mengembalikan ke rekomendasi itu, <b>Reset</b> melepas capo. Bentuk yang paling enak dipencet biasanya yang chord-nya terbuka (C, G, D, A, E, Am, Em) — coba geser caponya sampai bentuknya ramah di jari, bunyinya tidak akan fals.</p></div></div>
-      <div class="guide-item"><span class="guide-num" aria-hidden="true">9</span><div><h3>Senara Hero — part Melodi &amp; Ritme/Chord</h3><p>Di bagian <b>Senara Hero</b>, semua 53 lagu katalog bisa dimainkan sebagai game lima jalur lengkap dengan musiknya, dalam dua part. <b>Part Melodi</b>: nada yang jatuh mengikuti garis vokal/lead lagu — kontur dan ritme frasanya berubah per bagian (intro, verse, chorus, bridge, outro) — dan jalurnya dipetakan dari tinggi nada, rendah di kiri dan tinggi di kanan; pukulan yang kena membunyikan nada melodi itu sebagai lead di atas backing. Sepuluh lagu andalan (lima Dongker, Menghapus Jejakmu, Wonderwall, No Surprises, Creep, Let Down) chart-nya diriset sampai level tab dan ditandai <b>Chart: riset tab</b> di atas arena: chord per bagian persis tab-nya, pola ritme khasnya (genjrengan sinkop Wonderwall, arpeggio Creep + hentakan senar mati sebelum chorus, motif 5 nada Let Down yang berputar melawan 4/4, F 6 ketuk + Bbm 2 ketuk No Surprises, D-D-U-U-D-U Disarankan di Bandung, power-chord break Lautan), dan garis melodi per bagian dari tab/letter-notes publik — untuk Dongker, yang tab publiknya hanya memuat chord, garis vokalnya mengikuti penempatan chord &amp; frasa liriknya. Lagu lain ditandai <b>Melodi: riset tab</b> atau <b>Melodi: pendekatan</b>. Semuanya bukan transkripsi persis rekaman. <b>Part Ritme/Chord</b> memainkan pola genjreng/petikan chord-nya. Bunyi lead dan backing Hero mengikuti model gitar terpilih — akustik, Strat, atau Tele, lengkap dengan Clean/Crunch-nya — dan pemilihnya ada langsung di layar Hero, tersinkron dengan panel gitar. Musiknya <b>Band Senara</b> (drum, bass, gitar pengiring sintesis — verse lebih pelan, chorus lebih penuh) atau <b>File laguku</b> (file audio dari HP-mu, diputar lokal dan tersimpan hanya di perangkat ini per lagu — otomatis termuat lagi kunjungan berikutnya, tidak diunggah, tidak ikut ke perangkat lain, bisa dihapus lewat <b>Hapus file tersimpan</b>; selaraskan pakai <b>offset ± milidetik</b> atau <b>ketuk kalibrasi</b>, lagu bertanda terselaraskan offset-nya otomatis, jeda/ulang ikut mengendalikan file-nya) — keduanya jalan di kedua part. Ketuk jalur di HP atau tekan <b>D F G H J</b> (atau 1–5) di desktop tepat saat nada menyentuh garis pukul; <b>Santai</b> nadanya jarang dan jatuhnya pelan, <b>Ngebut</b> rapat dan cepat — di chart riset tab kerapatannya dari pola aslinya sendiri, bukan nada tambahan. Skor, combo, dan akurasi berjalan langsung, dan di akhir outro kamu dapat grade <b>S/A/B/C</b>.</p></div></div>
+      <div class="guide-item"><span class="guide-num" aria-hidden="true">9</span><div><h3>Senara Hero — part Melodi &amp; Ritme/Chord</h3><p>Di bagian <b>Senara Hero</b>, semua 53 lagu katalog bisa dimainkan sebagai game lima jalur lengkap dengan musiknya, dalam dua part. <b>Part Melodi</b>: nada yang jatuh mengikuti garis vokal/lead lagu — kontur dan ritme frasanya berubah per bagian (intro, verse, chorus, bridge, outro) — dan jalurnya dipetakan dari tinggi nada, rendah di kiri dan tinggi di kanan; pukulan yang kena membunyikan nada melodi itu sebagai lead di atas backing. Sepuluh lagu andalan (lima Dongker, Menghapus Jejakmu, Wonderwall, No Surprises, Creep, Let Down) chart-nya diriset sampai level tab dan ditandai <b>Chart: riset tab</b> di atas arena: chord per bagian persis tab-nya, pola ritme khasnya (genjrengan sinkop Wonderwall, arpeggio Creep + hentakan senar mati sebelum chorus, motif 5 nada Let Down yang berputar melawan 4/4, F 6 ketuk + Bbm 2 ketuk No Surprises, D-D-U-U-D-U Disarankan di Bandung, power-chord break Lautan), dan garis melodi per bagian dari tab/letter-notes/not angka publik — untuk Dongker, yang sumber nada vokal persisnya tidak ditemukan di publik, garis vokalnya disusun dari nada chord yang berjalan mengikuti frasa liriknya dan ditandai apa adanya. Lagu lain ditandai <b>Melodi: pendekatan chord</b> (nada chord + tangga nada kunci). Semuanya bukan transkripsi persis rekaman. <b>Part Ritme/Chord</b> memainkan pola genjreng/petikan chord-nya. Bunyi lead dan backing Hero mengikuti model gitar terpilih — akustik, Strat, atau Tele, lengkap dengan Clean/Crunch-nya — dan pemilihnya ada langsung di layar Hero, tersinkron dengan panel gitar. Musiknya <b>Band Senara</b> (drum, bass, gitar pengiring sintesis — verse lebih pelan, chorus lebih penuh) atau <b>File laguku</b> (file audio dari HP-mu, diputar lokal dan tersimpan hanya di perangkat ini per lagu — otomatis termuat lagi kunjungan berikutnya, tidak diunggah, tidak ikut ke perangkat lain, bisa dihapus lewat <b>Hapus file tersimpan</b>; selaraskan pakai <b>offset ± milidetik</b> atau <b>ketuk kalibrasi</b>, lagu bertanda terselaraskan offset-nya otomatis, jeda/ulang ikut mengendalikan file-nya) — keduanya jalan di kedua part. Ketuk jalur di HP atau tekan <b>D F G H J</b> (atau 1–5) di desktop tepat saat nada menyentuh garis pukul; <b>nada panjang berekor</b> (nada vokal/lead yang ditahan, chord let-ring/ring-out) ditekan lalu <b>ditahan jalurnya</b> sampai ekornya habis buat skor tick + bonus tahan penuh — melepas di tengah menurunkan penilaian tanpa langsung memutus combo, dan bisa disambung lagi sebentar sesudahnya. <b>Santai</b> nadanya jarang, jatuhnya pelan, dan ekornya paling toleran; <b>Ngebut</b> rapat dan cepat — di chart riset tab kerapatannya dari pola aslinya sendiri, bukan nada tambahan. Skor, combo, dan akurasi berjalan langsung, dan di akhir outro kamu dapat grade <b>S/A/B/C</b>.</p></div></div>
       <div class="guide-item"><span class="guide-num" aria-hidden="true">10</span><div><h3>Audio &amp; volume</h3><p>Gunakan <b>earphone atau speaker</b> agar bunyi senar terasa penuh; speaker HP saja cenderung tipis. Bila bunyi pecah saat genjreng keras, turunkan slider <b>Volume</b> di panel Semua chord — speaker kecil mudah jebol pada nada bass.</p></div></div>
       <div class="guide-item"><span class="guide-num" aria-hidden="true">11</span><div><h3>Gitar 3D</h3><p>Panel gitar membuka dengan gitar 3D dan tiga pilihan model: <b>Akustik</b> (bodi kayu + soundhole), <b>Strat</b> (bodi solid double-cutaway, tiga single-coil, tremolo), dan <b>Tele</b> (single-cutaway, bridge plate, dua pickup) — pilihanmu tersimpan, dan bunyinya ikut model: akustik hangat beresonansi bodi, Strat clean bright, Tele lebih tajam, plus toggle <b>Clean/Crunch</b> untuk drive ringan gitar listriknya (limiter tetap menjaga tidak clipping). Semua model sama interaktifnya: <b>seret</b> untuk memutar (sudutnya dibatasi supaya tidak terbalik membingungkan), <b>cubit atau scroll</b> untuk zoom, tombol <b>− / +</b> dan <b>Reset sudut</b> di atasnya, dan <b>ketuk senar</b> di modelnya untuk memetik senar itu. Label senar <b>E–A–D–G–B–e</b> dan nomor fret tetap terbaca selagi diputar. <b>Titik oranye</b> di fretboard adalah posisi jari bentuk chord yang sedang berjalan — senar kosong ditandai cincin emas, senar yang tidak dipetik tanda × merah, dan chord barre digambar sebagai palang — sedangkan <b>capo</b> terlihat menempel melintang di fretnya dan ikut berpindah saat kamu menggeser kontrol capo. Senar yang berbunyi, termasuk saat lagu dimainkan otomatis, <b>bergetar dan menyala emas</b> sesuai senarnya. Kalau HP-mu terasa berat, ganti ke <b>Senar 2D</b> — tampilan senar lama tetap ada dan semua fitur berjalan sama.</p></div></div>
     </div>
@@ -1339,6 +1339,7 @@
     "Fm":   [41,48,53,56,60,65],
     "A7":   [-1,45,52,55,61,64],
     "D7":   [-1,-1,50,57,60,66],
+    "B7":   [-1,47,51,57,59,66],
     "G7":   [43,47,50,55,59,65],
     "Dm7":  [-1,-1,50,53,60,65],
     "Em7":  [40,47,50,55,59,64],
@@ -1504,12 +1505,12 @@
       id:"kisah", artist:"Dongker",
       title:"Kisah Sedih Kontemporer (Air & Api)",
       tab:"Ultimate Guitar · kunci asli G · bagian Naif",
-      note:"Chord dari tab <b>Ultimate Guitar</b> versi original, kunci <b>G</b> tanpa capo. Di chorus mereka nyelipin reff <b>“Air dan Api”-nya Naif</b> (interpolasi, izin resmi ke Emil). Yang sering bikin fals: chord keduanya <b>B mayor</b>, bukan Bm. Verse akhirnya baru pindah ke Em–Bm. Lagu ini <b>terselaraskan dengan file referensi 3:27</b>: tempo 108 BPM, struktur biramanya diskalakan sampai outro berdengungnya habis di 206,6 detik, dan di Senara Hero mode File laguku offset-nya terpasang otomatis +330 ms (ketukan pertama file) — tetap bisa kamu geser manual.",
+      note:"Chord dari tab <b>Ultimate Guitar</b> versi original, kunci <b>G</b> tanpa capo. Di chorus mereka nyelipin reff <b>“Air dan Api”-nya Naif</b> (interpolasi, izin resmi ke Emil). Intro/verse-nya <b>G–B7–Am7–D7</b> (bukan B–Am–D polos — B7/Am7/D7 itu warna aslinya, tutorial close-up-nya juga menampilkan bentuk itu), chorus <b>G–D/F#–F–E–Am–D</b>, verse akhir <b>G–Em–Am–D–Bm–Em</b>. Genjrengannya rapat berbasis eighth-note: downstroke aksen di tiap ketukan, upstroke ringan di antara, sinkop menjelang ganti chord — dari analisis onset audio rekaman + tab, bukan transkripsi tangan persis. Lagu ini <b>terselaraskan dengan file referensi 3:27</b>: tempo 108 BPM, struktur biramanya diskalakan sampai outro berdengungnya habis di 206,6 detik, dan di Senara Hero mode File laguku offset-nya terpasang otomatis +330 ms (ketukan pertama file) — tetap bisa kamu geser manual.",
       source:{label:"Ultimate Guitar — Kisah Sedih Kontemporer (chords, ver. 1)", url:"https://tabs.ultimate-guitar.com/tab/dongker/kisah-sedih-kontemporer-chords-6592886"},
       pattern:{bpm:108,
-        desc:"Punky tapi manis. Verse digeber palm mute + chuck di ketukan 2 & 4, chorus bagian Naif dibuka lebar buat sing-along, verse akhir diturunkan jadi reflektif.",
-        verse:{name:"Verse/intro \u2014 palm mute ngegas + chuck", steps:["m","m","x","m","m","m","x","u"], vel:0.85},
-        chorus:{name:"Chorus Naif \u2014 terbuka, sing-along", steps:["D","d","u",null,"u","d","u","U"], vel:0.98},
+        desc:"Punky tapi manis, 108 BPM. Genjrengan rapat eighth-note: downstroke aksen di ketukan 1-2-3-4, upstroke ringan di antara, upstroke sinkop di akhir birama menjelang ganti chord; chorus bagian Naif lebih penuh, verse akhir diturunkan jadi reflektif. Polanya dari analisis onset audio rekaman + tab publik, bukan transkripsi tangan persis.",
+        verse:{name:"Verse/intro \u2014 eighth-note rapat, aksen tiap ketukan + sinkop akhir birama", steps:["D","u","D","U","D","u","D","U"], vel:0.9},
+        chorus:{name:"Chorus Naif \u2014 eighth-note penuh, aksen + sinkop", steps:["D","d","D","U","D","d","D","U"], vel:0.98},
         soft:{name:"Verse akhir \u2014 turun, reflektif", steps:["B",null,"d",null,"u",null,"d","u"], vel:0.7},
         build:{name:"Musik/outro \u2014 naik, ditutup chuck", steps:["D","d","u","u","d","u","D","x"], vel:0.95}},
       /* Terselaraskan dengan file referensi 3:27 (206,61 dtk):
@@ -1520,9 +1521,9 @@
       sync:{offsetMs:330, fileDur:206.61, noteCutoff:202.2, ringFrom:191.1,
         label:"terselaraskan dengan file referensi 3:27"},
       sections:[
-        {label:"Intro", cue:"", chords:["G","B","Am","D","G","B","Am","D"]},
-        {label:"Verse 1", cue:"“di jalanan panjang…”", chords:["G","B","Am","D","G","B","Am","D","G","B","Am","D","G"]},
-        {label:"Verse 2", cue:"“di harapan panjang…”", chords:["G","B","Am","D","G","B","Am","D","G","B","Am","D","G","B","Am","D"]},
+        {label:"Intro", cue:"", chords:["G","B7","Am7","D7","G","B7","Am7","D7"]},
+        {label:"Verse 1", cue:"“di jalanan panjang…”", chords:["G","B7","Am7","D7","G","B7","Am7","D7","G","B7","Am7","D7","G"]},
+        {label:"Verse 2", cue:"“di harapan panjang…”", chords:["G","B7","Am7","D7","G","B7","Am7","D7","G","B7","Am7","D7","G","B7","Am7","D7"]},
         {label:"Musik", cue:"", chords:["G","D/F#","F","E","Am","D"]},
         {label:"Chorus — bagian Naif", cue:"“sampai kapan cinta kita…”", chords:["G","D/F#","F","E","Am","D","Am","D","G","D/F#","F","E","Am","D","Am","D"]},
         {label:"Jembatan", cue:"", chords:["Am","D","G"]},
@@ -2260,7 +2261,7 @@
   /* auth: [jenis, penjelasan pola] */
   var AUTH = {
     "selepas":["tab","Chord + struktur dari tab UG (bentuk C–F capo 4, bunyi E–A); genjreng listrik clean jarang-jarang di verse, chorus lebih penuh, motif solo interlude G#–A–B dari tab tutorial."],
-    "kisah":["tab","Chord + struktur dari tab UG (G–B–Am–D, chorus Naif G–D/F#–F–E–Am–D); verse downstroke 8th rapat + chuck, chorus dibuka lebar, outro ring-out terselaraskan file referensi 3:27."],
+    "kisah":["tab","Chord G–B7–Am7–D7 intro/verse, chorus Naif G–D/F#–F–E–Am–D, verse akhir G–Em–Am–D–Bm–Em dari tab publik + tutorial close-up; genjrengan eighth-note rapat beraksen tiap ketukan dengan upstroke sinkop akhir birama dari analisis onset audio rekaman + tab (bukan transkripsi tangan persis), chorus lebih penuh, outro ring-out terselaraskan file referensi 3:27."],
     "bertaruh":["tab","Chord + struktur dari tab UG (A–F#m7–Bm7–E7, chorus Bm(add9)–Bm6–A, lead A–Bm–C#m–D–E); genjreng jangly chord 7 let-ring, bridge aksen naik."],
     "bandung":["tab","Chord + struktur dari tab UG (F–E–Am–E, verse F–C–E–Am); intro petikan melodi dan genjreng D-D-U-U-D-U dari tutorial publik."],
     "lautan":["tab","Chord + struktur dari tab UG (Dmaj7–C#7–Bm7, bentuk capo 2 Cmaj7–B7–Am7 dari tutorial akustik); verse jangly chord 7 let-ring, instrumental break power-chord downstroke rapat mengikuti chord jalan F#–E–F#–D–C#–B–C–C#, chorus A–C#m–C# dibuka lebar, outro sparse."],
@@ -2316,7 +2317,7 @@
   /* Struktur penuh: [label, cue pendek, chord per birama] */
   var STRUCTURE = {
     "selepas":[["Intro","","E A E A"],["Verse","“rindu dan rintiknya…”","E A E A E A E A F#m G#m A F#m G#m A"],["Chorus","“kita terus berlari…”","E A E A F#m G#m A E A E A"],["Verse 2","“untuk segera berangkat subuh…”","E A E A F#m G#m A F#m G#m A"],["Chorus 2","“tangis yang tragis…”","E A E A E A E A F#m G#m A F#m G#m A B"],["Outro","","E A E A E"]],
-    "kisah":[["Intro","","G B Am D G B Am D"],["Verse 1","“di jalanan panjang…”","G B Am D G B Am D G B Am D G"],["Verse 2","“di harapan panjang…”","G B Am D G B Am D G B Am D G B Am D"],["Musik","","G D/F# F E Am D"],["Chorus — bagian Naif","“sampai kapan cinta kita…”","G D/F# F E Am D Am D G D/F# F E Am D Am D"],["Jembatan","","Am D G"],["Verse akhir","“mengapa kita saling membenci?”","G Em Am D Bm Em F D G Em Am D Bm Em F D"],["Outro","“beri waktu…”","G D/F# F E Am D Am D D D D D D D D"]],
+    "kisah":[["Intro","","G B7 Am7 D7 G B7 Am7 D7"],["Verse 1","“di jalanan panjang…”","G B7 Am7 D7 G B7 Am7 D7 G B7 Am7 D7 G"],["Verse 2","“di harapan panjang…”","G B7 Am7 D7 G B7 Am7 D7 G B7 Am7 D7 G B7 Am7 D7"],["Musik","","G D/F# F E Am D"],["Chorus — bagian Naif","“sampai kapan cinta kita…”","G D/F# F E Am D Am D G D/F# F E Am D Am D"],["Jembatan","","Am D G"],["Verse akhir","“mengapa kita saling membenci?”","G Em Am D Bm Em F D G Em Am D Bm Em F D"],["Outro","“beri waktu…”","G D/F# F E Am D Am D D D D D D D D"]],
     "bertaruh":[["Intro","","A F#m7 Bm7 E7 A F#m7 Bm7 E7"],["Verse 1","“bertaruh pada api…”","A F#m7 Bm7 E7 A F#m7 Bm7 E7 A F#m7 Bm7 E7 A F#m7 Bm7 E7"],["Chorus","“payah diriku…”","Bm(add9) Bm6 A Bm(add9) Bm6 A"],["Bridge","","A B C# D E"],["Verse 2","“aku ingin terus hidup…”","A F#m7 Bm7 E7 A F#m7 Bm7 E7 A F#m7 Bm7 E7"],["Chorus 2","“selalu ingin memelukmu”","Bm(add9) Bm6 A Bm(add9) Bm6 A"],["Bridge 2","","A G# F# G# A B"],["Lead — interlude","","A Bm C#m D E A F#m D E A F#m D E A F#m D E A F#m D E A F#m7 Bm7 E7 A F#m7 Bm7 E7"],["Verse 3","“bertaruh pada api, berpura…”","A F#m7 Bm7 E7 A F#m7 Bm7 E7 A F#m7 Bm7 E7"],["Outro","","A"]],
     "bandung":[["Intro","","F E Am E"],["Verse 1","“silau layar ponsel…”","F C E Am F C E Am F"],["Verse 2","“tak hanya sekali…”","F C E Am F C E Am F C E Am F"],["Pre-chorus","“di sela sempit hidup ini”","C E Am F C E Am F"],["Chorus","“di Bandung, di sana…”","C E Am F C E Am F F E Am A"],["Chorus akhir — Ganesha","“di Bandung, di Ganesha…”","F C E Am F C E Am F C E Am F"],["Outro","","F C E Am F C E Am"]],
     "noah-separuh-aku":[["Intro","","Bm D G Em A Bm D G Em A"],["Verse 1","“dan terjadi lagi…”","Bm G Em A Bm D Em G A"],["Pre-chorus","“cintamu bukanlah dia…”","G A Bm A D A Bm G A Bm Em G F#"],["Chorus","“dengar laraku…”","B D#m G#m F# B D#m E D#m C#m F#"],["Interlude","","Bm D G Em A"],["Verse 2","“dan terjadi lagi…”","Bm G Em A Bm D Em G A"],["Pre-chorus 2","“cintamu bukanlah dia…”","G A Bm A D A Bm G A Bm Em G F#"],["Chorus 2","“dengar laraku…”","B D#m G#m F# B D#m E D#m C#m F#"],["Interlude 2","","E"],["Chorus akhir","“dengar laraku…”","B D#m G#m F# B D#m E D#m C#m F# B D#m G#m F# B D#m E"],["Outro","","E"]],
@@ -4256,9 +4257,16 @@
   var HERO_LANE_COLORS=["#3fae5a","#d64533","#e0a83c","#3a7bd5","#e0653a"];
   var HERO_LANE_KEYS=["D","F","G","H","J"];
   var HERO_DIFF={
-    santai:{label:"Santai", approach:2.7, perfect:0.09, good:0.18},
-    normal:{label:"Normal", approach:2.15, perfect:0.075, good:0.15},
-    ngebut:{label:"Ngebut", approach:1.6, perfect:0.06, good:0.125}
+    /* grace = waktu buat menyambung lagi ekor nada panjang yang
+       sempat terlepas; holdKeep = fraksi ekor yang harus ditahan
+       supaya penilaian kepala nada tidak turun. Santai paling
+       toleran di keduanya. */
+    santai:{label:"Santai", approach:2.7, perfect:0.09, good:0.18,
+      grace:0.5, holdKeep:0.6},
+    normal:{label:"Normal", approach:2.15, perfect:0.075, good:0.15,
+      grace:0.28, holdKeep:0.82},
+    ngebut:{label:"Ngebut", approach:1.6, perfect:0.06, good:0.125,
+      grace:0.18, holdKeep:0.88}
   };
   var hero={
     state:"idle",           // idle | playing | done
@@ -4269,6 +4277,12 @@
     score:0, combo:0, maxCombo:0, judged:0,
     counts:{perfect:0, good:0, miss:0},
     flashes:[-9,-9,-9,-9,-9], particles:[], countLast:99,
+    /* Nada panjang (hold): laneDownCount menghitung sumber input
+       yang sedang menahan tiap jalur (sentuh multi-touch dan/atau
+       tombol keyboard), jadi melepas satu jari tidak mematikan
+       jalur yang masih ditahan jari/tombol lain. */
+    laneDownCount:[0,0,0,0,0], pointerLanes:{}, keyLanes:{},
+    lastSongTime:-99, holdTickAt:0,
     /* File lagu user: tidak pernah ditanam di web atau diunggah.
        Sekali dipilih, file disimpan di IndexedDB browser perangkat
        ini saja (per lagu) supaya kunjungan berikutnya otomatis
@@ -4432,9 +4446,9 @@
   var HERO_NOTE_NAMES=["C","C#","D","Eb","E","F","F#","G","Ab","A","Bb","B"];
   function heroMelodyFor(song){ return HERO_MELODY[song.id] || null; }
   function heroMelodyLabel(song){
-    var mel=heroMelodyFor(song);
-    if(!mel) return "Melodi: pendekatan";
-    return mel.k==="tab" ? "Melodi: riset tab" : "Melodi: pendekatan";
+    if(typeof HERO_DEMO!=="undefined" && HERO_DEMO[song.id])
+      return "Melodi: riset tab";
+    return "Melodi: pendekatan chord";
   }
   /* Derajat tangga nada -> MIDI. Tonika ditaruh di register lead
      gitar (sekitar MIDI 57–65) supaya melodinya menonjol di atas
@@ -4486,72 +4500,153 @@
     if(!m) return tok;
     return String(parseInt(m[1],10)+shift)+(m[2]||"");
   }
-  /* Bangun nada part Melodi dari birama lagu: frasa per bagian
-     diulang mengikuti struktur intro–verse–chorus–bridge–outro,
-     pengulangan ganjil divariasi ujungnya, outro pulang ke tonika.
-     Jalur dipetakan dari tinggi nada (rendah kiri, tinggi kanan). */
+  /* Nada-nada chord sebagai kelas nada (dari voicing gitarnya,
+     jadi ekstensi add9/7/sus ikut terbaca). */
+  function heroChordPcs(chord){
+    var arr=chordNotes(chord), pcs=[];
+    for(var s=0;s<6;s++) if(arr[s]>=0){
+      var pc=((arr[s]%12)+12)%12;
+      if(pcs.indexOf(pc)<0) pcs.push(pc);
+    }
+    return pcs;
+  }
+  function heroNearestPcMidi(pc, ref){
+    var base=ref+(((pc-ref)%12)+12)%12;
+    return (base-ref>6) ? base-12 : base;
+  }
+  /* Bangun nada part Melodi untuk lagu di luar demo set.
+     BUKAN kontur/pentatonik generik: tiap nada dipilih dari
+     chord yang sedang berjalan — ketukan kuat selalu nada
+     chord (root/3/5/7/ekstensi voicing-nya), nada lemah hanya
+     nada lintasan di tangga nada kunci lagu yang berjalan
+     selangkah menuju nada chord berikutnya dan tidak
+     bertabrakan setengah nada dengan nada chord. Frasa
+     bernapas: akhir unit 2 birama dibiarkan kosong supaya
+     nada terakhirnya jadi nada panjang (hold). Motif per
+     bagian konsisten (benih dari id lagu + jenis bagian),
+     chorus registernya lebih tinggi dari verse. */
   function heroBuildMelodyNotes(song, bars, diff, eighth){
     var mel=heroMelodyFor(song);
     var notes=[];
     if(!mel) return notes;
-    var sectionStartBar=0, prevSection=null;
+    var seed=0;
+    for(var ci=0;ci<song.id.length;ci++)
+      seed=(seed*31+song.id.charCodeAt(ci))%9973;
+    function rnd(n){ seed=(seed*1103515245+12345)%2147483648;
+      return seed%n; }
+    var tonicBase=60+mel.t; if(tonicBase>65) tonicBase-=12;
+    var prevMidi=tonicBase+7;
+    var sectionStartBar=0, prevSection=null, kindCount={};
+    /* Target nada chord per birama dihitung dulu (lookahead),
+       supaya nada lintasan tahu mau pulang ke mana. */
+    var targets=bars.map(function(bar, bi){
+      var kind=heroSectionKind(bar.section);
+      var pcs=heroChordPcs(bar.chord);
+      var lift=(kind==="chorus"||kind==="bridge") ? 5
+        : kind==="pre" ? 3 : kind==="intro"||kind==="lead" ? 2 : 0;
+      var ref=tonicBase+7+lift+((bi%4===3)?-2:0);
+      var best=pcs[0], bestScore=1e9;
+      pcs.forEach(function(pc){
+        var m=heroNearestPcMidi(pc, ref);
+        var score=Math.abs(m-ref)+((pc===((mel.t)%12))?1.5:0);
+        if(score<bestScore){ bestScore=score; best=pc; }
+      });
+      return heroNearestPcMidi(best, ref);
+    });
     bars.forEach(function(bar, bi){
-      if(bar.section!==prevSection){ sectionStartBar=bi; prevSection=bar.section; }
+      if(bar.section!==prevSection){
+        sectionStartBar=bi; prevSection=bar.section;
+        var k0=heroSectionKind(bar.section);
+        kindCount[k0]=(kindCount[k0]||0)+1;
+      }
       var barInSection=bi-sectionStartBar;
-      var sel=heroMelodyPhraseFor(mel, bar.section);
-      var toks=sel.phrase.split(/\s+/);
-      var cycle=bar.len===6 ? 12 : 16;
-      var phraseIdx=Math.floor(barInSection*bar.len/cycle);
-      for(var e=0;e<bar.len;e++){
-        var pos=barInSection*bar.len+e;
-        var slot=pos%cycle;
-        var tokIdx=cycle===16 ? slot : Math.min(15,Math.floor(slot*16/12));
-        var tok=toks[tokIdx];
-        if(!tok || tok===".") continue;
-        tok=heroShiftToken(tok, sel.shift||0);
-        /* Variasi pengulangan: frasa ganjil ujungnya diturunkan
-           selangkah supaya tidak monoton persis. */
-        if(phraseIdx%2===1 && slot>=12) tok=heroShiftToken(tok,-1);
-        var midi=heroDegreeMidi(mel, sel.mode, tok);
-        if(midi===null) continue;
-        if(e%4===0) midi=heroSnapToChord(midi, bar.chord);
-        var degNum=parseInt(tok,10);
-        var keep = diff==="santai"
-          ? (e%4===0 || (e%2===0 && degNum>=5))
-          : true;
-        if(!keep) continue;
+      var kind=heroSectionKind(bar.section);
+      var mode=(kind==="chorus"||kind==="bridge") ? (mel.cm||mel.m) : mel.m;
+      var scale=HERO_SCALES[mode]||HERO_SCALES.maj;
+      var scalePcs=scale.map(function(iv){ return (mel.t+iv)%12; });
+      var chordPcs=heroChordPcs(bar.chord);
+      var target=targets[bi];
+      var nextTarget=targets[bi+1]!==undefined ? targets[bi+1] : target;
+      /* Ritme frasa per jenis bagian (langkah ke-8 dalam birama).
+         Unit 2 birama: birama genap membuka, birama ganjil
+         menutup lalu napas (langkah 6-7 kosong) -> hold. */
+      var slots;
+      if(kind==="chorus"||kind==="bridge")
+        slots=barInSection%2===0 ? [0,2,3,4,6] : [0,2,4];
+      else if(kind==="pre")
+        slots=[0,2,4,5,6,7];
+      else if(kind==="intro"||kind==="lead")
+        slots=barInSection%2===0 ? [0,3,4,6] : [0,2,4];
+      else if(kind==="outro")
+        slots=barInSection%2===0 ? [0,4] : [0];
+      else
+        slots=barInSection%2===0 ? [0,2,4,6] : [0,2,4];
+      if(diff==="santai")
+        slots=slots.filter(function(e){ return e%2===0; });
+      if(diff==="ngebut" && (kind==="chorus"||kind==="pre") &&
+         barInSection%2===0 && slots.indexOf(7)<0)
+        slots=slots.concat([7]).sort(function(a,b){return a-b;});
+      slots.forEach(function(e, si){
+        var strong=(e%4===0);
+        var midi;
+        if(strong){
+          /* Nada chord terdekat dari nada sebelumnya, condong
+             ke target birama ini. */
+          var ref2=si===0 ? target : prevMidi;
+          var bestM=null, bestS=1e9;
+          chordPcs.forEach(function(pc){
+            for(var oct=-1;oct<=1;oct++){
+              var m=heroNearestPcMidi(pc, ref2)+oct*12;
+              if(m<53||m>76) continue;
+              var sc=Math.abs(m-prevMidi)*1.4+Math.abs(m-target);
+              if(sc<bestS){ bestS=sc; bestM=m; }
+            }
+          });
+          midi=bestM===null ? target : bestM;
+        } else {
+          /* Nada lintasan: selangkah di tangga nada kunci dari
+             nada sebelumnya ke arah target berikutnya; kalau
+             langkah itu bertabrakan setengah nada dengan nada
+             chord, pakai nada chord terdekat saja. */
+          var goal=(e>=6) ? nextTarget : target;
+          var dir=goal>prevMidi ? 1 : goal<prevMidi ? -1 :
+            (rnd(2)?1:-1);
+          midi=prevMidi;
+          for(var stepTry=0;stepTry<4;stepTry++){
+            var cand=midi+dir;
+            if(scalePcs.indexOf(((cand%12)+12)%12)>=0){ midi=cand; break; }
+            midi=cand;
+          }
+          var pc2=((midi%12)+12)%12, clash=false;
+          chordPcs.forEach(function(pc){
+            var d=Math.abs(pc-pc2);
+            if(d===1||d===11) clash=true;
+          });
+          if(clash || midi<53 || midi>76){
+            var bestM2=null, bestS2=1e9;
+            chordPcs.forEach(function(pc){
+              var m=heroNearestPcMidi(pc, prevMidi);
+              var sc=Math.abs(m-prevMidi);
+              if(sc<bestS2){ bestS2=sc; bestM2=m; }
+            });
+            midi=bestM2===null ? prevMidi : bestM2;
+          }
+        }
+        prevMidi=midi;
         notes.push({t:bar.t+e*eighth, lane:2, midi:midi,
           string:midi>=64?5:midi>=59?4:midi>=55?3:midi>=50?2:midi>=45?1:0,
-          chord:bar.chord, section:bar.section, perc:false, melody:true,
-          accent:(slot===0 || degNum>=6), state:"pending"});
-      }
+          chord:bar.chord, section:bar.section, kind:kind,
+          barInSection:barInSection, perc:false, melody:true,
+          accent:(e===0 && barInSection%2===0), state:"pending"});
+      });
     });
-    /* Outro: nada terakhir pulang ke tonika. */
+    /* Nada terakhir pulang ke tonika chord penutup. */
     if(notes.length){
       var last=notes[notes.length-1];
-      last.midi=heroDegreeMidi(mel, mel.m, "7");
+      var lastPcs=heroChordPcs(last.chord);
+      if(lastPcs.indexOf(mel.t%12)>=0)
+        last.midi=heroNearestPcMidi(mel.t%12, last.midi);
       last.accent=true;
-    }
-    /* Ngebut: tambah nada lintasan di antara lompatan besar dan
-       gema nada panjang, supaya kerapatannya naik tanpa mengacak
-       garis melodinya. */
-    if(diff==="ngebut" && notes.length>1){
-      var extra=[];
-      for(var i=0;i<notes.length-1;i++){
-        var a=notes[i], b=notes[i+1], gap=b.t-a.t;
-        if(gap>=eighth*1.9 && Math.abs(b.midi-a.midi)>=3){
-          var midMidi=Math.round((a.midi+b.midi)/2);
-          extra.push({t:a.t+gap/2, lane:2, midi:midMidi,
-            string:midMidi>=64?5:midMidi>=59?4:3,
-            chord:a.chord, section:a.section, perc:false, melody:true,
-            accent:false, state:"pending"});
-        } else if(gap>=eighth*3.9){
-          extra.push({t:a.t+eighth*2, lane:2, midi:a.midi-2,
-            string:a.string, chord:a.chord, section:a.section,
-            perc:false, melody:true, accent:false, state:"pending"});
-        }
-      }
-      notes=notes.concat(extra).sort(function(x,y){ return x.t-y.t; });
     }
     /* Jalur dari tinggi nada: nada terendah lagu ini di kiri,
        tertinggi di kanan; nada yang sama selalu di jalur sama. */
@@ -4590,138 +4685,854 @@
      ============================================================ */
   var HERO_DEMO = {
     "selepas":{
-      src:"tab Ultimate Guitar (bentuk C–F capo 4) + tab solo tutorial",
-      note:"Chord per bagian persis tab UG-nya, motif solo interlude G#–A–B dari tab tutorial; garis vokal mengikuti penempatan chord & frasa lirik tab.",
-      mel:{
-        intro:"2 . 3 4 . 3 2 . . 2 . 3 4 . 3 2 . 2 . 3 4 5 . 4 3 . 2 . 1 2 . 0 . .",
-        verse:"4 . . 3 2 . 3 . 4 . . 3 2 . 1 . 2 . . 3 4 . 3 2 . 1 . 2 . 0 . . .",
-        chorus:"7 . 6 4 . 5 6 . 7 . 6 4 3 2 . . 7 . 6 4 . 5 6 . 5 . 4 3 2 . 0 . .",
-        outro:"4 . . 3 2 . 1 2 . 0 . . . . . . ."},
-      rhy:{
-        intro:"B . p . u . d u B . p . u . d U",
-        verse:"D . d u . u d u D . d u . u d U",
-        chorus:"D d u u d u D u D d u u d u D U",
-        outro:"B . p . u . d u D . . . . . . ."}},
+       "src": "tab Ultimate Guitar (bentuk C–F capo 4) + tab solo tutorial",
+       "note": "Chord per bagian persis tab UG-nya, motif solo intro G#–A–B dari tab tutorial. Sumber nada vokal persis lagu ini tidak ditemukan di publik (tab Dongker hanya memuat chord), jadi garis vokalnya disusun nada-per-nada dari nada chord yang sedang berjalan mengikuti frasa lirik tab — bukan transkripsi vokal, dan ditandai apa adanya.",
+       "melBars": {
+        "intro": {
+         "E": [
+          "G#4 A4 B4 A4 G#4~4 . . .",
+          "B4 . A4 G#4 E4~4 . . ."
+         ],
+         "A": [
+          "A4 B4 C#5 B4 A4~4 . . .",
+          "C#5 . B4 A4 E4~4 . . ."
+         ]
+        },
+        "verse": {
+         "E": [
+          "B4 . G#4 B4 . A4 G#4 .",
+          "G#4 . B4 A4 G#4 . E4 .",
+          "B4 . G#4 A4 G#4~4 . . ."
+         ],
+         "A": [
+          "C#5 . B4 A4 . B4 C#5 .",
+          "A4 . B4 C#5 . B4 A4 .",
+          "C#5~4 . B4 A4 . . . ."
+         ],
+         "F#m": [
+          "A4 . F#4 A4 C#5 . B4 A4",
+          "C#5 . B4 A4 F#4 . A4 .",
+          "A4~6 . . F#4 . . . ."
+         ],
+         "G#m": [
+          "B4 . G#4 B4 D#5 . B4 .",
+          "D#5 . B4 G#4 B4 . D#5 .",
+          "B4~6 . . G#4 . . . ."
+         ]
+        },
+        "chorus": {
+         "E": [
+          "E5 . C#5 B4 . C#5 B4 .",
+          "B4 . C#5 D#5 E5 . B4 .",
+          "E5~6 . . C#5 B4 . . ."
+         ],
+         "A": [
+          "E5 . C#5 B4 A4 . B4 .",
+          "C#5 . B4 A4 B4 C#5 . .",
+          "E5~4 . C#5 B4 A4 . . ."
+         ],
+         "F#m": [
+          "C#5 . A4 B4 C#5 . B4 .",
+          "A4 . B4 C#5 D5 . C#5 .",
+          "C#5~6 . . B4 A4 . . ."
+         ],
+         "G#m": [
+          "D#5 . B4 G#4 B4 . D#5 .",
+          "B4 . D#5 E5 D#5 . B4 .",
+          "D#5~6 . . B4 G#4 . . ."
+         ],
+         "B": [
+          "D#5 . C#5 B4 F#4 . B4 .",
+          "B4 . D#5 F#5 . D#5 . .",
+          "D#5~8 . . . . . . ."
+         ]
+        },
+        "outro": {
+         "E": [
+          "B4 . G#4 E4~6 . . . ."
+         ],
+         "A": [
+          "C#5 . B4 A4~6 . . . ."
+         ],
+         "F#m": [
+          "A4~6 . . F#4 . . . ."
+         ],
+         "G#m": [
+          "B4~6 . . G#4 . . . ."
+         ],
+         "B": [
+          "D#5~8 . . . . . . ."
+         ]
+        }
+       },
+       "rhy": {
+        "intro": "B . p . u . d u B . p . u . d U",
+        "verse": "D . d u . u d u D . d u . u d U",
+        "chorus": "D d u u d u D u D d u u d u D U",
+        "outro": "B . p . u . d u D . . . . . . ."
+       }
+      },
     "kisah":{
-      src:"tab Ultimate Guitar + file referensi 3:27",
-      note:"Struktur 93 birama terselaraskan file referensi; verse downstroke rapat + chuck, chorus Naif dibuka lebar; garis vokal mengikuti penempatan chord & frasa lirik tab.",
-      mel:{
-        intro:"4 . 3 2 . 3 4 . 5 . 4 3 2 . . .",
-        verse:"4 4 . 4 3 4 . 2 4 4 . 4 5 4 3 . 4 4 . 4 3 4 . 2 2 . 1 2 . 0 . .",
-        chorus:"5 . 6 7 . 6 5 4 . 3 4 5 . 4 . . 5 . 6 7 . 6 5 4 . 3 2 1 2 . 0 . .",
-        bridge:"2 . 3 4 . 3 2 . 0 . . . . . . . .",
-        outro:"5 . 4 3 . 2 1 2 . 0 . . . . . . . ."},
-      rhy:{
-        intro:"m m x m m m x m m m x m D m x U",
-        verse:"m m x m m m x m m m x m D m x U",
-        chorus:"D d u u d u D u D d u u d u D U",
-        bridge:"D . d u . u d u",
-        outro:"D . . u . d . u D . . . . . . ."}},
+       "src": "tab Ultimate Guitar + analisis onset audio rekaman + file referensi 3:27",
+       "note": "Struktur 93 birama terselaraskan file referensi (108 BPM, ketukan pertama ~0,33 dtk). Chord intro/verse G–B7–Am7–D7, chorus G–D/F#–F–E–Am–D, verse akhir G–Em–Am–D–Bm–Em. Genjrengan part Ritme eighth-note rapat: downstroke aksen tiap ketukan, upstroke ringan di antara, sinkop akhir birama, chorus lebih penuh — dari analisis onset audio rekaman + tab, bukan klaim transkripsi tangan persis. Sumber nada vokal persis tidak ditemukan di publik, jadi garis vokalnya disusun dari nada chord yang berjalan (B7 dengan D#, chorus F natural lalu E mayor dengan G#) mengikuti frasa lirik tab — bukan transkripsi vokal.",
+       "melBars": {
+        "intro": {
+         "G": [
+          "D5 . B4 G4 B4 . D5 .",
+          "B4 . D5 C5 B4 . G4 ."
+         ],
+         "B": [
+          "D#5 . B4 F#4 B4 . D#5 .",
+          "B4 . D#5 C#5 B4 . F#4 ."
+         ],
+         "Am": [
+          "E5 . C5 A4 C5 . E5 .",
+          "C5 . E5 D5 C5 . A4 ."
+         ],
+         "D": [
+          "A4 . F#4 D4 F#4 . A4 .",
+          "D5 . A4 F#4 A4 . D5 ."
+         ]
+        },
+        "verse": {
+         "G": [
+          "D5 D5 . B4 D5 . C5 B4",
+          "D5 . B4 C5 D5 . B4 .",
+          "D5~4 . B4 G4 . . . ."
+         ],
+         "B": [
+          "D#5 . B4 D#5 F#5 . D#5 .",
+          "B4 . D#5 C#5 B4 . F#4 .",
+          "D#5~6 . . B4 F#4 . . ."
+         ],
+         "Am": [
+          "E5 . C5 B4 A4 . B4 .",
+          "C5 . B4 A4 G4 A4 . .",
+          "E5~4 . C5 A4 . . . ."
+         ],
+         "D": [
+          "A4 . F#4 A4 D5 . C5 B4",
+          "D5 . C5 B4 A4 . F#4 .",
+          "A4~6 . . G4 F#4 . . ."
+         ],
+         "Em": [
+          "B4 . G4 B4 A4 G4 . .",
+          "G4 . B4 A4 G4 . E4 .",
+          "B4~6 . . G4 E4 . . ."
+         ],
+         "Bm": [
+          "D5 . B4 A4 F#4 . A4 .",
+          "F#4 . A4 D5 C#5 . B4 .",
+          "D5~6 . . B4 F#4 . . ."
+         ],
+         "F": [
+          "A4 . F4 A4 Bb4 A4 G4 .",
+          "C5 . Bb4 A4 G4 A4 . .",
+          "A4~6 . . F4 . . . ."
+         ]
+        },
+        "chorus": {
+         "G": [
+          "D5 . E5 G5 . E5 D5 .",
+          "B4 . D5 E5 D5 . B4 .",
+          "D5~6 . . B4 G4 . . ."
+         ],
+         "D/F#": [
+          "D5 . C5 B4 A4 . B4 .",
+          "F#4 . A4 D5 C5 . B4 .",
+          "A4~6 . . F#4 D4 . . ."
+         ],
+         "F": [
+          "C5 . A4 F4 A4 . C5 .",
+          "A4 . C5 D5 C5 . A4 .",
+          "C5~6 . . A4 F4 . . ."
+         ],
+         "E": [
+          "B4 . G#4 B4 E5 . D5 B4",
+          "E5 . D5 B4 G#4 . B4 .",
+          "B4~6 . . G#4 E4 . . ."
+         ],
+         "Am": [
+          "C5 . B4 A4 G4 A4~2 . .",
+          "E5 . C5 B4 A4 . G4 .",
+          "A4~6 . . G4 E4 . . ."
+         ],
+         "D": [
+          "A4 . B4 C#5 D5~2 . . .",
+          "F#4 . A4 B4 A4 . F#4 .",
+          "D5~6 . . A4 F#4 . . ."
+         ]
+        },
+        "lead": {
+         "G": [
+          "D5 . E5 G5 . E5 D5 .",
+          "B4 . D5 E5 D5 . B4 .",
+          "D5~6 . . B4 G4 . . ."
+         ],
+         "D/F#": [
+          "D5 . C5 B4 A4 . B4 .",
+          "F#4 . A4 D5 C5 . B4 .",
+          "A4~6 . . F#4 D4 . . ."
+         ],
+         "F": [
+          "C5 . A4 F4 A4 . C5 .",
+          "A4 . C5 D5 C5 . A4 .",
+          "C5~6 . . A4 F4 . . ."
+         ],
+         "E": [
+          "B4 . G#4 B4 E5 . D5 B4",
+          "E5 . D5 B4 G#4 . B4 .",
+          "B4~6 . . G#4 E4 . . ."
+         ],
+         "Am": [
+          "C5 . B4 A4 G4 A4~2 . .",
+          "E5 . C5 B4 A4 . G4 .",
+          "A4~6 . . G4 E4 . . ."
+         ],
+         "D": [
+          "A4 . B4 C#5 D5~2 . . .",
+          "F#4 . A4 B4 A4 . F#4 .",
+          "D5~6 . . A4 F#4 . . ."
+         ]
+        },
+        "bridge": {
+         "Am": [
+          "A4 . C5 B4 A4 G4 E4 .",
+          "C5~6 . . B4 A4 . . ."
+         ],
+         "D": [
+          "A4 . F#4 A4 D5~4 . . .",
+          "D5~6 . . A4 F#4 . . ."
+         ],
+         "G": [
+          "D5~6 . . B4 G4 . . .",
+          "B4 . D5 E5 D5~4 . . ."
+         ]
+        },
+        "outro": {
+         "G": [
+          "D5~6 . . B4 G4 . . .",
+          "B4 . G4 B4 D5~4 . . ."
+         ],
+         "D/F#": [
+          "A4 . F#4 A4 D5~4 . . .",
+          "D5~6 . . A4 F#4 . . ."
+         ],
+         "F": [
+          "C5~6 . . A4 F4 . . .",
+          "A4 . F4 A4 C5~4 . . ."
+         ],
+         "E": [
+          "B4 . G#4 B4 E5~4 . . .",
+          "E5~6 . . B4 G#4 . . ."
+         ],
+         "Am": [
+          "A4~6 . . G4 E4 . . .",
+          "E5 . C5 B4 A4~4 . . ."
+         ],
+         "D": [
+          "F#4 . A4 D5~4 . . . .",
+          "A4~6 . . F#4 D4 . . .",
+          "D5~8 . . . . . . ."
+         ],
+         "Em": [
+          "B4~6 . . G4 E4 . . ."
+         ],
+         "Bm": [
+          "D5~6 . . B4 F#4 . . ."
+         ]
+        }
+       },
+       "rhy": {
+        "intro": "D u D U D u D U D u D U D u D U",
+        "verse": "D u D U D u D U D u D U D u D U",
+        "chorus": "D d D U D d D U D d D U D d D U",
+        "bridge": "D . d u . u d u",
+        "outro": "D . . u . d . u D . . . . . . ."
+       }
+      },
     "bertaruh":{
-      src:"tab Ultimate Guitar (A–F#m7–Bm7–E7, lead A–Bm–C#m–D–E)",
-      note:"Chord per bagian persis tab UG termasuk chorus Bm(add9)–Bm6–A dan bagian Lead; garis vokal mengikuti penempatan chord & frasa lirik tab.",
-      mel:{
-        intro:"4 . 3 4 5 . 4 3 . 2 . 3 4 . 2 . .",
-        verse:"4 . 4 3 . 2 3 . 4 . 3 2 . 1 2 . 4 . 4 3 . 2 3 4 . 5 . 4 3 2 . .",
-        chorus:"6 . 5 4 . 3 2 . 1 . 2 3 . 0 . . 6 . 5 4 . 3 2 1 . 2 . 3 . 0 . . .",
-        bridge:"0 . 1 2 . 3 4 . 5 . 6 7 . 8 . . .",
-        lead:"7 . 6 5 4 . 5 6 . 7 . 6 5 4 3 2 . 4 . 5 6 7 . 6 5 . 4 . 3 2 1 0 . .",
-        outro:"4 . 3 2 . 1 . 0 . . . . . . . . ."},
-      rhy:{
-        intro:"d . d u . u d u d . d u . u d U",
-        verse:"d . d u . u d u d . d u . u d U",
-        chorus:"D d u u d u D u D d u u d u D U",
-        bridge:"D . D . D D D x D . D . D D D x",
-        lead:"B p p p B p p p B p p p D d u U",
-        outro:"D . d u . u d u D . . . . . . ."}},
+       "src": "tab Ultimate Guitar (A–F#m7–Bm7–E7, lead A–Bm–C#m–D–E)",
+       "note": "Chord per bagian persis tab UG termasuk chorus Bm(add9)–Bm6–A dan bridge naik A–B–C#–D–E. Sumber nada vokal persis tidak ditemukan di publik, jadi garis vokalnya disusun dari nada chord yang berjalan mengikuti frasa lirik tab — bukan transkripsi vokal.",
+       "melBars": {
+        "intro": {
+         "A": [
+          "E5 . C#5 B4 A4 . B4 .",
+          "C#5 . B4 A4 E4 . A4 .",
+          "E5~6 . . C#5 B4 . . ."
+         ],
+         "F#m7": [
+          "C#5 . A4 F#4 A4 . C#5 .",
+          "A4 . C#5 B4 A4 . F#4 .",
+          "C#5~6 . . A4 F#4 . . ."
+         ],
+         "Bm7": [
+          "D5 . B4 A4 F#4 . A4 .",
+          "B4 . D5 C#5 B4 . F#4 .",
+          "D5~6 . . B4 A4 . . ."
+         ],
+         "E7": [
+          "B4 . G#4 B4 D5 . B4 .",
+          "D5 . B4 G#4 E4 . G#4 .",
+          "G#4~6 . . B4 E5 . . ."
+         ]
+        },
+        "verse": {
+         "A": [
+          "E5 . C#5 B4 A4 . B4 .",
+          "C#5 . B4 A4 E4 . A4 .",
+          "E5~6 . . C#5 B4 . . ."
+         ],
+         "F#m7": [
+          "C#5 . A4 F#4 A4 . C#5 .",
+          "A4 . C#5 B4 A4 . F#4 .",
+          "C#5~6 . . A4 F#4 . . ."
+         ],
+         "Bm7": [
+          "D5 . B4 A4 F#4 . A4 .",
+          "B4 . D5 C#5 B4 . F#4 .",
+          "D5~6 . . B4 A4 . . ."
+         ],
+         "E7": [
+          "B4 . G#4 B4 D5 . B4 .",
+          "D5 . B4 G#4 E4 . G#4 .",
+          "G#4~6 . . B4 E5 . . ."
+         ]
+        },
+        "chorus": {
+         "Bm(add9)": [
+          "D5 . C#5 B4 A4 . B4 .",
+          "F#4 . A4 C#5 D5 . C#5 .",
+          "D5~6 . . C#5 B4 . . ."
+         ],
+         "Bm6": [
+          "D5 . B4 G#4 B4 . A4 .",
+          "B4 . G#4 B4 D5 . B4 .",
+          "B4~6 . . G#4 F#4 . . ."
+         ],
+         "A": [
+          "C#5~4 . B4 A4 . B4 . .",
+          "E5 . C#5 B4 A4~4 . . .",
+          "A4~8 . . . . . . ."
+         ]
+        },
+        "bridge": {
+         "A": [
+          "A4 . B4 C#5 . . . .",
+          "E5~6 . . C#5 B4 . . ."
+         ],
+         "B": [
+          "B4 . C#5 D#5 . . . ."
+         ],
+         "C#": [
+          "C#5 . D#5 F5 . . . ."
+         ],
+         "D": [
+          "D5 . E5 F#5 . . . ."
+         ],
+         "E": [
+          "E5~8 . . . . . . ."
+         ],
+         "G#": [
+          "D#5 . C5 G#4~4 . . . ."
+         ],
+         "F#": [
+          "C#5 . A#4 F#4~4 . . . ."
+         ],
+         "F#m7": [
+          "C#5 . A4 F#4 A4 . C#5 .",
+          "A4 . C#5 B4 A4 . F#4 .",
+          "C#5~6 . . A4 F#4 . . ."
+         ],
+         "Bm7": [
+          "D5 . B4 A4 F#4 . A4 .",
+          "B4 . D5 C#5 B4 . F#4 .",
+          "D5~6 . . B4 A4 . . ."
+         ],
+         "E7": [
+          "B4 . G#4 B4 D5 . B4 .",
+          "D5 . B4 G#4 E4 . G#4 .",
+          "G#4~6 . . B4 E5 . . ."
+         ]
+        },
+        "outro": {
+         "A": [
+          "E5~6 . . C#5 A4 . . ."
+         ],
+         "F#m7": [
+          "C#5~6 . . A4 F#4 . . ."
+         ],
+         "Bm7": [
+          "D5~6 . . B4 A4 . . ."
+         ],
+         "E7": [
+          "G#4~6 . . B4 E5 . . ."
+         ]
+        }
+       },
+       "rhy": {
+        "intro": "d . d u . u d u d . d u . u d U",
+        "verse": "d . d u . u d u d . d u . u d U",
+        "chorus": "D d u u d u D u D d u u d u D U",
+        "bridge": "D . D . D D D x D . D . D D D x",
+        "lead": "B p p p B p p p B p p p D d u U",
+        "outro": "D . d u . u d u D . . . . . . ."
+       }
+      },
     "bandung":{
-      src:"tab Ultimate Guitar + tutorial petikan intro & pola D-D-U-U-D-U",
-      note:"Intro dipetik melodinya, verse/chorus genjreng D-D-U-U-D-U dari tutorial publik; garis vokal mengikuti penempatan chord & frasa lirik tab UG.",
-      mel:{
-        intro:"4 . 2 4 . 5 4 . 2 . 1 2 . 0 . . 4 . 2 4 . 5 6 . 5 4 3 2 1 0 . .",
-        verse:"2 . 1 0 . 1 2 . 3 . 2 1 . 0 . . 2 . 1 0 . 1 2 3 . 4 . 3 2 1 0 . .",
-        pre:"4 . 4 5 . 4 3 . 2 . 3 4 . 5 . . . 4 . 3 2 . 3 4 . 5 . 4 3 2 1 . .",
-        chorus:"4 . 3 2 . 3 4 . 5 . 4 3 2 1 . . . 4 . 3 2 . 3 4 5 . 6 . 5 4 3 2 . .",
-        outro:"4 . 2 4 . 5 4 . 2 . 1 0 . . . . ."},
-      rhy:{
-        intro:"B p . p B p d u B p . p B p d U",
-        verse:"D d u u d u D d u u d u D d u U",
-        pre:"D d u u d u D D d u u d u D U",
-        chorus:"D d u u d u D U D d u u d u D U",
-        outro:"D d u u d u D d u u d u D . . ."}},
+       "src": "tab Ultimate Guitar + tutorial petikan intro & pola D-D-U-U-D-U",
+       "note": "Intro dipetik melodinya (motif fret 12–15 dari tutorial), verse/chorus genjreng D-D-U-U-D-U. Sumber nada vokal persis tidak ditemukan di publik, jadi garis vokalnya disusun dari nada chord yang berjalan (E mayor dengan G#, bukan G natural) mengikuti frasa lirik tab — bukan transkripsi vokal.",
+       "melBars": {
+        "intro": {
+         "F": [
+          "F5 . D5 C5 . A4 . .",
+          "A4 . C5 F5 . D5 C5 ."
+         ],
+         "E": [
+          "E5 . D5 B4 . G#4 . .",
+          "B4 . G#4 E4 G#4 B4~2 . ."
+         ],
+         "Am": [
+          "A4 . C5 E5 . D5 C5 .",
+          "E5 . D5 C5 B4 A4~2 . ."
+         ]
+        },
+        "verse": {
+         "F": [
+          "A4 . G4 F4 E4 . F4 .",
+          "F4 . A4 G4 F4 E4 . .",
+          "A4~6 . . G4 F4 . . ."
+         ],
+         "C": [
+          "G4 . E4 G4 A4 . G4 .",
+          "E4 . G4 A4 B4 . A4 .",
+          "G4~6 . . E4 C4 . . ."
+         ],
+         "E": [
+          "G#4 . B4 A4 G#4 . E4 .",
+          "B4 . A4 G#4 E4 . G#4 .",
+          "G#4~6 . . B4 E5 . . ."
+         ],
+         "Am": [
+          "A4 . G4 E4 A4 . G4 .",
+          "E4 . G4 A4 B4 . A4 .",
+          "E4~6 . . G4 A4 . . ."
+         ]
+        },
+        "pre": {
+         "C": [
+          "A4 . B4 C5 . B4 A4 .",
+          "E5 . D5 C5 B4 A4 . .",
+          "C5~6 . . B4 A4 . . ."
+         ],
+         "E": [
+          "B4 . G#4 B4 E5 . D5 B4",
+          "G#4 . B4 D5 E5 . D5 .",
+          "B4~6 . . G#4 E4 . . ."
+         ],
+         "Am": [
+          "C5 . B4 A4 G4 A4~2 . .",
+          "A4 . C5 B4 A4 G4 E4 .",
+          "A4~6 . . G4 E4 . . ."
+         ],
+         "F": [
+          "A4 . C5 Bb4 A4 G4 F4 .",
+          "F4 . A4 C5 . Bb4 A4 .",
+          "F4~6 . . A4 G4 . . ."
+         ]
+        },
+        "chorus": {
+         "C": [
+          "G4 . A4 B4 C5 . B4 .",
+          "C5 . B4 A4 G4 E4 . .",
+          "C5~6 . . B4 A4 . . ."
+         ],
+         "E": [
+          "B4 . G#4 E4 G#4 B4~2 . .",
+          "E5 . D5 B4 G#4 . B4 .",
+          "B4~6 . . G#4 E4 . . ."
+         ],
+         "Am": [
+          "A4 . C5 B4 A4 G4 E4 .",
+          "C5 . B4 A4 G4 A4~2 . .",
+          "A4~6 . . G4 E4 . . ."
+         ],
+         "F": [
+          "F4 . A4 G4 F4~4 . . .",
+          "A4 . C5 Bb4 A4 G4 F4 .",
+          "F4~6 . . A4 G4 . . ."
+         ],
+         "A": [
+          "C#5~6 . . B4 A4 . . .",
+          "E5 . C#5 B4 A4~4 . . .",
+          "A4~8 . . . . . . ."
+         ]
+        },
+        "outro": {
+         "F": [
+          "A4~6 . . F4 . . . ."
+         ],
+         "C": [
+          "G4~6 . . E4 C4 . . ."
+         ],
+         "E": [
+          "G#4~6 . . B4 E5 . . ."
+         ],
+         "Am": [
+          "A4~8 . . . . . . ."
+         ]
+        }
+       },
+       "rhy": {
+        "intro": "B p . p B p d u B p . p B p d U",
+        "verse": "D d u u d u D d u u d u D d u U",
+        "pre": "D d u u d u D D d u u d u D U",
+        "chorus": "D d u u d u D U D d u u d u D U",
+        "outro": "D d u u d u D d u u d u D . . ."
+       }
+      },
     "lautan":{
-      src:"tab Ultimate Guitar (Dmaj7–C#7–Bm7) + tutorial capo 2",
-      note:"Verse jangly chord 7 let-ring, instrumental break power-chord downstroke rapat mengikuti chord jalan tab-nya; garis vokal mengikuti penempatan chord & frasa lirik tab.",
-      mel:{
-        intro:"4 . 3 4 . 2 3 . 4 . 3 2 . 1 0 . 4 . 3 4 . 5 4 . 3 . 2 1 0 . . .",
-        verse:"4 . 3 4 . 2 3 . 4 . 3 2 . 1 0 . 4 . 3 4 . 5 4 . 3 . 2 1 0 . . .",
-        lead:"0 0 6 0 5 4 3 2 0 0 6 0 5 4 3 2 0 . 6 . 5 4 3 2 1 2 3 4 5 6 7 .",
-        chorus:"7 . 6 5 . 4 5 . 6 . 5 4 3 2 . . . 7 . 6 5 . 4 5 6 . 5 . 4 3 2 1 0 .",
-        bridge:"5 . 4 3 . 2 3 . 4 . 5 . 6 5 4 3 . . 5 . 4 3 . 2 1 2 . 0 . . . . . . .",
-        outro:"4 . 3 2 . 1 0 . . . . . . . . . ."},
-      rhy:{
-        intro:"d . d u . u d u d . d u . u d U",
-        verse:"d . d u . u d u d . d u . u d U",
-        lead:"D D D D D D D x D D D D D D D U",
-        chorus:"D d u u d u D u D d u u d u D U",
-        bridge:"D . D . d u D x D . D . d u D x",
-        outro:"B . p . u . d u D . . . . . . ."}},
+       "src": "tab Ultimate Guitar (Dmaj7–C#7–Bm7) + tutorial capo 2",
+       "note": "Verse jangly chord 7 let-ring, instrumental break power-chord mengikuti chord jalan tab-nya. Sumber nada vokal persis tidak ditemukan di publik, jadi garis vokalnya disusun dari nada chord yang berjalan (C#7 dengan E#/F natural sebagai nada ketiganya) mengikuti frasa lirik tab — bukan transkripsi vokal.",
+       "melBars": {
+        "intro": {
+         "Dmaj7": [
+          "F#4 . A4 C#5 . B4 A4 .",
+          "A4 . C#5 B4 A4 F#4 . .",
+          "F#4~6 . . A4 C#5 . . ."
+         ],
+         "C#7": [
+          "G#4 . B4 . G#4 F4 . .",
+          "B4 . G#4 F4 G#4 . B4 .",
+          "G#4~6 . . B4 C#5 . . ."
+         ],
+         "Bm7": [
+          "A4 . F#4 A4 D5 . C#5 B4",
+          "D5 . C#5 B4 A4 F#4 . .",
+          "A4~6 . . F#4 D4 . . ."
+         ],
+         "F#m": [
+          "C#5 . A4 F#4 A4 . B4 .",
+          "A4 . B4 C#5 B4 A4 . .",
+          "C#5~6 . . A4 F#4 . . ."
+         ],
+         "D": [
+          "D5 . C#5 B4 A4 . F#4 .",
+          "F#4 . A4 D5 C#5 . B4 .",
+          "D5~6 . . A4 F#4 . . ."
+         ],
+         "C#": [
+          "G#4 . B4 C#5 . B4 G#4 .",
+          "C#5 . B4 G#4 F4 . G#4 .",
+          "C#5~6 . . B4 G#4 . . ."
+         ]
+        },
+        "verse": {
+         "Dmaj7": [
+          "F#4 . A4 C#5 . B4 A4 .",
+          "A4 . C#5 B4 A4 F#4 . .",
+          "F#4~6 . . A4 C#5 . . ."
+         ],
+         "C#7": [
+          "G#4 . B4 . G#4 F4 . .",
+          "B4 . G#4 F4 G#4 . B4 .",
+          "G#4~6 . . B4 C#5 . . ."
+         ],
+         "Bm7": [
+          "A4 . F#4 A4 D5 . C#5 B4",
+          "D5 . C#5 B4 A4 F#4 . .",
+          "A4~6 . . F#4 D4 . . ."
+         ],
+         "F#m": [
+          "C#5 . A4 F#4 A4 . B4 .",
+          "A4 . B4 C#5 B4 A4 . .",
+          "C#5~6 . . A4 F#4 . . ."
+         ],
+         "D": [
+          "D5 . C#5 B4 A4 . F#4 .",
+          "F#4 . A4 D5 C#5 . B4 .",
+          "D5~6 . . A4 F#4 . . ."
+         ],
+         "C#": [
+          "G#4 . B4 C#5 . B4 G#4 .",
+          "C#5 . B4 G#4 F4 . G#4 .",
+          "C#5~6 . . B4 G#4 . . ."
+         ]
+        },
+        "lead": {
+         "F#": [
+          "F#4 . F#4 A#4 C#5 . . .",
+          "C#5 . A#4 F#4 . . . ."
+         ],
+         "E": [
+          "E4 . G#4 B4 . . . .",
+          "B4 . G#4 E4 . . . ."
+         ],
+         "D": [
+          "D5 . A4 F#4 . . . .",
+          "F#4 . A4 D5 . . . ."
+         ],
+         "C#": [
+          "C#5 . G#4 F4 . . . .",
+          "F4 . G#4 C#5 . . . ."
+         ],
+         "B": [
+          "B4 . D#5 F#5 . . . .",
+          "F#5 . D#5 B4 . . . ."
+         ],
+         "C": [
+          "C5 . E5 G5 . . . .",
+          "G5 . E5 C5 . . . ."
+         ]
+        },
+        "chorus": {
+         "A": [
+          "E5 . C#5 B4 A4 . B4 .",
+          "C#5 . B4 A4 B4 C#5 . .",
+          "E5~6 . . C#5 B4 . . ."
+         ],
+         "C#m": [
+          "E5 . C#5 B4 G#4 . B4 .",
+          "G#4 . B4 C#5 E5 . B4 .",
+          "E5~6 . . C#5 G#4 . . ."
+         ],
+         "C#": [
+          ". . G#4 B4 C#5~2 . . .",
+          "G#4 . B4 C#5 . B4 G#4 .",
+          "C#5~6 . . B4 G#4 . . ."
+         ],
+         "F#m": [
+          "C#5 . A4 F#4 A4 . B4 .",
+          "A4 . B4 C#5 B4 A4 . .",
+          "C#5~6 . . A4 F#4 . . ."
+         ],
+         "D": [
+          "D5 . C#5 B4 A4 . F#4 .",
+          "F#4 . A4 D5 C#5 . B4 .",
+          "D5~6 . . A4 F#4 . . ."
+         ],
+         "Bm": [
+          "D5 . B4 A4 F#4 . A4 .",
+          "F#4 . A4 D5 C#5 . B4 .",
+          "D5~6 . . B4 F#4 . . ."
+         ],
+         "E": [
+          "B4 . G#4 B4 E5 . D5 B4",
+          "E5 . D5 B4 G#4 . B4 .",
+          "B4~6 . . G#4 E4 . . ."
+         ]
+        },
+        "bridge": {
+         "F#m": [
+          "C#5 . A4 F#4 A4 . B4 .",
+          "A4 . B4 C#5 B4 A4 . .",
+          "C#5~6 . . A4 F#4 . . ."
+         ],
+         "D": [
+          "D5 . C#5 B4 A4 . F#4 .",
+          "F#4 . A4 D5 C#5 . B4 .",
+          "D5~6 . . A4 F#4 . . ."
+         ],
+         "C#m": [
+          "E5 . C#5 B4 G#4 . B4 .",
+          "G#4 . B4 C#5 E5 . B4 .",
+          "E5~6 . . C#5 G#4 . . ."
+         ],
+         "Bm7": [
+          "A4 . F#4 A4 D5 . C#5 B4",
+          "D5 . C#5 B4 A4 F#4 . .",
+          "A4~6 . . F#4 D4 . . ."
+         ],
+         "E": [
+          "B4 . G#4 B4 E5 . D5 B4",
+          "E5 . D5 B4 G#4 . B4 .",
+          "B4~6 . . G#4 E4 . . ."
+         ],
+         "C#": [
+          "G#4 . B4 C#5 . B4 G#4 .",
+          "C#5 . B4 G#4 F4 . G#4 .",
+          "C#5~6 . . B4 G#4 . . ."
+         ]
+        },
+        "outro": {
+         "F#m": [
+          "C#5~6 . . A4 F#4 . . ."
+         ],
+         "E": [
+          "B4~6 . . G#4 E4 . . ."
+         ],
+         "D": [
+          "D5~6 . . A4 F#4 . . ."
+         ],
+         "C#m": [
+          "E5~8 . . . . . . ."
+         ]
+        }
+       },
+       "rhy": {
+        "intro": "d . d u . u d u d . d u . u d U",
+        "verse": "d . d u . u d u d . d u . u d U",
+        "lead": "D D D D D D D x D D D D D D D U",
+        "chorus": "D d u u d u D u D d u u d u D U",
+        "bridge": "D . D . d u D x D . D . d u D x",
+        "outro": "B . p . u . d u D . . . . . . ."
+       }
+      },
     "noah-menghapus-jejakmu":{
-      src:"tab intro/bridge publik (Cadd9–D–Bm–Em fingerpicked)",
-      note:"Intro dan lead bridge nadanya persis tab fingerpicking-nya (hammer-on F#–G di senar e); verse/chorus garis vokalnya mengikuti frasa lagu di atas progresi yang sama.",
-      mel:{
-        intro:". D4 . G4 . D4 . . F#4 G4 F#4 D4 . . . . B3 . F#4 . B3 . F#4 . E4 . F#4 G4 . . . .",
-        verse:"4 . 3 2 . 3 4 . 2 . 1 2 . 0 . . 4 . 3 2 . 3 4 5 . 4 . 3 2 1 0 . .",
-        chorus:"7 . 6 5 . 4 5 . 6 . 5 4 3 2 . . 7 . 6 5 . 4 3 2 . 1 . 2 . 0 . . .",
-        bridge:"E4 F#4 G4 A4 G4 F#4 E4 D4 E4 . G4 F#4 G4 E4 . . E4 F#4 G4 A4 B4 A4 G4 F#4 E4 . D4 E4 . . . .",
-        lead:"E4 F#4 G4 A4 G4 F#4 E4 D4 E4 . G4 F#4 G4 E4 . . E4 F#4 G4 A4 B4 A4 G4 F#4 E4 . D4 E4 . . . .",
-        outro:". D4 . G4 . D4 . . F#4 G4 F#4 D4 . . E4 ."},
-      rhy:{
-        intro:"B . 4 3 4 . 4 3 B . 4 3 5 4 3 .",
-        verse:"B . p . p . p . B . p . d . u .",
-        chorus:"D d u u d u D u D d u u d u D U",
-        bridge:"B p p p B p p p D . d u . u d U",
-        lead:"B p p p B p p p D . d u . u d U",
-        outro:"B . 4 3 4 . 4 3 B . . . . . . ."}},
+       "src": "not angka pianika/kalimba publik (nada vokal) + tab intro Cadd9",
+       "note": "Garis vokal verse/chorus/bridge dari not angka publik lagu ini (1=C, 4/ = F#), ditempatkan per birama di atas progresi Cadd9–D–Bm–Em (chorus sekali belok ke E mayor); intro dan outro dari tab fingerpicking Cadd9 (hammer-on F#–G). Struktur Hero diperpanjang mengikuti frasa vokal not angka itu.",
+       "sections": [
+        [
+         "Intro",
+         "Cadd9:8 D:8 Bm:8 Em:8 Cadd9:8 D:8 Bm:8 Em:8"
+        ],
+        [
+         "Verse",
+         "Cadd9:8 D:8 Bm:8 Em:8 Cadd9:8 D:8 Bm:8 Em:8 Cadd9:8 D:8 Bm:8 Em:8 Cadd9:8 D:8 Bm:8 Em:8"
+        ],
+        [
+         "Chorus",
+         "Cadd9:8 D:8 Bm:8 E:8 Cadd9:8 D:8 Bm:8 Em:8 Cadd9:8 D:8 Bm:8 E:8 Cadd9:8 D:8 Bm:8 Em:8"
+        ],
+        [
+         "Verse 2",
+         "Cadd9:8 D:8 Bm:8 Em:8 Cadd9:8 D:8 Bm:8 Em:8"
+        ],
+        [
+         "Chorus 2",
+         "Cadd9:8 D:8 Bm:8 E:8 Cadd9:8 D:8 Bm:8 Em:8 Cadd9:8 D:8 Bm:8 E:8 Cadd9:8 D:8 Bm:8 Em:8"
+        ],
+        [
+         "Bridge",
+         "Cadd9:8 D:8 Bm:8 Em:8 Cadd9:8 D:8 Bm:8 Em:8"
+        ],
+        [
+         "Chorus akhir",
+         "Cadd9:8 D:8 Bm:8 E:8 Cadd9:8 D:8 Bm:8 Em:8 Cadd9:8 D:8 Bm:8 E:8 Cadd9:8 D:8 Bm:8 Em:8"
+        ],
+        [
+         "Outro",
+         "Cadd9:8 D:8 Bm:8 Em:8 Cadd9:8 D:8 Bm:8 Em:8"
+        ]
+       ],
+       "mel": {
+        "intro": ". D4 . G4 . D4 . . F#4 G4 F#4 D4 . . . . B3 . F#4 . B3 . F#4 . E4 . F#4 G4 . . . .",
+        "verse": [
+         "B4 . A4 B4 A4 B4 . D5 | G4 . G4 A4 A4~2 . . . | A4 . G4 A4 G4 A4 . F#4 | F#4 . F#4 G4 E4 . E4~2 . | B4 . C5 B4 A4 B4 . G4 | E4 . F#4 A4 F#4 . F#4~2 . | F#4 . F#4 F#4 E4 F#4 . E4 | F#4 . E4 F#4 G4 G4 E4~2 . | B4 . A4 B4 A4 B4 . D5 | G4 . G4 A4 A4~2 . . . | A4 . G4 A4 G4 A4 . F#4 | F#4 . F#4 G4 E4 . E4~2 . | E4 . E4 E4 F#4 G4 . E4 | G4 . A4 A4 F#4~4 . . . | F#4 . F#4 F#4 E4 F#4 . G4 | G4 . E4~6 . . . . .",
+         "B4 . A4 B4 A4 B4 . D5 | G4 . G4 A4 A4~2 . . . | A4 . G4 A4 G4 A4 . F#4 | F#4 . F#4 G4 E4~4 . . . | E4 . E4 E4 A4 G4 . E4 | A4 . A4 F#4~4 . . . . | F#4 . F#4 F#4 E4 F#4 . G4 | G4 . E4~6 . . . . ."
+        ],
+        "chorus": [
+         "E4 . F#4 G4 . . . . | D4 . E4 G4 . . . . | G4 . A4~4 . . . . . | A4 . G#4 A4~4 . . . . | F#4 . F#4 E4 F#4 . F#4 . | E4 . F#4 G4 G4 . E4 . | F#4~6 . . E4 . . . . | E4~6 . . . . . . . | E4 . F#4 G4 . . . . | D5 . E5 D5 B4 . A4 . | A4 . F#4~4 . . . . . | F#4 . E4~6 . . . . . | F#4 . F#4 E4 F#4 . F#4 . | E4 . F#4 G4 G4 . E4 . | F#4~6 . . E4 . . . . | E4~6 . . . . . . .",
+         "E4 . F#4 G4 . . . . | D4 . E4 G4 . . . . | G4 . A4~4 . . . . . | A4 . G#4 A4~4 . . . . | F#4 . F#4 E4 F#4 . F#4 . | E4 . F#4 G4 G4 . E4 . | F#4~6 . . E4 . . . . | E4~6 . . . . . . . | E4 . F#4 G4 . . . . | D5 . E5 D5 B4 . A4 . | A4 . F#4~4 . . . . . | F#4 . E4~6 . . . . . | F#4 . F#4 E4 F#4 . F#4 . | E4 . F#4 G4 G4 . E4 . | F#4~6 . . E4 . . . . | E4~6 . . . . . . .",
+         "E4 . F#4 G4 . . . . | D4 . E4 G4 . . . . | G4 . A4~4 . . . . . | A4 . G#4 A4~4 . . . . | F#4 . F#4 E4 F#4 . F#4 . | E4 . F#4 G4 G4 . E4 . | F#4~6 . . E4 . . . . | E4~6 . . . . . . . | E4 . F#4 G4 . . . . | D5 . E5 D5 B4 . A4 . | A4 . F#4~4 . . . . . | F#4 . E4~6 . . . . . | F#4 . F#4 E4 F#4 . F#4 . | E4 . F#4 G4 G4 . E4 . | F#4~6 . . E4 . . . . | E4~8 . . . . . . ."
+        ],
+        "bridge": [
+         "G4 . G4 G4 G4 . E4 . | G4 . F#4~4 . . . . . | F#4 . F#4 F#4 F#4 . E4 . | F#4 . E4~6 . . . . . | G4 . G4 G4 G4 . E4 . | G4 . F#4~4 . . . . . | F#4 . F#4 F#4 F#4 . E4 . | E4~8 . . . . . . ."
+        ],
+        "outro": [
+         ". D4 . G4 . D4 . . | F#4 G4 F#4 D4 . . . . | B3 . F#4 . B3 . F#4 . | E4 . F#4 G4 . . . . | . D4 . G4 . D4 . . | F#4 G4 F#4 D4 . . . . | B3 . F#4 . E4~4 . . . | E4~8 . . . . . . ."
+        ]
+       },
+       "rhy": {
+        "intro": "B . 4 3 4 . 4 3 B . 4 3 5 4 3 .",
+        "verse": "B . p . p . p . B . p . d . u .",
+        "chorus": "D d u u d u D u D d u u d u D U",
+        "bridge": "B p p p B p p p D . d u . u d U",
+        "outro": "B . 4 3 4 . 4 3 B . . . . . . ."
+       }
+      },
     "oasis-wonderwall":{
-      src:"tab Ultimate Guitar capo 2 (ritme sinkop + arpeggio pre-chorus) + letter-notes vokal publik",
-      note:"Genjrengan sinkop senar atas let-ring dari tab UG, arpeggio pre-chorus-nya, dan garis vokal C#–B–A / chorus naik ke E dari letter-notes publik.",
-      mel:{
-        intro:"F#4 . A4 B4 . A4 F#4 . E4 . F#4 A4 . B4 A4 .",
-        verse:"C#5 . B4 A4 . B4 A4 . B4 . A4 B4 C#5 . A4 . C#5 . B4 A4 . B4 A4 B4 . C#5 E5 C#5 . B4 A4 .",
-        pre:"G#4 A4 . B4 F#4 . . G#4 A4 . B4 F#4 . . A4 B4 C#5 . B4 A4 . . . .",
-        chorus:"C#5 . C#5 . A4 . . . F#4 A4 . F#4 A4 A4 C#5 . A4 . C#5 . D5 E5 . A4 . . C#5 . D5 C#5 . B4 A4 .",
-        outro:"A4 . F#4 . C#4 D4 . . A4 . F#4 . C#4 D4 F#4 ."},
-      rhy:{
-        intro:"D d u d u d u d D d u d u d u U",
-        verse:"D d u d u d u d D d u d u d u U",
-        pre:"d . d u . u d u D . d u u d u D",
-        chorus:"D d u u d u D u D d u u d u D U",
-        outro:"B . p . p . p . B . p . d . u ."}},
+       "src": "letter-notes vokal publik (pianokeyboardnotes) + tab Ultimate Guitar capo 2",
+       "note": "Garis vokal dari letter-notes publiknya: verse C#–B–A berulang, pre-chorus G#–A naik ke C#, chorus C# lalu A panjang ditahan (nada panjangnya jadi ekor hold). Genjrengan sinkop senar atas let-ring dari tab UG capo 2.",
+       "mel": {
+        "intro": [
+         "F#4 . A4 B4 . A4 F#4 . | E4 . F#4 A4 . B4 A4 . | B4 . A4 . B4 A4 . . | A4~6 . . F#4 . . . . | F#4 . A4 B4 . A4 F#4 . | E4 . F#4 A4 . B4 A4 . | B4 . A4 . B4 A4 . . | A4~6 . . F#4 . . . . | F#4 . A4 B4 . A4 F#4 . | E4 . F#4 A4 . B4 A4 . | B4 . A4 . B4 A4 . . | A4~6 . . F#4 . . . . | F#4 . A4 B4 . A4 F#4 . | E4 . F#4 A4 . B4 A4 . | B4 . A4 . B4 A4 . . | A4~6 . . F#4 . . . ."
+        ],
+        "verse": [
+         "C#5 . B4 A4 B4 A4 B4 . | B4 . A4 B4 A4 B4 C#5 . | B4 . A4 . B4 A4 . . | B4 A4 . B4 A4 B4 C#5 A4~2 | C#5 . B4 A4 B4 A4 B4 . | B4 . A4 B4 A4 B4 C#5 . | B4 . A4 . B4 A4 . . | B4 A4 . B4 A4~4 . . . | C#5 . B4 A4 B4 A4 B4 . | B4 . A4 B4 A4 B4 C#5 . | B4 . A4 . B4 A4 . . | B4 A4 B4 C#5 A4~4 . . . | C#5 E5 C#5 E5 . F#5~2 . . | E5 . B4~4 . A4~2 . . . | B4 . B4 C#5 A4~4 . . ."
+        ],
+        "pre": [
+         "A4 . B4 C#5 . B4 A4 . | B4 . F#4~6 . . . . . | G#4 A4~6 . . . . . . | A4 . B4 C#5 D5 . C#5 B4 | A4~4 . B4 F#4~2 . . . . | C#5 . B4 A4~4 . . . . | B4 . G#4~6 . . . . . | C#5 . B4 A4 . F#4 . . | B4 . A4 B4 . E5 . . | F#4~4 . A4~4 . . . . ."
+        ],
+        "chorus": [
+         "C#5 . C#5~4 . . . . . | A4~8 . . . . . . . | F#4 A4~2 . F#4 A4 A4 . . | C#5 . A4~6 . . . . . | C#5 . D5 E5~4 . . . . | A4~8 . . . . . . . | C#5 . D5 C#5~2 . B4 . . | A4~8 . . . . . . .",
+         "C#5 . C#5~4 . . . . . | A4~8 . . . . . . . | F#4 A4~2 . F#4 A4 A4 . . | C#5 . A4~6 . . . . . | C#5 . D5 E5~4 . . . . | A4~8 . . . . . . . | C#5 . D5 C#5~2 . B4 . . | A4~8 . . . . . . . | C#5 . C#5~4 . . . . . | A4~8 . . . . . . . | C#5 . D5 C#5~2 . B4 . . | A4~8 . . . . . . ."
+        ],
+        "outro": [
+         "A4~6 . . F#4 . . . . | F#4 . A4 C#5 . B4 A4 . | F#4~6 . . . . . . . | E4 . A4 C#5 . B4 A4 . | A4~6 . . F#4 . . . . | F#4 . A4 C#5 . B4 A4 . | F#4~6 . . . . . . . | E4 . A4 C#5 . B4 A4~2 . | A4~8 . . . . . . ."
+        ]
+       },
+       "rhy": {
+        "intro": "D d u d u d u d D d u d u d u U",
+        "verse": "D d u d u d u d D d u d u d u U",
+        "pre": "d . d u . u d u D . d u u d u D",
+        "chorus": "D d u u d u D u D d u u d u D U",
+        "outro": "B . p . p . p . B . p . d . u ."
+       }
+      },
     "radiohead-no-surprises":{
-      src:"tab Ultimate Guitar ver. 3 + letter-notes glockenspiel/vokal publik",
-      note:"Intro glockenspiel A–C–F–C lalu Bb–C#–F–G persis letter-notes-nya, F ditahan 6 ketuk lalu Bbm 2 ketuk seperti rekaman; chorus vokal Bb–A–G–F–E–E–F–G.",
-      sections:[
-        ["Intro — arpeggio","F:12 Bbm:4 F:12 Bbm:4 F:12 Bbm:4 F:12 Bbm:4"],
-        ["Verse 1","F:12 Bbm:4 F:8 Gm:8 C:8 F:12 Bbm:4 F:12 Bbm:4 F:12 Bbm:4 Gm:8 C:8 F:12 Bbm:4"],
-        ["Chorus","F:12 Bbm:4 F:12 Bbm:4 Gm:8 C:8 Gm:8 C:8 Gm:8 C:8 F:12 Bbm:4 F:12 Bbm:4"],
-        ["Verse 2","F:12 Bbm:4 F:12 Bbm:4 Gm:8 C:8 Gm:8 C:8 F:8 Bbm:8"],
-        ["Bridge","C:8 Bbm:8 C:8 Bbm:8 Gm:8 Bbm:8"],
-        ["Verse 3","F:12 Bbm:4 F:12 Bbm:4 Gm:8 C:8 F:8"],
-        ["Chorus akhir","Gm:8 C:8 F:12 Bbm:4 F:12 Bbm:4"],
-        ["Outro","F:12 Bbm:4 F:12 Bbm:4 F:8"]],
-      mel:{
-        intro:"A4 . C5 . F5 . C5 . A4 . C5 . F5 . C5 . A4 . C5 . F5 . C5 . Bb4 . C#5 . F5 . G5 .",
-        verse:"A4 . A4 A4 G4 F4 A4 Bb4 A4 . A4 A4 G4 F4 Bb4 D5 E4 . E4 F4 G4 A4 . . . A4 . C5 . A4 A4 G4 F4",
-        chorus:"Bb4 A4 G4 F4 E4 E4 F4 G4 Bb4 A4 G4 F4 E4 E4 F4 G4 Bb4 A4 G4 F4 E4 E4 F4 G4 A4 . . F4 . . . .",
-        bridge:"E4 . F4 G4 A4 . G4 F4 E4 . D4 E4 . . . .",
-        outro:"A4 . C5 . F5 . C5 . A4 . C5 . F5 . C5 . Bb4 . C#5 . F5 . G5 ."},
-      rhy:{
-        intro:"B . p . . p . . B . p . p . . .",
-        verse:"B . p . . p . . B . p . p . . .",
-        chorus:"B . p . d . u . B . p . d . u .",
-        bridge:"B . p . . p . . B . p . p . . .",
-        outro:"B . p . . p . . D . . . . . . ."}},
+       "src": "letter-notes glockenspiel publik + analisis vokal kunci F (MusicRadar/Hooktheory)",
+       "note": "Intro glockenspiel A–C–F–C lalu Bb–Db (Db nada ketiga Bbm, bukan C#) dari letter-notes publik; vokal verse/chorus datar melankolis di kunci F mengikuti analisis publiknya, sejajar event F 6 ketuk + Bbm 2 ketuk dan belokan Gm–C — bukan tangga nada generik.",
+       "sections": [
+        [
+         "Intro — arpeggio",
+         "F:12 Bbm:4 F:12 Bbm:4 F:12 Bbm:4 F:12 Bbm:4"
+        ],
+        [
+         "Verse 1",
+         "F:12 Bbm:4 F:8 Gm:8 C:8 F:12 Bbm:4 F:12 Bbm:4 F:12 Bbm:4 Gm:8 C:8 F:12 Bbm:4"
+        ],
+        [
+         "Chorus",
+         "F:12 Bbm:4 F:12 Bbm:4 Gm:8 C:8 Gm:8 C:8 Gm:8 C:8 F:12 Bbm:4 F:12 Bbm:4"
+        ],
+        [
+         "Verse 2",
+         "F:12 Bbm:4 F:12 Bbm:4 Gm:8 C:8 Gm:8 C:8 F:8 Bbm:8"
+        ],
+        [
+         "Bridge",
+         "C:8 Bbm:8 C:8 Bbm:8 Gm:8 Bbm:8"
+        ],
+        [
+         "Verse 3",
+         "F:12 Bbm:4 F:12 Bbm:4 Gm:8 C:8 F:8"
+        ],
+        [
+         "Chorus akhir",
+         "Gm:8 C:8 F:12 Bbm:4 F:12 Bbm:4"
+        ],
+        [
+         "Outro",
+         "F:12 Bbm:4 F:12 Bbm:4 F:8"
+        ]
+       ],
+       "mel": {
+        "intro": "A4 . C5 . F5 . C5 . A4 . C5 . Bb4 . Db5 . F5 . G5 . F5 . C5 . A4 . C5 . Bb4 . Db5 .",
+        "verse": [
+         "A4 . A4 G4 F4 . A4 . | Bb4 . A4 . Bb4 . Db5 . | F4 . G4 A4 . G4 F4 . | Bb4 . A4 G4 Bb4 . D5 . | E4 . G4 A4 G4 E4~2 . . | A4 . A4 G4 F4 . A4 . | Bb4 . A4 . Bb4 . Db5 . | A4 . C5 . A4 G4 F4 . | Bb4 . A4 . Bb4 . Db5 . | F4 . G4 A4 . G4 F4 . | Bb4 . A4 . Bb4 . Db5 . | D5 . Bb4 A4 G4 Bb4 . . | E4 . F4 G4 A4 . G4 . | A4 . C5 . A4 G4 F4 . | Bb4 . A4 . Bb4 . Db5 .",
+         "A4 . A4 G4 F4 . A4 . | Bb4 . A4 . Bb4 . Db5 . | A4 . C5 . A4 G4 F4 . | Bb4 . A4 . Bb4 . Db5 . | Bb4 . A4 G4 Bb4 . D5 . | E4 . G4 A4 G4 E4~2 . . | D5 . Bb4 A4 G4 Bb4 . . | E4 . F4 G4 A4 . G4 . | F4 . G4 A4 . G4 F4 . | Bb4~6 . . Ab4 . . . .",
+         "A4 . A4 G4 F4 . A4 . | Bb4 . A4 . Bb4 . Db5 . | A4 . C5 . A4 G4 F4 . | Bb4 . A4 . Bb4 . Db5 . | D5 . Bb4 A4 G4 Bb4 . . | E4 . F4 G4 A4 . G4 . | A4 . A4 G4 F4 . A4 . | F4~8 . . . . . . ."
+        ],
+        "chorus": [
+         "A4 . G4 F4 . A4 . . | Bb4 . A4 . Bb4 . Db5 . | F4 . G4 A4 . G4 . . | A4 . Bb4 . Bb4 . Db5 . | Bb4 . A4 G4 Bb4 . D5 . | E4 . G4 A4 G4 E4~2 . . | D5 . Bb4 A4 G4 Bb4 . . | E4 . F4 G4 A4 . G4 . | Bb4 . A4 G4 Bb4 . D5 . | E4~4 . G4 . A4 G4 . . | A4 . A4 G4 F4 . A4 . | Bb4 . A4 . Bb4 . Db5 . | F4 . G4 A4 . G4 F4 . | A4 . Bb4 . Bb4~4 . . .",
+         "Bb4 . A4 G4 Bb4 . D5 . | E4 . G4 A4 G4 E4~2 . . | A4 . A4 G4 F4 . A4 . | Bb4 . A4 . Bb4 . Db5 . | F4 . G4 A4 . G4 F4 . | A4 . Bb4 . Bb4~4 . . ."
+        ],
+        "bridge": [
+         "E4 . F4 G4 A4 . G4 . | Db5 . Bb4 Ab4 Bb4 . F4 . | E4 . F4 G4 A4 . G4 . | Bb4~6 . . Ab4 . . . . | D5 . Bb4 A4 G4 Bb4 . . | Bb4~8 . . . . . . ."
+        ],
+        "outro": [
+         "A4 . C5 . F5 . C5 . A4 . C5 . Bb4 . Db5 . F5 . G5 . F5 . C5 . A4 . C5 . Bb4 . Db5 . F4~8 . . . . . . ."
+        ]
+       },
+       "rhy": {
+        "intro": "B . p . . p . . B . p . p . . .",
+        "verse": "B . p . . p . . B . p . p . . .",
+        "chorus": "B . p . d . u . B . p . d . u .",
+        "bridge": "B . p . . p . . B . p . p . . .",
+        "outro": "B . p . . p . . D . . . . . . ."
+       }
+      },
     "radiohead-creep":{
       src:"tab Ultimate Guitar (barre G–B–C–Cm) + tab arpeggio publik",
       note:"Verse arpeggio bass–senar atas (garis kromatik D–D#–E–Eb di atasnya), hentakan senar mati sebelum chorus, chorus digenjreng keras dengan vokal falsetto naik.",
@@ -4739,22 +5550,31 @@
         outro:"B 4 3 4 5 4 3 4 D . . . . . . ."},
       endHits:{verse:[{step:-4,tok:"x"},{step:-1,tok:"x"}]}},
     "radiohead-let-down":{
-      src:"tab Ultimate Guitar + analisis motif arpeggio 5 nada",
-      note:"Motif arpeggio intro/verse 5 nada (C#–D–C#–D–A, varian G#) berputar melawan birama 4/4 seperti aslinya; chorus D–Dsus2–A–D/F# dari tab UG.",
-      mel:{
-        intro:"C#5 D5 C#5 D5 A5 C#5 D5 C#5 D5 G#5",
-        lead:"C#5 D5 C#5 D5 A5 C#5 D5 C#5 D5 G#5",
-        verse:"3 . 2 1 . 2 3 . 4 . 3 2 1 0 . . 3 . 2 1 . 2 3 4 . 5 . 4 3 2 . . .",
-        chorus:"6 . 5 4 . 5 6 . 7 . 6 5 4 3 . . 6 . 5 4 . 5 6 7 . 6 . 5 4 3 2 . .",
-        bridge:"5 . . 4 . . 5 . . 4 . . 5 . . .",
-        outro:"C#5 D5 C#5 D5 A5 C#5 D5 C#5 D5 G#5"},
-      rhy:{
-        intro:"3 4 3 4 5",
-        lead:"3 4 3 4 5",
-        verse:"3 4 3 4 5",
-        chorus:"D . d u . u d u D . d u u d u .",
-        bridge:"B . p . . p . . B . p . p . . .",
-        outro:"3 4 3 4 5"}}
+       "src": "kalimba tab publik (nada chorus/bridge) + analisis vokal MusicRadar + tab arpeggio UG",
+       "note": "Motif arpeggio intro/outro 5 nada (C#–D–C#–D–A, varian G#) berputar melawan 4/4 seperti aslinya; verse vokal turun tangga nada A mayor A ke E sesuai analisis publiknya; chorus D–C#–B–C# dan bridge dari kalimba tab publik lagu ini.",
+       "mel": {
+        "intro": "C#5 D5 C#5 D5 A5 C#5 D5 C#5 D5 G#5",
+        "lead": "C#5 D5 C#5 D5 A5 C#5 D5 C#5 D5 G#5",
+        "verse": [
+         "A4 . G#4 F#4 E4 . . . | E4 . F#4 G#4 B4 . . . | A4 . G#4 F#4 E4 . D4 . | E4~6 . . . D4 E4 . . | A4 . G#4 F#4 E4 . . . | B4 . G#4 F#4 E4 . . . | F#4 . A4 G#4 F#4 E4 . . | E4~8 . . . . . . ."
+        ],
+        "chorus": [
+         "D5 . C#5 B4 C#5~2 . . . | C#5 . B4 A4~4 . . . . | A4 . B4 C#5 D5 . C#5 . | B4 . A4~6 . . . . . | D5 . C#5 B4 A4 . B4 . | C#5~4 . B4 A4 . . . . | C#5 . B4 A4 B4 C#5 . . | A4~8 . . . . . . . | D5 . C#5 B4 C#5~2 . . . | C#5 . B4 A4~4 . . . . | A4 . B4 C#5 D5 . C#5 . | B4 . A4~6 . . . . . | B4 . G#4~4 . . . . . | A4~8 . . . . . . ."
+        ],
+        "bridge": [
+         "A4 A4 A4 A4 C#5 D5 C#5 B4 | A4 . A4 D5 C#5 B4 A4~2 . | A4 A4 A4 A4 C#5 D5 C#5 B4 | D5 . C#5 B4 A4~4 . . ."
+        ],
+        "outro": "C#5 D5 C#5 D5 A5 C#5 D5 C#5 D5 G#5"
+       },
+       "rhy": {
+        "intro": "3 4 3 4 5",
+        "lead": "3 4 3 4 5",
+        "verse": "3 4 3 4 5",
+        "chorus": "D . d u . u d u D . d u u d u .",
+        "bridge": "B . p . . p . . B . p . p . . .",
+        "outro": "3 4 3 4 5"
+       }
+      }
   };
   function heroDemoFor(song){ return HERO_DEMO[song.id] || null; }
   function heroSectionKind(label){
@@ -4769,18 +5589,25 @@
     return "verse";
   }
   var HERO_PC={C:0,"C#":1,Db:1,D:2,"D#":3,Eb:3,E:4,F:5,"F#":6,Gb:6,G:7,"G#":8,Ab:8,A:9,"A#":10,Bb:10,B:11};
+  /* Token melodi demo: nama nada persis (A4, Db5) atau derajat
+     tangga nada, akhiran "!" aksen, akhiran "~n" nada panjang
+     selama n langkah ke-8 (ekor hold-nya mengikuti durasi
+     nada aslinya, mis. A4~8 = ditahan satu birama penuh). */
   function heroDemoTokenMidi(song, kind, tok){
-    var accent=false;
+    var accent=false, durSteps=0;
+    var dm=/~(\d+)$/.exec(tok);
+    if(dm){ durSteps=parseInt(dm[1],10); tok=tok.slice(0,-dm[0].length); }
     if(tok.charAt(tok.length-1)==="!"){ accent=true; tok=tok.slice(0,-1); }
     var m=/^([A-G][#b]?)(-?\d)$/.exec(tok);
     if(m && HERO_PC[m[1]]!==undefined)
-      return {midi:(parseInt(m[2],10)+1)*12+HERO_PC[m[1]], exact:true, accent:accent};
+      return {midi:(parseInt(m[2],10)+1)*12+HERO_PC[m[1]], exact:true,
+        accent:accent, durSteps:durSteps};
     var mel=heroMelodyFor(song);
     if(!mel) return null;
     var mode=(kind==="chorus"||kind==="bridge") ? (mel.cm||mel.m) : mel.m;
     var midi=heroDegreeMidi(mel, mode, tok);
     if(midi===null) return null;
-    return {midi:midi, exact:false, accent:accent};
+    return {midi:midi, exact:false, accent:accent, durSteps:durSteps};
   }
   /* Band pengiring satu birama (dipakai chart biasa & demo). */
   function heroBandForBar(bar, bi, next, eighth, band){
@@ -4971,9 +5798,11 @@
       if(lane===lastLane){ sameLane++; } else { sameLane=0; lastLane=lane; }
       if(sameLane>=2){ lane+=lane>=4?-1:1; sameLane=0; lastLane=lane; }
       notes.push({t:step*eighth, lane:lane, midi:midi, string:str,
-        chord:ev.chord, section:sec.label, perc:perc,
+        chord:ev.chord, section:sec.label, kind:sec.kind,
+        barInSection:Math.floor((step-sec.startStep)/8), perc:perc,
         accent:(tok==="D"||tok==="U"||tok==="B"), state:"pending"});
     }
+    var melOcc={};
     sections.forEach(function(sec){
       var rhyToks=phraseFor(demo.rhy,sec.kind).split(/\s+/);
       for(var s=0;s<sec.steps;s++){
@@ -4984,25 +5813,64 @@
       hits.forEach(function(h){
         rhythmNote(sec.startStep+sec.steps+h.step, h.tok, sec);
       });
-      if(part==="melodi"){
-        var melToks=phraseFor(demo.mel,sec.kind).split(/\s+/);
-        for(var ms=0;ms<sec.steps;ms++){
-          var mtok=melToks[ms%melToks.length];
-          if(!mtok || mtok===".") continue;
-          var parsed=heroDemoTokenMidi(song,sec.kind,mtok);
-          if(!parsed) continue;
-          var keep = diff==="santai"
-            ? (ms%4===0 || parsed.accent)
-            : true;
-          if(!keep) continue;
-          var ev2=eventAt(sec.startStep+ms);
-          var midi2=parsed.midi;
-          if(!parsed.exact && ms%4===0) midi2=heroSnapToChord(midi2,ev2.chord);
-          notes.push({t:(sec.startStep+ms)*eighth, lane:2, midi:midi2,
-            string:midi2>=64?5:midi2>=59?4:midi2>=55?3:midi2>=50?2:midi2>=45?1:0,
-            chord:ev2.chord, section:sec.label, perc:false, melody:true,
-            accent:parsed.accent||ms%16===0, state:"pending"});
+      if(part!=="melodi") return;
+      /* Garis melodi per bagian. Dua bentuk data:
+         (1) demo.mel — frasa nada eksplisit per jenis bagian;
+             bila berupa array, tiap kemunculan bagian itu
+             (verse 1, verse 2, chorus akhir, dst) memakai
+             frasa berikutnya, panjangnya sejajar langkah
+             bagiannya jadi tidak pernah geser dari chord.
+         (2) demo.melBars — template satu birama per chord
+             (Dongker): nada dipilih dari chord yang sedang
+             berjalan di birama itu, varian akhir-frasa di
+             birama ke-4 dan birama terakhir bagian. */
+      var melToks=null;
+      if(demo.melBars){
+        var kindKey=(sec.kind==="verse" &&
+          sec.label.toLowerCase().indexOf("akhir")>=0)
+          ? "outro" : sec.kind;
+        var byChord=demo.melBars[kindKey]||demo.melBars.verse||{};
+        var barCount=Math.floor(sec.steps/8);
+        melToks=[];
+        for(var bi2=0;bi2<barCount;bi2++){
+          var evB=eventAt(sec.startStep+bi2*8);
+          var variants=byChord[evB.chord]||
+            byChord[evB.chord.replace(/7$/,"")]||byChord["*"];
+          if(!variants){ melToks=melToks.concat([".",".",".",".",".",".",".","."]); continue; }
+          var phraseEndBar=(bi2===barCount-1 || bi2%4===3);
+          var tpl=(phraseEndBar && variants.length>2)
+            ? variants[2]
+            : variants[bi2%Math.min(2,variants.length)];
+          melToks=melToks.concat(tpl.split(/\s+/));
         }
+      } else if(demo.mel){
+        var melEntry=demo.mel[sec.kind]||demo.mel.verse||demo.mel.chorus||"";
+        var occ=melOcc[sec.kind]||0;
+        melOcc[sec.kind]=occ+1;
+        var melPhrase=Array.isArray(melEntry)
+          ? melEntry[Math.min(occ,melEntry.length-1)] : melEntry;
+        melToks=melPhrase.split(/\s+/).filter(function(t){ return t!=="|"; });
+      }
+      if(!melToks) return;
+      for(var ms=0;ms<sec.steps;ms++){
+        var mtok=melToks[ms%melToks.length];
+        if(!mtok || mtok===".") continue;
+        var parsed=heroDemoTokenMidi(song,sec.kind,mtok);
+        if(!parsed) continue;
+        var keep = diff==="santai"
+          ? (ms%4===0 || parsed.accent || parsed.durSteps>=6)
+          : true;
+        if(!keep) continue;
+        var ev2=eventAt(sec.startStep+ms);
+        var midi2=parsed.midi;
+        if(!parsed.exact && ms%4===0) midi2=heroSnapToChord(midi2,ev2.chord);
+        notes.push({t:(sec.startStep+ms)*eighth, lane:2, midi:midi2,
+          string:midi2>=64?5:midi2>=59?4:midi2>=55?3:midi2>=50?2:midi2>=45?1:0,
+          chord:ev2.chord, section:sec.label, kind:sec.kind,
+          barInSection:Math.floor(ms/8), perc:false, melody:true,
+          durSteps:parsed.durSteps||0,
+          phraseEnd:ms>=sec.steps-8,
+          accent:parsed.accent||ms%16===0, state:"pending"});
       }
     });
     notes.sort(function(a,b){ return a.t-b.t; });
@@ -5018,6 +5886,7 @@
       });
     }
     notes=heroApplySync(song,notes,backing,band,duration);
+    heroAssignHolds(notes, part, diff, eighth, duration);
     return {notes:notes, backing:backing, band:band, bars:bars,
       duration:duration, bpm:bpm, part:part, demo:true};
   }
@@ -5100,6 +5969,94 @@
     return suf.indexOf("m")===0 && suf.indexOf("maj")!==0;
   }
 
+
+  /* ============================================================
+     Nada panjang (hold/sustain) Senara Hero.
+     Nada yang durasi aslinya panjang — nada vokal/lead yang
+     ditahan, chord yang dibiarkan berdengung (let-ring/ring-out)
+     — tampil sebagai kepala nada dengan ekor mengikuti
+     durasinya; pemain menekan lalu MENAHAN jalur selama ekor
+     lewat. Kandidatnya dari struktur lagu, bukan semua nada:
+     (1) durasi eksplisit dari data melodi (token ~n),
+     (2) nada sebelum jeda napas frasa (gap ke nada berikutnya
+         cukup panjang, terutama akhir frasa/chorus/bridge/outro),
+     (3) aksen chord akhir frasa di part Ritme walau genjrengnya
+         rapat (chord-nya let-ring di atas ketukan berikutnya).
+     Ekor tidak pernah menabrak nada berikutnya di jalur yang
+     sama (pemain harus sempat melepas lalu menekan lagi), dua
+     ekor tidak pernah aktif bersamaan, dan jarak antar-ekor
+     dijaga supaya chart tetap bisa dimainkan. Santai: gap
+     minimum lebih kecil (ekor lebih sering) dan toleransi
+     lepasnya lebih besar (lihat HERO_DIFF.grace). */
+  function heroAssignHolds(notes, part, diff, eighth, duration){
+    notes.forEach(function(n){ n.dur=0; n.hold=false; });
+    if(!notes.length) return;
+    var maxDur=part==="melodi" ? 3.4 : 2.8;
+    var minGapSteps=part==="melodi"
+      ? (diff==="santai" ? 2.2 : 2.6)
+      : (diff==="santai" ? 1.8 : 1.9);
+    var cands=[];
+    notes.forEach(function(n, idx){
+      if(n.perc) return;
+      var next=notes[idx+1]||null;
+      var gap=next ? next.t-n.t : (duration-n.t)+1.4;
+      var nextSame=null;
+      for(var j=idx+1;j<notes.length;j++){
+        if(notes[j].lane===n.lane){ nextSame=notes[j]; break; }
+        if(notes[j].t-n.t>5) break;
+      }
+      var explicit=n.durSteps ? n.durSteps*eighth : 0;
+      var melPhraseEnd=part==="melodi" && n.accent &&
+        (n.phraseEnd || n.barInSection%4===3) &&
+        gap>=1.9*eighth;
+      var phraseAccent=part==="ritme" && n.accent &&
+        (((n.kind==="chorus"||n.kind==="bridge"||n.kind==="outro") &&
+          n.barInSection%2===1) ||
+         ((n.kind==="verse"||n.kind==="pre") &&
+          n.barInSection%4===3));
+      if(!explicit && gap<minGapSteps*eighth && !phraseAccent &&
+         !melPhraseEnd) return;
+      var desired=explicit || Math.min(gap-0.08, maxDur);
+      if(phraseAccent && !explicit)
+        desired=Math.min(Math.max(gap-0.08, eighth*3.2), 1.35);
+      if(nextSame) desired=Math.min(desired, nextSame.t-n.t-0.32);
+      if(!next) desired=Math.min(Math.max(desired,1.6), 4.2);
+      desired=Math.min(desired, maxDur, duration+0.55-n.t);
+      if(desired<0.42) return;
+      var prio=(explicit?100:0)+(n.phraseEnd?30:0)+
+        ((n.kind==="chorus"||n.kind==="bridge"||n.kind==="outro")?15:0)+
+        (n.accent?10:0)+Math.min(gap,3)*5-
+        (n.kind==="intro"?5:0);
+      cands.push({n:n, dur:desired, prio:prio});
+    });
+    cands.sort(function(a,b){ return b.prio-a.prio || a.n.t-b.n.t; });
+    var minSpacing=diff==="santai" ? 2.6 : diff==="ngebut" ? 1.6 : 2.0;
+    var maxFrac=part==="melodi"
+      ? (diff==="santai" ? 0.35 : diff==="ngebut" ? 0.14 : 0.16)
+      : (diff==="santai" ? 0.30 : diff==="ngebut" ? 0.06 : 0.07);
+    var maxHolds=Math.max(4, Math.ceil(notes.length*maxFrac));
+    var chosen=[];
+    cands.forEach(function(c){
+      if(chosen.length>=maxHolds) return;
+      var start=c.n.t, end=start+c.dur;
+      for(var i=0;i<chosen.length;i++){
+        var o=chosen[i];
+        if(start<o.end+0.12 && end>o.start-0.12){
+          /* Ekor boleh dipendekkan sampai sebelum ekor lain
+             mulai, tapi tidak boleh mulai di tengah ekor lain. */
+          if(start<o.start && o.start-start>=0.55)
+            end=Math.min(end, o.start-0.12);
+          else return;
+        }
+        if(Math.abs(start-o.start)<minSpacing) return;
+      }
+      if(end-start<0.42) return;
+      c.n.dur=end-start;
+      c.n.hold=true;
+      chosen.push({start:start, end:end});
+    });
+  }
+
   /* Bangun chart satu lagu: nada pemain (part Melodi atau
      Ritme/Chord) + gitar pengiring + band (drum/bass/pad).
      Backing/band sama di kedua part. Mengembalikan
@@ -5117,6 +6074,7 @@
       var pat=heroPatternFor(song, sec.label);
       sec.chords.forEach(function(chord, ci){
         bars.push({t:t, chord:chord, section:sec.label, pat:pat,
+          barInSection:ci,
           len:pat.steps.length, energy:heroEnergyFor(sec.label),
           style:heroStyleFor(pat), sectionStart:ci===0,
           lastOfSection:ci===sec.chords.length-1});
@@ -5161,7 +6119,8 @@
           lane += lane>=4 ? -1 : 1; sameLane=0; lastLane=lane;
         }
         notes.push({t:nt, lane:lane, midi:midi, string:str, chord:chord,
-          section:bar.section, perc:perc,
+          section:bar.section, kind:heroSectionKind(bar.section),
+          barInSection:bar.barInSection||0, perc:perc,
           accent:(tok==="D"||tok==="U"||tok==="B"),
           state:"pending"});
       }
@@ -5172,6 +6131,7 @@
     if(part==="melodi")
       notes=heroBuildMelodyNotes(song, bars, diff, eighth);
     notes=heroApplySync(song,notes,backing,band,duration);
+    heroAssignHolds(notes, part, diff, eighth, duration);
     return {notes:notes, backing:backing, band:band, bars:bars,
       duration:duration, bpm:bpm, part:part};
   }
@@ -5190,8 +6150,10 @@
     b.textContent=song.artist+" — "+song.title;
     info.appendChild(b);
     var mel=heroMelodyFor(song);
+    var holdCount=chart.notes.filter(function(n){ return n.hold; }).length;
     var tail=" · "+(song.pattern.estimate?"±":"")+song.pattern.bpm+" BPM · durasi "+
-      (song.sync ? "" : "±")+heroFmtDur(chart.duration)+" · "+chart.notes.length+" nada di tingkat "+
+      (song.sync ? "" : "±")+heroFmtDur(chart.duration)+" · "+chart.notes.length+" nada ("+
+      holdCount+" nada panjang berekor, tahan jalurnya) di tingkat "+
       HERO_DIFF[hero.diff].label+". ";
     if(song.sync)
       tail+="Lagu ini "+song.sync.label+" — tempo dan struktur biramanya "+
@@ -5206,7 +6168,7 @@
     } else if(hero.part==="melodi"){
       tail+="Part Melodi — "+heroMelodyLabel(song)+
         (mel ? " ("+mel.d+")" : "")+
-        ": garis vokal/lead per bagian, jalur rendah di kiri, tinggi di kanan. ";
+        ": garisnya disusun dari nada chord yang sedang berjalan + tangga nada kunci lagunya (ketukan kuat selalu nada chord), bukan transkripsi vokal persis; jalur rendah di kiri, tinggi di kanan. ";
     } else {
       tail+="Part Ritme/Chord — nada mengikuti pola genjreng/petikan chord-nya. "+
         "("+heroMelodyLabel(song)+" bila kamu pindah ke part Melodi.) ";
@@ -5276,12 +6238,13 @@
     road.addColorStop(1,"rgba(245,234,211,.13)");
     ctx.fillStyle=road; ctx.fill();
 
-    /* Kilat jalur saat dipukul */
+    /* Kilat jalur saat dipukul / menyala selama jalur ditahan */
     var now=actx ? actx.currentTime : 0;
     for(lane=0;lane<5;lane++){
       var age=now-hero.flashes[lane];
-      if(age<0.22 && hero.state==="playing"){
-        var a=0.30*(1-age/0.22);
+      var laneHeld=hero.laneDownCount[lane]>0;
+      if((age<0.22 || laneHeld) && hero.state==="playing"){
+        var a=laneHeld ? 0.20 : 0.30*(1-age/0.22);
         var topL=heroPoint(g,lane,0), botL=heroPoint(g,lane,1.12);
         ctx.beginPath();
         ctx.moveTo(topL.x-topL.laneW/2,topL.y);
@@ -5324,22 +6287,76 @@
           ctx.fillText(bar.section.toUpperCase(), bl.x-bl.laneW/2+6, bl.y-6);
         }
       }
+      /* Ekor nada panjang (hold) digambar sebelum kepala nada:
+         pita mengikuti perspektif jalur dari kepala ke ujung
+         durasinya. Menyala emas selama ditahan, meredup kalau
+         dilepas di tengah, abu-abu kalau kepalanya meleset. */
+      for(i=0;i<hero.notes.length;i++){
+        var hn=hero.notes[i];
+        if(!hn.hold) continue;
+        if(hn.t-songTime>approach) break;
+        var tailEnd=hn.t+hn.dur;
+        if(tailEnd<songTime-0.25) continue;
+        var pHead=1-(hn.t-songTime)/approach;
+        var pTail=1-(tailEnd-songTime)/approach;
+        if(pTail<0) continue;
+        var headClamped=Math.min(pHead,1.02);
+        var tailClamped=Math.max(pTail,0);
+        if(headClamped<=tailClamped) continue;
+        var hp=heroPoint(g,hn.lane,headClamped);
+        var tp=heroPoint(g,hn.lane,tailClamped);
+        var hw=hp.laneW*0.30, tw=Math.max(2,tp.laneW*0.30);
+        var holdingNow=hn.state==="holding" &&
+          hero.laneDownCount[hn.lane]>0;
+        var released=hn.state==="holding" && !holdingNow &&
+          songTime>hn.t;
+        ctx.beginPath();
+        ctx.moveTo(tp.x-tw,tp.y);
+        ctx.lineTo(tp.x+tw,tp.y);
+        ctx.lineTo(hp.x+hw,hp.y);
+        ctx.lineTo(hp.x-hw,hp.y);
+        ctx.closePath();
+        if(hn.state==="miss") ctx.fillStyle="rgba(140,130,115,.30)";
+        else if(holdingNow) ctx.fillStyle="rgba(255,215,106,.85)";
+        else if(released) ctx.fillStyle="rgba(150,135,110,.28)";
+        else ctx.fillStyle=HERO_LANE_COLORS[hn.lane];
+        ctx.globalAlpha=holdingNow||hn.state==="miss"||released
+          ? 1 : 0.55;
+        ctx.fill();
+        ctx.globalAlpha=1;
+        /* Garis inti terang di tengah ekor */
+        ctx.beginPath();
+        ctx.moveTo(tp.x,tp.y); ctx.lineTo(hp.x,hp.y);
+        ctx.lineWidth=Math.max(1.6,hw*0.42);
+        ctx.strokeStyle=holdingNow ? "rgba(255,250,238,.95)"
+          : "rgba(255,250,238,.45)";
+        ctx.stroke();
+        /* Ujung ekor */
+        ctx.beginPath(); ctx.arc(tp.x,tp.y,Math.max(2.5,tw*0.8),0,Math.PI*2);
+        ctx.fillStyle=holdingNow ? "#ffd76a"
+          : (hn.state==="miss" ? "rgba(140,130,115,.5)"
+             : HERO_LANE_COLORS[hn.lane]);
+        ctx.fill();
+      }
       /* Nada jatuh */
       for(i=0;i<hero.notes.length;i++){
         var n=hero.notes[i];
         if(n.state==="hit") continue;
         var p=1-(n.t-songTime)/approach;
         if(p<0) break;
-        if(p>1.16) continue;
+        if(n.state==="holding") p=Math.min(p,1);
+        else if(p>1.16) continue;
         var pt=heroPoint(g,n.lane,p);
         var r=Math.max(5, pt.laneW*(n.accent?0.40:0.355));
-        var missed=n.state==="miss";
+        var missed=n.state==="miss" ||
+          (n.state==="holding" && hero.laneDownCount[n.lane]===0 &&
+           songTime>n.t);
         ctx.beginPath(); ctx.arc(pt.x,pt.y,r,0,Math.PI*2);
         ctx.fillStyle=missed ? "rgba(140,130,115,.55)" : HERO_LANE_COLORS[n.lane];
         ctx.fill();
-        ctx.lineWidth=Math.max(2,r*0.16);
+        ctx.lineWidth=n.hold ? Math.max(3,r*0.24) : Math.max(2,r*0.16);
         ctx.strokeStyle=missed ? "rgba(245,234,211,.35)"
-          : (n.accent ? "#ffd76a" : "rgba(255,250,238,.95)");
+          : (n.hold || n.accent ? "#ffd76a" : "rgba(255,250,238,.95)");
         ctx.stroke();
         ctx.beginPath(); ctx.arc(pt.x,pt.y,r*0.42,0,Math.PI*2);
         ctx.fillStyle=missed ? "rgba(60,52,42,.6)" : "rgba(20,12,5,.88)";
@@ -5369,11 +6386,22 @@
       var rp=heroPoint(g,lane,1);
       var rr=rp.laneW*0.40;
       var flashAge=now-hero.flashes[lane];
-      var hot=hero.state==="playing" && flashAge<0.18;
+      var laneDown=hero.laneDownCount[lane]>0;
+      var hot=hero.state==="playing" && (flashAge<0.18 || laneDown);
+      var holdActive=false;
+      if(laneDown) for(var hi2=0;hi2<hero.notes.length;hi2++){
+        var hnote=hero.notes[hi2];
+        if(hnote.t>songTime+0.3) break;
+        if(hnote.state==="holding" && hnote.lane===lane){
+          holdActive=true; break;
+        }
+      }
       ctx.beginPath(); ctx.arc(rp.x,g.hitY,rr,0,Math.PI*2);
       ctx.fillStyle=hot ? HERO_LANE_COLORS[lane] : "rgba(18,10,4,.85)";
       ctx.fill();
-      ctx.lineWidth=3.2; ctx.strokeStyle=HERO_LANE_COLORS[lane]; ctx.stroke();
+      ctx.lineWidth=holdActive?5:3.2;
+      ctx.strokeStyle=holdActive ? "#ffd76a" : HERO_LANE_COLORS[lane];
+      ctx.stroke();
       ctx.beginPath(); ctx.arc(rp.x,g.hitY,rr*0.45,0,Math.PI*2);
       ctx.fillStyle=hot ? "rgba(255,250,238,.95)" : "rgba(245,234,211,.25)";
       ctx.fill();
@@ -5778,6 +6806,22 @@
     heroRefreshInfo();
   }
 
+  /* ----- Nada panjang: tekan, tahan, lepas, sambung -----
+     Kepala nada dinilai seperti ketukan biasa. Selama ekornya
+     lewat dan jalur ditahan, skor tick berjalan dan combo
+     terjaga. Melepas di tengah menghentikan tick dan
+     menurunkan penilaian kepala (Sempurna -> Bagus) bila yang
+     ditahan kurang dari ambang kesulitan, tapi combo TIDAK
+     putus; menekan lagi dalam masa tenggang (HERO_DIFF.grace,
+     Santai paling lama) menyambung tick-nya. Ekor yang ditahan
+     sampai ujung memberi bonus. */
+  function heroActiveHold(lane){
+    for(var i=0;i<hero.notes.length;i++){
+      var n=hero.notes[i];
+      if(n.state==="holding" && n.lane===lane) return n;
+    }
+    return null;
+  }
   function heroPress(lane){
     if(hero.state!=="playing" || hero.paused || !actx) return;
     hero.flashes[lane]=actx.currentTime;
@@ -5791,16 +6835,39 @@
       var dt=Math.abs(n.t-songTime);
       if(dt<=win.good && dt<bestDt){ best=n; bestDt=dt; }
     }
-    if(!best) return; /* pukul kosong: cuma kilat, tanpa hukuman */
-    best.state="hit";
+    if(!best){
+      /* Menyambung ekor yang sempat terlepas. */
+      var hold=heroActiveHold(lane);
+      if(hold && songTime<hold.t+hold.dur){
+        if(hold.releasedAt!==null &&
+           songTime-hold.releasedAt<=win.grace+0.35)
+          heroJudge("Sambung!","good");
+        hold.releasedAt=null;
+        heroRefreshHud();
+      }
+      return; /* pukul kosong: cuma kilat, tanpa hukuman */
+    }
     hero.judged++;
     hero.combo++;
     if(hero.combo>hero.maxCombo) hero.maxCombo=hero.combo;
     var perfect=bestDt<=win.perfect;
+    best.headPerfect=perfect;
     if(perfect){ hero.counts.perfect++; hero.score+=300*heroMultiplier(); }
     else { hero.counts.good++; hero.score+=100*heroMultiplier(); }
+    if(best.hold){
+      best.state="holding";
+      best.heldTime=0;
+      best.tickAcc=0;
+      best.releasedAt=null;
+      best.downgraded=false;
+      best.bonusGiven=false;
+    } else {
+      best.state="hit";
+    }
     heroHitSound(best, perfect);
-    heroJudge(perfect?"Sempurna!":"Bagus", perfect?"perfect":"good");
+    heroJudge(best.hold ? (perfect?"Sempurna — tahan!":"Bagus — tahan!")
+                        : (perfect?"Sempurna!":"Bagus"),
+              perfect?"perfect":"good");
     var g=heroGeom(), rp=heroPoint(g,lane,1);
     for(var k=0;k<12;k++){
       var ang=Math.random()*Math.PI*2, sp=26+Math.random()*72;
@@ -5809,6 +6876,85 @@
         color:HERO_LANE_COLORS[lane], born:actx.currentTime});
     }
     heroRefreshHud();
+  }
+  function heroRelease(lane){
+    if(hero.state!=="playing" || hero.paused) return;
+    var hold=heroActiveHold(lane);
+    if(!hold) return;
+    var songTime=heroSongTime();
+    if(songTime>=hold.t+hold.dur) return;
+    hold.releasedAt=Math.max(songTime, hold.t);
+    var frac=hold.dur>0 ? hold.heldTime/hold.dur : 1;
+    if(hold.headPerfect && !hold.downgraded &&
+       frac<HERO_DIFF[hero.diff].holdKeep){
+      hold.downgraded=true;
+      hero.counts.perfect--;
+      hero.counts.good++;
+    }
+    if(songTime>hold.t+0.05 && frac<0.92)
+      heroJudge("Lepas…","miss");
+    heroRefreshHud();
+  }
+  /* Tick + penyelesaian ekor, dipanggil tiap frame loop.
+     dt dihitung dari jam chart, jadi jeda (band suspend /
+     file berhenti) tidak pernah menghukum pemain. */
+  function heroUpdateHolds(songTime){
+    var dt=songTime-hero.lastSongTime;
+    hero.lastSongTime=songTime;
+    if(dt<0 || dt>0.25) dt=0;
+    var changed=false;
+    for(var i=0;i<hero.notes.length;i++){
+      var n=hero.notes[i];
+      if(n.t>songTime+0.05 && n.state!=="holding") break;
+      if(n.state!=="holding") continue;
+      var end=n.t+n.dur;
+      if(songTime>=n.t && songTime<end &&
+         hero.laneDownCount[n.lane]>0){
+        n.heldTime+=dt;
+        n.tickAcc+=dt;
+        if(n.tickAcc>=0.2){
+          var ticks=Math.floor(n.tickAcc/0.2);
+          n.tickAcc-=ticks*0.2;
+          hero.score+=20*ticks*heroMultiplier();
+          changed=true;
+          if(actx && Math.random()<0.7){
+            var g=heroGeom(), rp=heroPoint(g,n.lane,1);
+            hero.particles.push({x:rp.x+(Math.random()-0.5)*24,
+              y:g.hitY-6, vx:(Math.random()-0.5)*30,
+              vy:-46-Math.random()*30, r:2+Math.random()*2.4,
+              color:"#ffd76a", born:actx.currentTime});
+          }
+        }
+      }
+      if(songTime>=end){
+        n.state="hit";
+        var frac=n.dur>0 ? n.heldTime/n.dur : 1;
+        var full=hero.laneDownCount[n.lane]>0 ||
+          frac>=(hero.diff==="santai"?0.78:0.88);
+        if(full && !n.bonusGiven){
+          n.bonusGiven=true;
+          hero.score+=150*heroMultiplier();
+          heroJudge("Tahan penuh!","perfect");
+          changed=true;
+        }
+      }
+    }
+    if(changed) heroRefreshHud();
+  }
+  function heroLaneDown(lane){
+    if(lane<0||lane>4) return;
+    hero.laneDownCount[lane]++;
+    if(hero.laneDownCount[lane]===1) heroPress(lane);
+  }
+  function heroLaneUp(lane){
+    if(lane<0||lane>4) return;
+    if(hero.laneDownCount[lane]>0) hero.laneDownCount[lane]--;
+    if(hero.laneDownCount[lane]===0) heroRelease(lane);
+  }
+  function heroResetLanes(){
+    hero.laneDownCount=[0,0,0,0,0];
+    hero.pointerLanes={};
+    hero.keyLanes={};
   }
 
   function heroLoop(){
@@ -5885,6 +7031,7 @@
     $("heroProgressFill").style.width=
       Math.max(0,Math.min(100,songTime/hero.duration*100))+"%";
 
+    heroUpdateHolds(songTime);
     heroDraw(songTime);
     if(songTime>hero.duration+0.9) heroFinish();
     else if(hero.mode==="file" && songTime>0 && heroFileAudio().ended)
@@ -5923,6 +7070,7 @@
     hero.counts={perfect:0, good:0, miss:0};
     hero.backingIdx=0; hero.bandIdx=0; hero.missIdx=0; hero.barIdx=-1;
     hero.particles=[]; hero.countLast=99; hero.paused=false;
+    heroResetLanes(); hero.lastSongTime=-99;
     hero.state="playing";
     $("heroResults").hidden=true;
     $("heroPauseOverlay").hidden=true;
@@ -6027,6 +7175,13 @@
     }
     $("heroPauseOverlay").hidden=true;
     $("heroPauseBtn").textContent="❚❚ Jeda";
+    /* Ekor yang sedang ditahan tidak dihukum karena jeda:
+       masa tenggang menyambungnya mulai lagi dari sekarang. */
+    hero.lastSongTime=heroSongTime();
+    hero.notes.forEach(function(n){
+      if(n.state==="holding" && hero.laneDownCount[n.lane]===0)
+        n.releasedAt=heroSongTime();
+    });
   }
   function heroResetHud(){
     hero.score=0; hero.combo=0; hero.maxCombo=0; hero.judged=0;
@@ -6038,6 +7193,7 @@
   function heroStop(){
     if(hero.state!=="playing") return;
     hero.state="idle"; hero.paused=false;
+    heroResetLanes();
     if(hero.fileWait){ clearTimeout(hero.fileWait.timer); hero.fileWait=null; }
     hero.fileFrozenSong=null;
     heroFileAudio().pause();
@@ -6055,6 +7211,7 @@
   }
   function heroFinish(){
     hero.state="done";
+    heroResetLanes();
     if(hero.fileWait){ clearTimeout(hero.fileWait.timer); hero.fileWait=null; }
     hero.fileFrozenSong=null;
     heroFileAudio().pause();
@@ -6276,33 +7433,86 @@
       sel.scrollIntoView({behavior:"smooth", block:"center"});
     });
 
-    /* Sentuh / klik jalur: seluruh lebar arena dibagi lima */
-    heroCanvas.addEventListener("pointerdown", function(e){
-      e.preventDefault();
+    /* Sentuh / klik jalur: seluruh lebar arena dibagi lima.
+       Tiap jari (pointerId) dilacak sendiri, jadi satu jari bisa
+       MENAHAN nada panjang di jalurnya sementara jari lain
+       mengetuk jalur lain; menggeser jari pindah jalur juga
+       bekerja (lepas jalur lama, tekan jalur baru). */
+    function heroPointerLane(e){
       var r=heroCanvas.getBoundingClientRect();
       var lane=Math.floor((e.clientX-r.left)/r.width*5);
-      heroPress(Math.max(0,Math.min(4,lane)));
+      return Math.max(0,Math.min(4,lane));
+    }
+    heroCanvas.addEventListener("pointerdown", function(e){
+      e.preventDefault();
+      var lane=heroPointerLane(e);
+      hero.pointerLanes[e.pointerId]=lane;
+      if(heroCanvas.setPointerCapture){
+        try{ heroCanvas.setPointerCapture(e.pointerId); }catch(err){}
+      }
+      heroLaneDown(lane);
     });
+    heroCanvas.addEventListener("pointermove", function(e){
+      if(hero.pointerLanes[e.pointerId]===undefined) return;
+      var lane=heroPointerLane(e);
+      var old=hero.pointerLanes[e.pointerId];
+      if(lane!==old){
+        hero.pointerLanes[e.pointerId]=lane;
+        heroLaneUp(old);
+        heroLaneDown(lane);
+      }
+    });
+    function heroPointerEnd(e){
+      var lane=hero.pointerLanes[e.pointerId];
+      if(lane===undefined) return;
+      delete hero.pointerLanes[e.pointerId];
+      heroLaneUp(lane);
+    }
+    heroCanvas.addEventListener("pointerup", heroPointerEnd);
+    heroCanvas.addEventListener("pointercancel", heroPointerEnd);
     heroCanvas.addEventListener("contextmenu", function(e){ e.preventDefault(); });
 
-    /* Keyboard game: D F G H J / 1-5, Spasi/P jeda. Capture supaya
-       spasi tidak ikut memicu "chord berikutnya" selagi main. */
+    /* Keyboard game: D F G H J / 1-5 ditekan dan DITAHAN untuk
+       nada panjang, Spasi/P jeda. Capture supaya spasi tidak
+       ikut memicu "chord berikutnya" selagi main. */
+    function heroKeyLane(e){
+      var key=(e.key||"").toLowerCase();
+      var lane=HERO_LANE_KEYS.indexOf(key.toUpperCase());
+      if(lane<0 && key>="1" && key<="5") lane=parseInt(key,10)-1;
+      return lane;
+    }
     document.addEventListener("keydown", function(e){
       if(hero.state!=="playing") return;
       if(e.target && (e.target.tagName==="INPUT"||
                       e.target.tagName==="TEXTAREA"||
                       e.target.tagName==="SELECT")) return;
       var key=(e.key||"").toLowerCase();
-      var lane=HERO_LANE_KEYS.indexOf(key.toUpperCase());
-      if(lane<0 && key>="1" && key<="5") lane=parseInt(key,10)-1;
+      var lane=heroKeyLane(e);
       if(lane>=0){
         e.preventDefault(); e.stopPropagation();
-        if(!e.repeat) heroPress(lane);
+        if(!e.repeat && !hero.keyLanes[key]){
+          hero.keyLanes[key]=lane+1;
+          heroLaneDown(lane);
+        }
       } else if(e.code==="Space" || key==="p" || key==="escape"){
         e.preventDefault(); e.stopPropagation();
         if(!e.repeat){ if(hero.paused) heroResume(); else heroPause(); }
       }
     }, true);
+    document.addEventListener("keyup", function(e){
+      var key=(e.key||"").toLowerCase();
+      if(hero.keyLanes[key]){
+        var lane=hero.keyLanes[key]-1;
+        delete hero.keyLanes[key];
+        heroLaneUp(lane);
+      }
+    }, true);
+    window.addEventListener("blur", function(){
+      Object.keys(hero.keyLanes).forEach(function(key){
+        heroLaneUp(hero.keyLanes[key]-1);
+      });
+      hero.keyLanes={};
+    });
 
     document.addEventListener("visibilitychange", function(){
       if(document.hidden) heroPause();
