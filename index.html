@@ -6,7 +6,7 @@
 <meta name="color-scheme" content="light dark" />
 <link rel="icon" href="data:," />
 <title>Senara — Gitar Virtual &amp; Katalog Chord Lagu</title>
-<meta name="description" content="Senara adalah gitar virtual dengan gitar 3D interaktif — akustik, Strat, dan Tele — dan katalog 54 lagu dari 13 artis, termasuk Dongker, Radiohead, Oasis, dan Adele. Chord di kunci asli rekaman, pola genjreng dan petikan otomatis per lagu, panel lirik yang kamu tempel sendiri, dan Senara Hero — game ritme lima jalur dari lagu-lagu yang sama, dengan pilihan part Melodi (garis vokal dinyanyikan vokal sintesis di register vokal aslinya, atau dimainkan lead gitar) atau Ritme/Chord. Lagu andalan demo chart-nya diriset dari tab." />
+<meta name="description" content="Senara adalah gitar virtual dengan gitar 3D interaktif — akustik, Strat, dan Tele — dan katalog 54 lagu dari 13 artis, termasuk Dongker, Radiohead, Oasis, dan Adele. Chord di kunci asli rekaman, pola genjreng dan petikan otomatis per lagu, panel lirik yang kamu tempel sendiri, dan Senara Hero — game ritme lima jalur dari lagu-lagu yang sama, dengan pilihan part Melodi (garis vokal dinyanyikan vokal sintesis di register vokal aslinya, atau dimainkan lead gitar) atau Ritme/Chord. Tiap lagu punya preset bunyi mengikuti rekaman aslinya — model gitar, drive, EQ, reverb/delay, dan mixing band per lagu — yang aktif otomatis di mode chord dan Senara Hero. Lagu andalan demo chart-nya diriset dari tab." />
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700;12..96,800&family=IBM+Plex+Mono:wght@500;600&family=Public+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -502,6 +502,24 @@
   .drive-wrap{display:inline-flex; align-items:center; gap:9px}
   .drive-wrap[hidden]{display:none}
   .tone-wrap[hidden]{display:none}
+  /* ---------- Preset bunyi per lagu ---------- */
+  .preset-box{position:relative; margin-top:12px; background:rgba(255,244,220,.05);
+    border:1px solid rgba(255,244,220,.18); border-radius:16px; padding:13px 16px}
+  .preset-head{display:flex; flex-wrap:wrap; align-items:baseline; gap:4px 10px}
+  .preset-tag{font-family:"IBM Plex Mono",monospace; font-size:.68rem; font-weight:600;
+    letter-spacing:.09em; text-transform:uppercase; color:var(--gold)}
+  .preset-name{font-weight:700; color:var(--cream); font-size:.95rem; line-height:1.45}
+  .preset-override{color:var(--cream-dim); font-size:.85rem; line-height:1.55; margin:6px 0 0}
+  .preset-override b{color:var(--cream)}
+  .preset-details{margin-top:8px}
+  .preset-details summary{cursor:pointer; color:var(--cream-dim); font-size:.85rem;
+    font-weight:700; min-height:32px; display:flex; align-items:center}
+  .preset-grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(128px,1fr));
+    gap:7px 14px; margin-top:6px}
+  .preset-grid div{font-size:.82rem; color:var(--cream-dim); line-height:1.45}
+  .preset-grid b{display:block; color:var(--cream); font-size:.86rem}
+  .hero-preset-note{color:var(--muted); font-size:.88rem; line-height:1.5; margin:-2px 0 8px}
+  .hero-preset-note b{color:var(--ink)}
 
   /* ---------- Gitar 3D ---------- */
   .g3d-bar{position:relative; display:flex; flex-wrap:wrap; align-items:center; gap:9px; margin-top:14px}
@@ -1040,6 +1058,17 @@
           </span>
         </div>
         <p class="model-note" id="modelNote"></p>
+        <div class="preset-box" id="presetBox">
+          <div class="preset-head">
+            <span class="preset-tag">Preset lagu</span>
+            <span class="preset-name" id="presetName"></span>
+          </div>
+          <p class="preset-override" id="presetOverride" hidden></p>
+          <details class="preset-details">
+            <summary>Rincian preset — tone, master, bass, drum, mixing</summary>
+            <div class="preset-grid" id="presetGrid"></div>
+          </details>
+        </div>
 
         <div class="g3d-bar">
           <div class="g3d-toggle" role="group" aria-label="Tampilan gitar">
@@ -1125,7 +1154,7 @@
     <div class="section-head">
       <div class="titles">
         <h2 id="heroGameTitle">Senara Hero</h2>
-        <p class="note">Game ritme lima jalur dari katalog yang sama, lengkap dengan musiknya: <b>band pengiring Senara</b> (drum, bass, dan gitar mengikuti chord serta energi tiap bagian lagu) atau <b>file lagu dari HP-mu sendiri</b>. Pilih part-nya: <b>Melodi</b> memainkan garis vokal lagunya di register vokal aslinya — nada rendah di jalur kiri, nada tinggi di jalur kanan — atau <b>Ritme/Chord</b> memainkan pola genjreng/petikan chord-nya. Bunyi melodinya <b>Vokal</b> (bawaan): vokal sintesis aaah/ooh yang menyanyikan garis itu, pria rendah atau perempuan hangat mengikuti artisnya — ini vokal sintesis mengikuti melodi asli, <b>bukan rekaman vokal artis</b>; rekaman asli hanya lewat mode File lagumu. Atau pilih <b>Gitar</b> buat mendengar garis yang sama sebagai lead gitar. Gitar band pengiringnya mengikuti <b>model gitar pilihanmu</b> — Akustik, Strat, atau Tele lengkap dengan Clean/Crunch-nya, dipilih langsung di bawah ini.</p>
+        <p class="note">Game ritme lima jalur dari katalog yang sama, lengkap dengan musiknya: <b>band pengiring Senara</b> (drum, bass, dan gitar mengikuti chord serta energi tiap bagian lagu) atau <b>file lagu dari HP-mu sendiri</b>. Pilih part-nya: <b>Melodi</b> memainkan garis vokal lagunya di register vokal aslinya — nada rendah di jalur kiri, nada tinggi di jalur kanan — atau <b>Ritme/Chord</b> memainkan pola genjreng/petikan chord-nya. Bunyi melodinya <b>Vokal</b> (bawaan): vokal sintesis aaah/ooh yang menyanyikan garis itu, pria rendah atau perempuan hangat mengikuti artisnya — ini vokal sintesis mengikuti melodi asli, <b>bukan rekaman vokal artis</b>; rekaman asli hanya lewat mode File lagumu. Atau pilih <b>Gitar</b> buat mendengar garis yang sama sebagai lead gitar. Tiap lagu membuka dengan <b>preset bunyi rekaman aslinya</b> — model gitar, drive, tone/EQ, reverb dan delay, sampai level bass, drum, pad, vokal, dan master-nya disetel per lagu, di mode chord maupun di sini. Kamu tetap bisa mengganti model gitar atau drive manual di bawah ini; pilihan manualmu menang sampai lagu diganti, lalu preset lagu berikutnya yang mengambil alih.</p>
       </div>
       <span class="count-badge">54 lagu · 2 part · 3 kesulitan</span>
     </div>
@@ -1174,6 +1203,7 @@
       <button type="button" class="btn-hero-start" id="heroStart">▶ Mulai main</button>
     </div>
     <p class="hero-model-note" id="heroModelNote" aria-live="polite"></p>
+    <p class="hero-preset-note" id="heroPresetNote"></p>
     <p class="hero-info" id="heroInfo"></p>
     <div class="hero-file-panel" id="heroFilePanel" hidden>
       <h3>Pakai file lagu sendiri</h3>
@@ -1274,9 +1304,9 @@
       <div class="guide-item"><span class="guide-num" aria-hidden="true">6</span><div><h3>Sumber chord &amp; kunci asli</h3><p>Lagu-lagu katalog punya tautan sumbernya di bawah urutan chord — umumnya tab <b>Ultimate Guitar</b> versi original, khusus No Surprises cover tab+chord <b>GuitarZero2Hero</b> dan Let Down tutorial chord mudah <b>Sinta Nz</b> di YouTube — dan progresinya mengikuti sumber tersebut. Bila isi tab tidak terbaca penuh dari luar, progresi dicocokkan dengan aransemen yang sama dari sumber chord publik dan capo disimpulkan dari bentuk chord serta kunci asli rekaman — jadi tidak semua capo terverifikasi langsung dari header tab UG. Pola genjreng/petikan ditandai <b>hasil riset tab/tutorial</b> bila tab-nya memang memuat cara memainkannya (mis. intro Menghapus Jejakmu, Rumah Ke Rumah, Desember, Sebelah Mata, arpeggio Street Spirit, genjrengan DD UUDU Let Down, genjreng Wonderwall, arpeggio piano Someone Like You), dan <b>pendekatan karakter</b> bila Ultimate Guitar tidak mencantumkan pola genjreng — yang terakhir meniru rasa rekamannya, bukan transkripsi persis. Bila tab memakai capo (misalnya Kata Mereka capo 2 bentuk G, Berjalan Lebih Jauh capo 3 bentuk A, Best Friend capo 2 bentuk E, Television capo 5 bentuk C, Hannah Montana capo 3 bentuk D, Wonderwall capo 2 bentuk Em7, No Surprises bentuk D capo 3 dari cover GuitarZero2Hero, Let Down bentuk G capo 2 dari tutorial Sinta Nz), Senara membuka lagu itu <b>dengan capo tersebut terpasang</b>: yang ditampilkan besar adalah bentuk chord tab-nya, sedangkan yang berbunyi tetap nada asli rekaman. Khusus <b>Lautan Bunga Warna Terang</b>: chord-nya dari tab Ultimate Guitar tanpa capo (kunci asli F#m), dan capo fret 2 bentuk Cmaj7–B7–Am7 yang terpasang saat lagu dibuka berasal dari tutorial akustiknya, bukan dari tab UG. Seluruh katalog juga dicek silang dengan <b>riset AI per lagu</b> (24 Des 2026): yang cocok dicatat di info lagu, yang berbeda hanya diterapkan bila terverifikasi sumber publik — hasil riset AI yang bertentangan dengan tab/sumber publik tidak dipakai, dan itu dikatakan apa adanya di info tiap lagu. Tempo bertanda <b>± / estimasi</b> berarti sumber publiknya berbeda-beda — geser slider-nya hingga nyaman di suaramu.</p></div></div>
       <div class="guide-item"><span class="guide-num" aria-hidden="true">7</span><div><h3>Bagian Naif di Kisah Sedih Kontemporer</h3><p>Chorus lagu ini menyisipkan interpolasi <b>“Air dan Api”</b> dari Naif. Perhatikan chord intro/verse-nya: <b>G–B7–Am7–D7</b>, bukan B–Am–D polos — di situlah letak fals-nya bila tertukar. Genjrengannya rapat eighth-note beraksen tiap ketukan dengan sinkop di akhir birama.</p></div></div>
       <div class="guide-item"><span class="guide-num" aria-hidden="true">8</span><div><h3>Capo: bentuk vs bunyi</h3><p>Kontrol <b>Capo</b> di panel gitar (fret 0–7, slider atau tombol −/+) bekerja seperti capo beneran. Lagu tetap berbunyi di kunci aslinya, tetapi <b>bentuk chord yang ditampilkan turun sesuai fret capo</b> — contohnya No Surprises berbunyi F, dengan capo 3 bentuknya D, Bbm menjadi Gm, Gm menjadi Em, C menjadi A, Bb menjadi G. Panel gitar, chip urutan chord, bar lirik, dan pad chord semuanya menampilkan <b>Bentuk · Bunyi</b>, dan garis hitam di senar menunjukkan posisi caponya. Setiap lagu membuka dengan <b>capo rekomendasi tab-nya</b> (Wonderwall 2, Television 5, Hannah Montana 3, lagu tanpa capo di tab-nya membuka di 0); tombol <b>Capo asli lagu</b> mengembalikan ke rekomendasi itu, <b>Reset</b> melepas capo. Bentuk yang paling enak dipencet biasanya yang chord-nya terbuka (C, G, D, A, E, Am, Em) — coba geser caponya sampai bentuknya ramah di jari, bunyinya tidak akan fals.</p></div></div>
-      <div class="guide-item"><span class="guide-num" aria-hidden="true">9</span><div><h3>Senara Hero — part Melodi &amp; Ritme/Chord</h3><p>Di bagian <b>Senara Hero</b>, semua 54 lagu katalog bisa dimainkan sebagai game lima jalur lengkap dengan musiknya, dalam dua part. <b>Part Melodi</b>: nada yang jatuh mengikuti garis vokal/lead lagu — kontur dan ritme frasanya berubah per bagian (intro, verse, chorus, bridge, outro) — dan jalurnya dipetakan dari tinggi nada, rendah di kiri dan tinggi di kanan; pukulan yang kena membunyikan nada melodi itu di atas backing — dinyanyikan vokal sintesis aaah/ooh (formant, vibrato alami masuk belakangan, napas tipis) di register vokal asli lagunya sebagai bunyi bawaan, atau dimainkan lead gitar clean dipick bila Bunyi melodi kamu pindah ke Gitar; bisa diganti selagi main buat membandingkan. Vokal sintesis ini mengikuti melodi aslinya, bukan rekaman vokal artis — rekaman asli hanya lewat File laguku. Intro riff/lead tetap gitar, glockenspiel No Surprises tetap bell, Someone Like You tetap piano pengiring dengan vokal perempuan menyanyikan garis vokalnya. Sebelas lagu andalan (lima Dongker, Menghapus Jejakmu, Wonderwall, No Surprises, Creep, Let Down, Someone Like You) chart-nya diriset sampai level tab dan ditandai <b>Chart: riset tab</b> di atas arena: chord per bagian persis tab-nya, pola ritme khasnya (genjrengan sinkop Wonderwall, arpeggio Creep + hentakan senar mati sebelum chorus, genjrengan DD UUDU bentuk G–D–Em–C capo 2 Let Down dengan motif arpeggio 5 nada intro/outro yang berputar melawan 4/4, arpeggio eighth-note bentuk D capo 3 No Surprises dari cover GuitarZero2Hero, D-D-U-U-D-U Disarankan di Bandung, power-chord break Lautan, arpeggio piano A–C#m/G#–F#m–D Someone Like You), dan garis melodi per bagian dari tab/letter-notes/not angka publik — untuk Dongker, yang sumber nada vokal persisnya tidak ditemukan di publik, garis vokalnya disusun dari nada chord yang berjalan mengikuti frasa liriknya di register vokal pria rendah dan ditandai apa adanya — kecuali Kisah Sedih Kontemporer, yang register dan kontur frasanya dicek dari analisis pitch rekaman aslinya. Lagu lain ditandai <b>Melodi: pendekatan chord</b> (nada chord + tangga nada kunci). Semuanya bukan transkripsi persis rekaman. <b>Part Ritme/Chord</b> memainkan pola genjreng/petikan chord-nya. Register melodi sebelas lagu andalan diaudit ke vokal artisnya — Dongker dan vokal Indonesia lain pria rendah (Kisah Sedih Kontemporer mayoritas F#3–B3, puncak D4–E4 dari analisis pitch rekaman aslinya, frasa verse bergerak F#3–G3–A3–B3 dan naik C#4/D4/E4 di ujung frasa, chorus Naif di wilayah yang sama), Thom Yorke rendah, Liam Gallagher tengah, Adele perempuan — tidak ada lagi melodi seoktaf terlalu tinggi yang terdengar seperti tukang es krim. Gitar backing Hero mengikuti model gitar terpilih — akustik, Strat, atau Tele, lengkap dengan Clean/Crunch-nya — dan pemilihnya ada langsung di layar Hero, tersinkron dengan panel gitar. Sebelas lagu andalan diperlakukan per lagu seperti rekamannya: register melodi/arpeggio di wilayah aslinya, timbre hangat sustain, pola ritme khas tiap lagu (verse palm mute Bertaruh Pada Api dan Menghapus Jejakmu, verse sparse Selepas Hujan, genjreng D-D-U-U-D-U Disarankan di Bandung), dan band-nya menyesuaikan — balada/folk drum pelan, intro Wonderwall gitar saja tanpa drum, No Surprises arpeggio eighth-note bentuk D capo 3 bunyi F (tanpa capo fret 5–6, lead tinggi fret 14–17) dengan drum lullaby sangat pelan dan warna glockenspiel sangat tipis hanya di intro/interlude/outro; garis vokalnya dinyanyikan vokal sintesis pria rendah, Someone Like You piano lembut di register aslinya tanpa drum dengan vokal perempuan di atasnya. Musiknya <b>Band Senara</b> (drum, bass, gitar pengiring sintesis mengikuti karakter tiap lagu) atau <b>File laguku</b> (file audio dari HP-mu, diputar lokal dan tersimpan hanya di perangkat ini per lagu — otomatis termuat lagi kunjungan berikutnya, tidak diunggah, tidak ikut ke perangkat lain, bisa dihapus lewat <b>Hapus file tersimpan</b>; selaraskan pakai <b>offset ± milidetik</b> atau <b>ketuk kalibrasi</b>, lagu bertanda terselaraskan offset-nya otomatis, jeda/ulang ikut mengendalikan file-nya) — keduanya jalan di kedua part. Ketuk jalur di HP atau tekan <b>D F G H J</b> (atau 1–5) di desktop tepat saat nada menyentuh garis pukul; <b>nada panjang berekor</b> (nada vokal/lead yang ditahan, chord let-ring/ring-out) ditekan lalu <b>ditahan jalurnya</b> sampai ekornya habis buat skor tick + bonus tahan penuh — melepas di tengah menurunkan penilaian tanpa langsung memutus combo, dan bisa disambung lagi sebentar sesudahnya. <b>Santai</b> nadanya jarang, jatuhnya pelan, dan ekornya paling toleran; <b>Ngebut</b> rapat dan cepat — di chart riset tab kerapatannya dari pola aslinya sendiri, bukan nada tambahan. Skor, combo, dan akurasi berjalan langsung, dan di akhir outro kamu dapat grade <b>S/A/B/C</b>.</p></div></div>
+      <div class="guide-item"><span class="guide-num" aria-hidden="true">9</span><div><h3>Senara Hero — part Melodi &amp; Ritme/Chord</h3><p>Di bagian <b>Senara Hero</b>, semua 54 lagu katalog bisa dimainkan sebagai game lima jalur lengkap dengan musiknya, dalam dua part. <b>Part Melodi</b>: nada yang jatuh mengikuti garis vokal/lead lagu — kontur dan ritme frasanya berubah per bagian (intro, verse, chorus, bridge, outro) — dan jalurnya dipetakan dari tinggi nada, rendah di kiri dan tinggi di kanan; pukulan yang kena membunyikan nada melodi itu di atas backing — dinyanyikan vokal sintesis aaah/ooh (formant, vibrato alami masuk belakangan, napas tipis) di register vokal asli lagunya sebagai bunyi bawaan, atau dimainkan lead gitar clean dipick bila Bunyi melodi kamu pindah ke Gitar; bisa diganti selagi main buat membandingkan. Vokal sintesis ini mengikuti melodi aslinya, bukan rekaman vokal artis — rekaman asli hanya lewat File laguku. Intro riff/lead tetap gitar, glockenspiel No Surprises tetap bell, Someone Like You tetap piano pengiring dengan vokal perempuan menyanyikan garis vokalnya. Sebelas lagu andalan (lima Dongker, Menghapus Jejakmu, Wonderwall, No Surprises, Creep, Let Down, Someone Like You) chart-nya diriset sampai level tab dan ditandai <b>Chart: riset tab</b> di atas arena: chord per bagian persis tab-nya, pola ritme khasnya (genjrengan sinkop Wonderwall, arpeggio Creep + hentakan senar mati sebelum chorus, genjrengan DD UUDU bentuk G–D–Em–C capo 2 Let Down dengan motif arpeggio 5 nada intro/outro yang berputar melawan 4/4, arpeggio eighth-note bentuk D capo 3 No Surprises dari cover GuitarZero2Hero, D-D-U-U-D-U Disarankan di Bandung, power-chord break Lautan, arpeggio piano A–C#m/G#–F#m–D Someone Like You), dan garis melodi per bagian dari tab/letter-notes/not angka publik — untuk Dongker, yang sumber nada vokal persisnya tidak ditemukan di publik, garis vokalnya disusun dari nada chord yang berjalan mengikuti frasa liriknya di register vokal pria rendah dan ditandai apa adanya — kecuali Kisah Sedih Kontemporer, yang register dan kontur frasanya dicek dari analisis pitch rekaman aslinya. Lagu lain ditandai <b>Melodi: pendekatan chord</b> (nada chord + tangga nada kunci). Semuanya bukan transkripsi persis rekaman. <b>Part Ritme/Chord</b> memainkan pola genjreng/petikan chord-nya. Register melodi sebelas lagu andalan diaudit ke vokal artisnya — Dongker dan vokal Indonesia lain pria rendah (Kisah Sedih Kontemporer mayoritas F#3–B3, puncak D4–E4 dari analisis pitch rekaman aslinya, frasa verse bergerak F#3–G3–A3–B3 dan naik C#4/D4/E4 di ujung frasa, chorus Naif di wilayah yang sama), Thom Yorke rendah, Liam Gallagher tengah, Adele perempuan — tidak ada lagi melodi seoktaf terlalu tinggi yang terdengar seperti tukang es krim. Preset bunyi tiap lagu (model gitar, drive verse/chorus, EQ bass-mid-treble-presence, reverb, delay, chorus/tremolo, level bass/drum/pad/vokal, lebar stereo, dinamika verse ke chorus, dan master yang dinormalisasi antar lagu) aktif otomatis di mode chord maupun Hero; ganti model/drive manual kapan pun — pilihan manual menang sampai lagu diganti. Sebelas lagu andalan diperlakukan per lagu seperti rekamannya: register melodi/arpeggio di wilayah aslinya, timbre hangat sustain, pola ritme khas tiap lagu (verse palm mute Bertaruh Pada Api dan Menghapus Jejakmu, verse sparse Selepas Hujan, genjreng D-D-U-U-D-U Disarankan di Bandung), dan band-nya menyesuaikan — balada/folk drum pelan, intro Wonderwall gitar saja tanpa drum, No Surprises arpeggio eighth-note bentuk D capo 3 bunyi F (tanpa capo fret 5–6, lead tinggi fret 14–17) dengan drum lullaby sangat pelan dan warna glockenspiel sangat tipis hanya di intro/interlude/outro; garis vokalnya dinyanyikan vokal sintesis pria rendah, Someone Like You piano lembut di register aslinya tanpa drum dengan vokal perempuan di atasnya. Musiknya <b>Band Senara</b> (drum, bass, gitar pengiring sintesis mengikuti karakter tiap lagu) atau <b>File laguku</b> (file audio dari HP-mu, diputar lokal dan tersimpan hanya di perangkat ini per lagu — otomatis termuat lagi kunjungan berikutnya, tidak diunggah, tidak ikut ke perangkat lain, bisa dihapus lewat <b>Hapus file tersimpan</b>; selaraskan pakai <b>offset ± milidetik</b> atau <b>ketuk kalibrasi</b>, lagu bertanda terselaraskan offset-nya otomatis, jeda/ulang ikut mengendalikan file-nya) — keduanya jalan di kedua part. Ketuk jalur di HP atau tekan <b>D F G H J</b> (atau 1–5) di desktop tepat saat nada menyentuh garis pukul; <b>nada panjang berekor</b> (nada vokal/lead yang ditahan, chord let-ring/ring-out) ditekan lalu <b>ditahan jalurnya</b> sampai ekornya habis buat skor tick + bonus tahan penuh — melepas di tengah menurunkan penilaian tanpa langsung memutus combo, dan bisa disambung lagi sebentar sesudahnya. <b>Santai</b> nadanya jarang, jatuhnya pelan, dan ekornya paling toleran; <b>Ngebut</b> rapat dan cepat — di chart riset tab kerapatannya dari pola aslinya sendiri, bukan nada tambahan. Skor, combo, dan akurasi berjalan langsung, dan di akhir outro kamu dapat grade <b>S/A/B/C</b>.</p></div></div>
       <div class="guide-item"><span class="guide-num" aria-hidden="true">10</span><div><h3>Audio &amp; volume</h3><p>Gunakan <b>earphone atau speaker</b> agar bunyi senar terasa penuh; speaker HP saja cenderung tipis. Bila bunyi pecah saat genjreng keras, turunkan slider <b>Volume</b> di panel Semua chord — speaker kecil mudah jebol pada nada bass.</p></div></div>
-      <div class="guide-item"><span class="guide-num" aria-hidden="true">11</span><div><h3>Gitar 3D</h3><p>Panel gitar membuka dengan gitar 3D dan tiga pilihan model: <b>Akustik</b> (bodi kayu + soundhole), <b>Strat</b> (bodi solid double-cutaway, tiga single-coil, tremolo), dan <b>Tele</b> (single-cutaway, bridge plate, dua pickup) — pilihanmu tersimpan, dan bunyinya ikut model: akustik renyah beresonansi bodi (serangan pick tegas, sustain meluruh hangat), Strat clean bright, Tele lebih tajam, plus toggle <b>Clean/Crunch</b> untuk drive ringan gitar listriknya (limiter tetap menjaga tidak clipping). Semua model sama interaktifnya: <b>seret</b> untuk memutar (sudutnya dibatasi supaya tidak terbalik membingungkan), <b>cubit atau scroll</b> untuk zoom, tombol <b>− / +</b> dan <b>Reset sudut</b> di atasnya, dan <b>ketuk senar</b> di modelnya untuk memetik senar itu. Label senar <b>E–A–D–G–B–e</b> dan nomor fret tetap terbaca selagi diputar. <b>Titik oranye</b> di fretboard adalah posisi jari bentuk chord yang sedang berjalan — senar kosong ditandai cincin emas, senar yang tidak dipetik tanda × merah, dan chord barre digambar sebagai palang — sedangkan <b>capo</b> terlihat menempel melintang di fretnya dan ikut berpindah saat kamu menggeser kontrol capo. Senar yang berbunyi, termasuk saat lagu dimainkan otomatis, <b>bergetar dan menyala emas</b> sesuai senarnya. Kalau HP-mu terasa berat, ganti ke <b>Senar 2D</b> — tampilan senar lama tetap ada dan semua fitur berjalan sama.</p></div></div>
+      <div class="guide-item"><span class="guide-num" aria-hidden="true">11</span><div><h3>Gitar 3D</h3><p>Panel gitar membuka dengan gitar 3D dan tiga pilihan model: <b>Akustik</b> (bodi kayu + soundhole), <b>Strat</b> (bodi solid double-cutaway, tiga single-coil, tremolo), dan <b>Tele</b> (single-cutaway, bridge plate, dua pickup) — tiap lagu membuka dengan preset bunyi rekaman aslinya (model, drive, tone, reverb/delay, mixing band) dan pilihan manualmu menang sampai lagu diganti; bunyinya ikut model: akustik renyah beresonansi bodi (serangan pick tegas, sustain meluruh hangat), Strat clean bright, Tele lebih tajam, plus toggle <b>Clean/Crunch</b> untuk drive ringan gitar listriknya (limiter tetap menjaga tidak clipping). Semua model sama interaktifnya: <b>seret</b> untuk memutar (sudutnya dibatasi supaya tidak terbalik membingungkan), <b>cubit atau scroll</b> untuk zoom, tombol <b>− / +</b> dan <b>Reset sudut</b> di atasnya, dan <b>ketuk senar</b> di modelnya untuk memetik senar itu. Label senar <b>E–A–D–G–B–e</b> dan nomor fret tetap terbaca selagi diputar. <b>Titik oranye</b> di fretboard adalah posisi jari bentuk chord yang sedang berjalan — senar kosong ditandai cincin emas, senar yang tidak dipetik tanda × merah, dan chord barre digambar sebagai palang — sedangkan <b>capo</b> terlihat menempel melintang di fretnya dan ikut berpindah saat kamu menggeser kontrol capo. Senar yang berbunyi, termasuk saat lagu dimainkan otomatis, <b>bergetar dan menyala emas</b> sesuai senarnya. Kalau HP-mu terasa berat, ganti ke <b>Senar 2D</b> — tampilan senar lama tetap ada dan semua fitur berjalan sama.</p></div></div>
     </div>
   </section>
 
@@ -2642,6 +2672,411 @@
     return r ? {fret:r[0], note:r[1]} : {fret:0, note:"sesuai tab Ultimate Guitar-nya"};
   }
 
+
+  /* ---------- Preset bunyi per lagu ----------
+     Tiap lagu membuka dengan preset mengikuti karakter rekaman
+     aslinya, berlaku di mode chord (genjreng/petikan manual dan
+     pola otomatis) DAN Senara Hero (gitar pengiring, drum, bass,
+     pad, vokal/lead). Yang diatur: model gitar (akustik steel /
+     nylon / Strat / Tele / piano), drive verse dan chorus
+     (0-1, kontinu — bukan cuma Clean/Crunch), EQ bass-mid-treble
+     + presence, kecerahan serangan senar, resonansi body akustik,
+     reverb (level + ukuran ruang), delay mengikuti tempo lagu
+     (div = kelipatan ketukan; 0,75 = dotted-eighth), chorus,
+     tremolo, lo-fi (lowpass ala bedroom pop), master lagu yang
+     dinormalisasi antar lagu, level gitar/bass/drum/pad/vokal/
+     lead, karakter drum (ukuran ekor, snare, hi-hat), tone bass
+     dan pad, lebar stereo + pan gitar, dinamika verse vs chorus,
+     dan glue compressor mixing-nya.
+     User tetap bisa override model gitar / drive / jenis senar
+     manual: override menang sampai lagu diganti, lalu preset
+     lagu berikutnya mengambil alih lagi. */
+  var PRESET_DEF={model:"akustik",drive:0,driveC:null,eq:[0,0,0],pres:0,
+    bright:1,body:1,rev:0.085,revSize:1.7,delay:0,chorus:0,trem:0,tremHz:5,
+    lofi:0,master:1,gtr:1,bass:1,bassTone:720,drum:1,drumSize:1,snareHz:1900,
+    hatHz:7600,pad:1,padTone:1300,vocal:1,lead:1,width:1,pan:0,
+    dynV:0.94,dynC:1.05,glue:0.45,label:""};
+  var PRESET_ARTIST={
+    "Dongker":{model:"strat",drive:0.38,eq:[1,-1,2],pres:2,bright:1.12,
+      rev:0.07,revSize:1.4,master:0.98,bass:1.05,bassTone:800,drum:1.05,
+      pad:0.5,vocal:1.05,width:1.15,dynV:0.92,dynC:1.08,glue:0.4,gtr:1.05},
+    "Noah":{model:"strat",drive:0.3,eq:[1.5,0.5,1],pres:1,bright:1,
+      rev:0.13,revSize:2.6,master:0.96,bass:1,drum:1,drumSize:1.15,
+      pad:1.2,padTone:1600,vocal:1.1,width:1.2,dynV:0.88,dynC:1.1,glue:0.75},
+    "Dewa 19":{model:"strat",drive:0.35,eq:[1,1,1],pres:0.5,bright:0.98,
+      rev:0.15,revSize:3,master:0.96,bass:1.05,drum:1.05,drumSize:1.2,
+      pad:1.4,padTone:1500,vocal:1.1,width:1.25,dynV:0.87,dynC:1.12,glue:0.8},
+    "Bernadya":{model:"akustik",eq:[0.5,0,1.5],pres:1.5,bright:1.08,body:1.25,
+      rev:0.045,revSize:0.9,master:1.04,bass:0.7,drum:0.55,drumSize:0.8,
+      pad:0.35,vocal:1.25,width:0.8,dynV:0.95,dynC:1.03,glue:0.3,gtr:1.1},
+    "Hindia":{model:"strat",drive:0.5,eq:[2,0.5,-0.5],pres:0,bright:0.88,
+      rev:0.08,revSize:1.6,master:0.97,bass:1.15,bassTone:650,drum:1.1,
+      drumSize:1.1,pad:0.6,vocal:1,width:1.1,dynV:0.9,dynC:1.1,glue:0.55},
+    ".Feast":{model:"strat",drive:0.65,eq:[2,1.5,-1],pres:0,bright:0.85,
+      rev:0.06,revSize:1.3,master:0.95,bass:1.2,bassTone:620,drum:1.15,
+      drumSize:1.15,pad:0.4,vocal:1,width:1.15,dynV:0.88,dynC:1.12,glue:0.6},
+    "Jason Ranti":{model:"akustik",eq:[0,0.5,0.5],pres:0.5,bright:1.02,body:1.15,
+      rev:0.035,revSize:0.8,master:1.03,bass:0.65,drum:0.45,drumSize:0.75,
+      pad:0.2,vocal:1.2,width:0.75,dynV:0.96,dynC:1.02,glue:0.2,gtr:1.08},
+    "Banda Neira":{model:"akustik",eq:[0.5,0,0.5],pres:0.5,bright:1,body:1.2,
+      rev:0.06,revSize:1.4,master:1.02,bass:0.75,drum:0.55,drumSize:0.85,
+      pad:0.5,vocal:1.18,width:0.9,dynV:0.93,dynC:1.05,glue:0.3,gtr:1.05},
+    "Efek Rumah Kaca":{model:"tele",drive:0.3,eq:[0,-1.5,2.5],pres:2.5,
+      bright:1.22,chorus:0.12,rev:0.07,revSize:1.5,master:0.98,bass:0.95,
+      drum:1,pad:0.4,vocal:1,width:1.2,dynV:0.92,dynC:1.08,glue:0.45},
+    "Rex Orange County":{model:"akustik",eq:[1.5,1,-2],pres:-1,bright:0.9,
+      body:1.1,rev:0.06,revSize:1.2,lofi:0.35,master:1,bass:1.05,bassTone:600,
+      drum:0.8,drumSize:0.85,snareHz:1500,hatHz:6500,pad:0.8,padTone:1100,
+      vocal:1.1,width:0.95,dynV:0.94,dynC:1.04,glue:0.5},
+    "Radiohead":{model:"strat",drive:0.3,eq:[1,0,1],pres:0.5,bright:1,
+      rev:0.1,revSize:2.2,master:0.97,bass:1.05,drum:1,pad:0.7,vocal:1.05,
+      width:1.2,dynV:0.9,dynC:1.08,glue:0.55},
+    "Oasis":{model:"strat",drive:0.7,eq:[1.5,1,2],pres:2,bright:1.1,
+      chorus:0.08,rev:0.09,revSize:1.8,master:0.94,bass:1.1,drum:1.2,
+      drumSize:1.3,snareHz:1700,pad:0.5,vocal:1.05,width:1.4,
+      dynV:0.92,dynC:1.08,glue:0.7,gtr:1.15},
+    "Adele":{model:"piano",eq:[1,0,0.5],pres:0.5,bright:0.95,
+      rev:0.12,revSize:2.8,master:1.02,bass:0,drum:0,pad:0,vocal:1.25,
+      width:1,dynV:0.88,dynC:1.1,glue:0.5}
+  };
+  var PRESET_SONG={
+    /* Dongker — indie rock Bandung, elektrik clean-crunch terang */
+    "selepas":{drive:0.15,driveC:0.28,bright:1.05,rev:0.11,revSize:1.9,
+      drum:0.75,bass:0.9,vocal:1.1,dynV:0.85,dynC:1.05,
+      label:"Strat clean melankolis, reverb ruangan basah selepas hujan, drum ditahan"},
+    "kisah":{drive:0.45,driveC:0.55,eq:[1.5,-0.5,2.5],rev:0.06,revSize:1.3,
+      drum:1.1,bass:1.1,vocal:1.08,
+      label:"Strat crunch terang punky-manis, drum punchy, bass bulat maju"},
+    "bertaruh":{drive:0.55,driveC:0.7,eq:[2,0,1.5],rev:0.05,revSize:1.2,
+      drum:1.15,drumSize:1.1,bass:1.15,dynV:0.9,dynC:1.12,
+      label:"Strat crunch kering mengejar, palm-mute rapat, chorus dibuka anthem"},
+    "bandung":{model:"akustik",drive:0,eq:[0.5,0.5,0.5],pres:0.5,bright:1,
+      body:1.1,rev:0.05,revSize:1.1,drum:0.6,bass:0.85,vocal:1.1,width:0.85,
+      dynV:0.94,dynC:1.03,glue:0.3,
+      label:"Akustik folk sendu bareng Jason Ranti, kering dan dekat"},
+    "lautan":{drive:0.25,driveC:0.4,bright:1.2,chorus:0.18,rev:0.09,revSize:1.7,
+      delay:{div:0.75,mix:0.1,fb:0.25},pad:0.4,
+      label:"Strat jangly chord-7 let-ring, chorus tipis + delay dotted-eighth"},
+    /* Noah — pop-rock polished, hall besar, pad tebal di chorus */
+    "noah-separuh-aku":{drive:0.35,driveC:0.55,pad:1.3,dynC:1.15,
+      label:"Strat crunch polished, pad tebal, chorus modulasi meledak"},
+    "noah-walau-habis-terang":{drive:0.18,bright:1.05,rev:0.14,
+      delay:{div:0.75,mix:0.12,fb:0.3},drum:0.9,
+      label:"Strat clean arpeggio berdelay dotted-eighth, hall lembut"},
+    "noah-menghapus-jejakmu":{drive:0.28,driveC:0.45,chorus:0.15,rev:0.12,
+      label:"Strat clean-crunch berchorus tipis, reverb hall polished"},
+    "noah-yang-terdalam":{model:"akustik",bright:1.02,body:1.15,rev:0.1,revSize:2.2,
+      drum:0.8,pad:1,vocal:1.15,width:1,
+      label:"Akustik hangat di depan, pad lembut, vokal menonjol"},
+    "noah-semua-tentang-kita":{model:"akustik",bright:1.05,body:1.1,rev:0.11,
+      drum:0.85,pad:1.1,vocal:1.12,
+      label:"Akustik pop terang, hall sedang, chorus pad mengembang"},
+    /* Dewa 19 — hangat, keys/strings Ahmad Dhani, hall paling besar */
+    "dewa-kangen":{model:"akustik",bright:1,body:1.1,rev:0.14,pad:1.5,
+      drum:0.8,vocal:1.15,width:1.1,
+      label:"Akustik + keys tebal, hall besar, vokal depan"},
+    "dewa-pupus":{drive:0.4,driveC:0.6,rev:0.16,pad:1.3,lead:1.1,
+      label:"Strat hangat crunch chorus, hall besar, lead menyanyi"},
+    "dewa-risalah-hati":{model:"akustik",bright:0.92,body:1.05,rev:0.17,revSize:3.2,
+      pad:1.6,padTone:1400,drum:0.75,vocal:1.15,width:1.15,
+      label:"Akustik lembut + strings megah, reverb hall panjang"},
+    "dewa-separuh-nafas":{drive:0.45,driveC:0.6,eq:[1.5,1,1.5],drum:1.1,
+      label:"Strat crunch hangat pop-rock, drum besar, pad mengisi chorus"},
+    "dewa-roman-picisan":{model:"akustik",bright:0.95,rev:0.18,revSize:3.4,
+      pad:1.7,padTone:1450,drum:0.85,drumSize:1.25,vocal:1.15,
+      dynV:0.82,dynC:1.15,
+      label:"Akustik + strings orkestra, hall paling megah, chorus menjulang"},
+    /* Bernadya — akustik intim dekat, reverb kecil, vokal depan */
+    "bernadya-satu-bulan":{label:"Akustik steel intim dekat, reverb kamar kecil, vokal paling depan"},
+    "bernadya-untungnya":{rev:0.06,revSize:1.1,drum:0.65,dynC:1.07,
+      label:"Akustik intim, chorus sedikit mengembang, tetap dekat"},
+    "bernadya-kata-mereka":{bright:1.12,pres:2,rev:0.05,drum:0.6,
+      label:"Akustik capo jangly terang, kering, vokal depan"},
+    /* Hindia — alt-rock lebih kasar dan gelap */
+    "hindia-evaluasi":{drive:0.45,driveC:0.6,chorus:0.1,
+      label:"Strat crunch gelap berchorus tipis, bass berat"},
+    "hindia-secukupnya":{model:"akustik",bright:0.95,body:1.1,eq:[1,0.5,0],
+      rev:0.07,drum:0.85,bass:1.05,vocal:1.08,dynC:1.08,glue:0.45,
+      label:"Akustik gelap hangat, band masuk pelan di chorus"},
+    "hindia-rumah-ke-rumah":{drive:0.25,driveC:0.4,bright:0.95,rev:0.1,revSize:2,
+      delay:{div:0.75,mix:0.14,fb:0.32},trem:0.22,tremHz:4.6,
+      label:"Strat clean gelap berdelay dotted-eighth + tremolo tipis, ruang luas"},
+    /* .Feast — kasar, kering, chorus meledak */
+    "feast-nina":{model:"akustik",bright:0.95,body:1.1,eq:[1,0.5,0],
+      rev:0.12,revSize:2.4,pad:1.2,padTone:1400,drum:0.7,bass:0.95,
+      vocal:1.15,dynV:0.86,dynC:1.1,glue:0.5,width:1.05,
+      label:"Akustik balada + strings, hall lembut — sisi paling tenang .Feast"},
+    "feast-tarot":{drive:0.7,driveC:0.85,eq:[2.5,1,-1.5],bright:0.82,rev:0.07,
+      label:"Strat distorsi gelap kasar, bass menggeram, chorus meledak"},
+    "feast-peradaban":{drive:0.6,driveC:0.75,drum:1.2,bass:1.2,dynC:1.14,
+      label:"Strat crunch anthem kering, drum dan bass paling maju"},
+    /* Jason Ranti — folk akustik kering */
+    "jason-lagunya-begini":{label:"Akustik folk kering, nyaris tanpa reverb, vokal bercerita di depan"},
+    "jason-variasi-pink":{bright:1.06,drum:0.5,
+      label:"Akustik folk kering sedikit lebih terang, santai"},
+    "jason-sekilas-info":{rev:0.04,vocal:1.22,
+      label:"Akustik folk paling kering, vokal menonjol"},
+    /* Banda Neira — folk akustik hangat, duo vokal */
+    "banda-sampai-jadi-debu":{rev:0.08,revSize:1.8,pad:0.7,dynV:0.88,
+      label:"Akustik hangat + strings tipis, ruang lebih luas, verse ditahan"},
+    "banda-yang-patah":{bright:1.08,rev:0.05,
+      label:"Akustik capo jangly terang, kering hangat"},
+    "banda-berjalan-lebih-jauh":{rev:0.07,drum:0.65,dynC:1.08,
+      label:"Akustik folk hangat, chorus melangkah lebih penuh"},
+    /* Efek Rumah Kaca — indie jangly Tele */
+    "erk-desember":{model:"strat",drive:0.2,bright:1.18,rev:0.09,revSize:1.8,
+      delay:{div:0.75,mix:0.1,fb:0.28},chorus:0.1,trem:0.18,tremHz:5.2,
+      label:"Strat clean jangly berdelay + tremolo tipis, Desember yang basah"},
+    "erk-sebelah-mata":{drive:0.45,driveC:0.6,
+      label:"Tele crunch jangly, chorus lebih galak"},
+    "erk-di-udara":{drive:0.35,driveC:0.5,rev:0.08,dynC:1.1,
+      label:"Tele jangly terang, chorus menjulang"},
+    /* Rex Orange County — bedroom pop hangat lo-fi ringan */
+    "rex-sunflower":{model:"strat",drive:0.15,bright:0.95,eq:[1,0.5,-1],
+      chorus:0.2,lofi:0.3,pad:0.9,
+      label:"Strat clean jazzy berchorus, lo-fi hangat, keys mengisi"},
+    "rex-loving-is-easy":{model:"nylon",bright:0.88,lofi:0.25,pad:1,drum:0.75,
+      label:"Nylon lembut + piano, bedroom pop hangat"},
+    "rex-pluto-projector":{bright:0.95,rev:0.09,revSize:2,drum:0.5,pad:1.1,
+      padTone:1400,vocal:1.15,dynV:0.85,dynC:1.12,lofi:0.2,
+      label:"Akustik fingerpicking intim, strings membesar di akhir"},
+    "rex-television":{lofi:0.4,rev:0.05,
+      label:"Akustik lo-fi hangat, kering dan dekat"},
+    "rex-corduroy-dreams":{model:"nylon",bright:0.85,lofi:0.45,rev:0.07,drum:0.6,
+      label:"Nylon paling lo-fi, gelap dan mengantuk"},
+    "rex-best-friend":{model:"strat",drive:0.2,bright:0.98,eq:[1,0.5,-1],
+      chorus:0.15,lofi:0.3,drum:0.85,
+      label:"Strat clean berchorus, lo-fi ringan, drum santai"},
+    "rex-hannah-montana":{bright:0.95,lofi:0.35,drum:0.8,
+      label:"Akustik lo-fi cerah, bass bulat bedroom"},
+    /* Radiohead — beda jauh per lagu */
+    "radiohead-creep":{drive:0.12,driveC:0.95,eq:[1.5,0.5,1],bright:1.05,
+      rev:0.09,revSize:2,drum:1.1,drumSize:1.2,pad:0.3,dynV:0.8,dynC:1.18,
+      label:"Verse clean kering, chorus distorsi meledak — kontras paling ekstrem"},
+    "radiohead-karma-police":{model:"akustik",bright:0.95,body:1.1,rev:0.13,
+      revSize:2.6,pad:1.3,padTone:1500,drum:0.9,dynV:0.88,dynC:1.08,width:1.1,
+      label:"Akustik + piano/keys, hall luas, muram"},
+    "radiohead-no-surprises":{model:"akustik",bright:0.92,body:1.05,
+      eq:[0.5,0,-0.5],pres:0,rev:0.04,revSize:1,drum:0.5,drumSize:0.8,
+      bass:0.8,pad:0.6,padTone:1800,vocal:1.15,master:1.03,
+      dynV:0.95,dynC:1,glue:0.3,width:0.9,
+      label:"Akustik kering lullaby, glockenspiel tipis, drum nyaris berbisik"},
+    "radiohead-fake-plastic-trees":{model:"akustik",bright:0.98,body:1.15,
+      rev:0.11,revSize:2.4,drum:0.75,pad:0.8,dynV:0.82,dynC:1.14,width:1.1,
+      label:"Akustik rapuh di verse, band membesar pelan sampai chorus akhir"},
+    "radiohead-high-and-dry":{drive:0.22,driveC:0.35,chorus:0.18,rev:0.1,drum:0.95,
+      label:"Strat clean berchorus khas Britpop-awal Radiohead"},
+    "radiohead-street-spirit":{drive:0.3,eq:[1.5,0,-1],bright:0.88,
+      rev:0.16,revSize:3.2,delay:{div:0.5,mix:0.16,fb:0.3},pad:0.6,
+      dynV:0.9,dynC:1.06,
+      label:"Arpeggio gelap tanpa henti, delay eighth + reverb panjang menghantui"},
+    "radiohead-let-down":{drive:0.25,bright:1.05,chorus:0.15,rev:0.14,revSize:2.8,
+      delay:{div:0.75,mix:0.2,fb:0.4},pad:0.9,width:1.35,
+      label:"Arpeggio berlapis delay dotted-eighth + chorus, lebar dan melayang"},
+    /* Oasis — britpop wall of guitars */
+    "oasis-wonderwall":{model:"akustik",bright:1.1,body:1.05,eq:[1,0,2],pres:2,
+      chorus:0,rev:0.07,revSize:1.5,drum:1.05,drumSize:1.2,bass:1.05,
+      master:0.97,width:1.15,dynV:0.9,dynC:1.1,gtr:1.12,
+      label:"Akustik capo terang di depan, drum besar masuk chorus"},
+    "oasis-dont-look-back":{model:"akustik",bright:1.02,body:1.1,eq:[1,0.5,1],
+      pres:1,chorus:0,rev:0.12,revSize:2.6,pad:1.4,padTone:1550,drum:1.1,
+      drumSize:1.25,master:0.96,width:1.25,dynV:0.85,dynC:1.12,vocal:1.1,
+      label:"Akustik + piano/strings, hall besar, chorus anthem"},
+    "oasis-champagne-supernova":{drive:0.55,driveC:0.7,delay:{div:0.75,mix:0.12,fb:0.3},
+      rev:0.13,revSize:2.8,drum:1.15,dynV:0.85,dynC:1.12,
+      label:"Wall of guitars berdelay, ruang epik, drum raksasa"},
+    "oasis-live-forever":{drive:0.65,driveC:0.78,eq:[1.5,1,2.5],
+      label:"Wall of guitars crunch paling terang, drum besar"},
+    "oasis-slide-away":{drive:0.6,driveC:0.75,rev:0.11,revSize:2.2,vocal:1.1,
+      label:"Crunch lebar romantis, reverb hall, vokal menjulang"},
+    "oasis-half-the-world-away":{model:"akustik",bright:1.05,body:1.15,
+      eq:[0.5,0,1],pres:1,chorus:0,rev:0.06,revSize:1.4,drum:0.6,drumSize:0.9,
+      bass:0.85,pad:0.4,vocal:1.15,master:1,width:0.95,dynV:0.92,dynC:1.04,
+      glue:0.4,gtr:1.08,
+      label:"Akustik intim sisi lembut Oasis, kering dan dekat"},
+    /* Adele — piano + vokal, tanpa band */
+    "adele-someone-like-you":{label:"Piano + vokal saja, hall konser, tanpa drum/bass/pad"}
+  };
+  function presetFor(song){
+    var p={}, k;
+    for(k in PRESET_DEF) p[k]=PRESET_DEF[k];
+    var a=song && PRESET_ARTIST[song.artist];
+    if(a) for(k in a) p[k]=a[k];
+    var s=song && PRESET_SONG[song.id];
+    if(s) for(k in s) p[k]=s[k];
+    if(p.driveC===null || p.driveC===undefined) p.driveC=p.drive;
+    /* Lagu akustik/nylon/piano tidak punya drive amp; jangan
+       tampilkan angka drive warisan basis artisnya. */
+    if(p.model!=="strat" && p.model!=="tele"){ p.drive=0; p.driveC=0; }
+    return p;
+  }
+  var currentPreset=presetFor(SONGS[0]);
+  var presetModelOverride=false, presetDriveOverride=false,
+      presetToneOverride=false;
+  var presetSectionKind="verse";
+  function presetDyn(kind){
+    if(kind==="chorus" || kind==="lead") return currentPreset.dynC;
+    if(kind==="pre" || kind==="bridge")
+      return (currentPreset.dynV+currentPreset.dynC)/2;
+    if(kind==="outro") return currentPreset.dynV*0.96;
+    return currentPreset.dynV;
+  }
+  function presetDriveFor(kind){
+    if(presetDriveOverride) return driveMode==="crunch" ? 0.72 : 0.06;
+    return (kind==="chorus" || kind==="lead")
+      ? currentPreset.driveC : currentPreset.drive;
+  }
+  /* Kiriman reverb vokal/lead/snare/pad mengikuti level reverb
+     preset: lagu kering (Jason Ranti) nyaris tanpa ekor, lagu
+     hall (Dewa) ekornya panjang — bukan cuma gitarnya. */
+  function presetRevSend(base){
+    return Math.max(0, Math.min(0.55, base*(currentPreset.rev/0.085)));
+  }
+  function presetDelayTime(){
+    if(!actx || !delayNode) return;
+    var bpm=parseInt(($("tempo")||{}).value,10) ||
+      (SONGS[songIdx] && SONGS[songIdx].pattern.bpm) || 100;
+    var d=currentPreset.delay;
+    if(d) delayNode.delayTime.setTargetAtTime(
+      Math.max(0.05,(60/bpm)*d.div), actx.currentTime, 0.03);
+  }
+  /* Terapkan preset ke seluruh rantai audio. Dipanggil saat lagu
+     dipilih, saat audio pertama dibuat, dan saat bagian lagu
+     berganti (drive verse/chorus lewat applyAmp). */
+  function applyPresetAudio(instant){
+    if(!actx || !master) return;
+    var t=actx.currentTime, tc=instant ? 0.001 : 0.06, p=currentPreset;
+    var vol=masterGainFor($("volume").value)*p.master;
+    master.gain.setTargetAtTime(vol,t,tc);
+    if(bandBus) bandBus.gain.setTargetAtTime(vol,t,tc);
+    if(fileGain) fileGain.gain.setTargetAtTime(vol*0.9,t,tc);
+    if(eqLow){
+      eqLow.gain.setTargetAtTime(p.eq[0],t,tc);
+      eqMid.gain.setTargetAtTime(p.eq[1],t,tc);
+      eqHigh.gain.setTargetAtTime(p.eq[2],t,tc);
+      lofiLP.frequency.setTargetAtTime(
+        Math.max(4800,16000-p.lofi*19000),t,tc);
+    }
+    if(presetComp){
+      presetComp.threshold.setTargetAtTime(-11-p.glue*9,t,tc);
+      presetComp.ratio.setTargetAtTime(1.8+p.glue*1.9,t,tc);
+    }
+    if(bodyFilters) bodyFilters.forEach(function(f,i){
+      f.gain.setTargetAtTime(bodyBaseGains[i]*p.body,t,tc);
+    });
+    if(convolver){
+      var sizeKey=Math.round(p.revSize*10)/10;
+      if(!impulseCache[sizeKey])
+        impulseCache[sizeKey]=makeImpulse(sizeKey,
+          sizeKey<1.2 ? 4.2 : sizeKey<2 ? 3.4 : sizeKey<2.8 ? 2.8 : 2.3);
+      if(convolver.buffer!==impulseCache[sizeKey])
+        convolver.buffer=impulseCache[sizeKey];
+      wetGain.gain.setTargetAtTime(p.rev,t,tc);
+    }
+    if(delayWet){
+      var d=p.delay;
+      delayWet.gain.setTargetAtTime(d ? d.mix : 0,t,tc);
+      delayFb.gain.setTargetAtTime(d ? d.fb : 0,t,tc);
+      delayFilter.frequency.setTargetAtTime(3000-p.lofi*1400,t,tc);
+      presetDelayTime();
+    }
+    if(chorusWet) chorusWet.gain.setTargetAtTime(p.chorus*0.55,t,tc);
+    if(tremDepth){
+      tremDepth.gain.setTargetAtTime(p.trem*0.5,t,tc);
+      tremLfo.frequency.setTargetAtTime(p.tremHz||5,t,tc);
+    }
+    applyAmp(instant);
+  }
+  function presetModelName(p){
+    return p.model==="piano" ? "Piano"
+      : p.model==="nylon" ? "Akustik nylon"
+      : p.model==="strat" ? "Strat"
+      : p.model==="tele" ? "Tele" : "Akustik steel";
+  }
+  function renderPresetUI(){
+    var p=currentPreset, song=SONGS[songIdx];
+    var name=$("presetName");
+    if(name) name.textContent=presetModelName(p)+" — "+p.label;
+    var ov=$("presetOverride");
+    if(ov){
+      var manual=presetModelOverride || presetDriveOverride ||
+        presetToneOverride;
+      ov.hidden=!manual;
+      if(manual) ov.innerHTML="Model/drive manual pilihanmu yang jalan "+
+        "sekarang; tone, reverb, dan mixing preset lagu tetap aktif. "+
+        "<b>Ganti lagu</b> buat balik penuh ke preset aslinya.";
+    }
+    var grid=$("presetGrid");
+    if(grid){
+      var pct=function(v){ return Math.round(v*100)+"%"; };
+      var db=function(v){ return (v>0?"+":"")+
+        String(Math.round(v*10)/10).replace(".",",")+" dB"; };
+      var delayTxt=p.delay
+        ? (p.delay.div===0.75 ? "dotted-eighth"
+          : p.delay.div===0.5 ? "eighth" : "quarter")+
+          " · mix "+pct(p.delay.mix)
+        : "tidak ada";
+      var fx=[];
+      if(p.chorus) fx.push("chorus "+pct(p.chorus));
+      if(p.trem) fx.push("tremolo "+pct(p.trem));
+      if(p.lofi) fx.push("lo-fi "+pct(p.lofi));
+      var rows=[
+        ["Model gitar",presetModelName(p)],
+        ["Drive verse → chorus",pct(p.drive)+" → "+pct(p.driveC)],
+        ["EQ bass/mid/treble",db(p.eq[0])+" / "+db(p.eq[1])+" / "+db(p.eq[2])],
+        ["Presence",db(p.pres)],
+        ["Reverb",pct(p.rev/0.2)+" · ruang "+
+          String(p.revSize).replace(".",",")+" dtk"],
+        ["Delay",delayTxt],
+        ["Efek lain",fx.length?fx.join(" · "):"tidak ada"],
+        ["Master lagu",pct(p.master)],
+        ["Level gitar",pct(p.gtr)],
+        ["Level bass",pct(p.bass)],
+        ["Level drum",pct(p.drum)],
+        ["Level pad/keys",pct(p.pad)],
+        ["Level vokal",pct(p.vocal)],
+        ["Lebar stereo",pct(p.width)],
+        ["Dinamika verse → chorus",pct(p.dynV)+" → "+pct(p.dynC)]
+      ];
+      grid.innerHTML="";
+      rows.forEach(function(r){
+        var div=document.createElement("div");
+        var b=document.createElement("b"); b.textContent=r[0];
+        div.appendChild(b);
+        div.appendChild(document.createTextNode(r[1]));
+        grid.appendChild(div);
+      });
+    }
+    var hn=$("heroPresetNote");
+    if(hn && song) hn.innerHTML="<b>Preset "+song.artist+" — "+
+      song.title+":</b> "+presetModelName(p)+", "+p.label+
+      ". Berlaku buat gitar pengiring, drum, bass, pad, dan "+
+      "vokal/lead di band Senara.";
+  }
+  /* Lagu dipilih = presetnya aktif penuh, override manual lama
+     dibuang. Model/drive/tone UI mengikuti preset tanpa bunyi
+     strum tambahan (pemanggil yang memutuskan bunyi). */
+  function applyPreset(song){
+    currentPreset=presetFor(song);
+    presetModelOverride=false; presetDriveOverride=false;
+    presetToneOverride=false; presetSectionKind="verse";
+    var m=currentPreset.model;
+    if(m==="nylon"){ guitarModel="akustik"; tone="nylon"; }
+    else if(m==="piano"){ guitarModel="akustik"; tone="steel"; }
+    else { guitarModel=m; tone="steel"; }
+    driveMode=(currentPreset.drive>=0.45 || currentPreset.driveC>=0.6)
+      ? "crunch" : "clean";
+    var ts=$("toneSteel"), tn=$("toneNylon");
+    if(ts) ts.setAttribute("aria-pressed", tone==="steel"?"true":"false");
+    if(tn) tn.setAttribute("aria-pressed", tone==="nylon"?"true":"false");
+    if(typeof refreshModelUI==="function") refreshModelUI();
+    if(typeof g3dApplyModel==="function") g3dApplyModel();
+    if(typeof g3dSyncTone==="function" && typeof g3dReady!=="undefined" && g3dReady)
+      g3dSyncTone();
+    if(actx) applyPresetAudio(false);
+    renderPresetUI();
+  }
+
   /* ---------- State ---------- */
   var songIdx = 0;
   var steps = [];        // [{chord, section}]
@@ -2786,6 +3221,13 @@
      sekitar -13 dBFS, sesudah makeup pun jauh di bawah ambang
      limiter -3 dBFS; pitch terukur persis A440 (0 cents). */
   var actx=null, master=null, bandBus=null, convolver=null, wetGain=null, shelf=null, pickNoise=null, drumNoise=null;
+  /* Node preset per lagu: EQ mixing, glue compressor, resonansi
+     body, delay, chorus, tremolo, dan gain file lagu user. */
+  var presetComp=null, eqLow=null, eqMid=null, eqHigh=null, lofiLP=null,
+      bodyFilters=null, bodyBaseGains=[2.0,2.5,2.0,-1.2],
+      delayNode=null, delayFb=null, delayWet=null, delayFilter=null,
+      chorusWet=null, tremGain=null, tremDepth=null, tremLfo=null,
+      fileGain=null, impulseCache={};
   /* Jalur amp gitar listrik: master -> acousticGain (body akustik)
      atau electricGain -> preGain -> waveshaper (crunch) -> tone
      stack -> hp. Keduanya bertemu di EQ/compressor/limiter yang
@@ -2821,6 +3263,7 @@
     comp.threshold.value=-16; comp.knee.value=14; comp.ratio.value=2.5;
     comp.attack.value=0.008; comp.release.value=0.2;
     comp.connect(makeup);
+    presetComp = comp; /* threshold/ratio diatur glue preset lagu */
 
     // Presence serangan pick: steel diangkat tipis biar renyahnya
     // keluar, nylon tetap dijinakkan biar nggak kasar.
@@ -2829,16 +3272,68 @@
     shelf.gain.value = tone==="nylon" ? -1 : 1.2;
     shelf.connect(comp);
 
+    /* EQ mixing preset lagu (bass-mid-treble) + lowpass lo-fi:
+       seluruh mix (gitar, band, vokal) lewat sini, jadi karakter
+       rekamannya kerasa di semuanya, bukan cuma gitarnya. */
+    eqLow = actx.createBiquadFilter();
+    eqLow.type="lowshelf"; eqLow.frequency.value=130; eqLow.Q.value=0.5;
+    eqMid = actx.createBiquadFilter();
+    eqMid.type="peaking"; eqMid.frequency.value=650; eqMid.Q.value=0.8;
+    eqHigh = actx.createBiquadFilter();
+    eqHigh.type="highshelf"; eqHigh.frequency.value=5200; eqHigh.Q.value=0.5;
+    lofiLP = actx.createBiquadFilter();
+    lofiLP.type="lowpass"; lofiLP.frequency.value=16000; lofiLP.Q.value=0.4;
+    eqLow.connect(eqMid); eqMid.connect(eqHigh);
+    eqHigh.connect(lofiLP); lofiLP.connect(shelf);
+
     // Buang sub di bawah ~70 Hz: speaker HP nggak bisa bunyiin nada
     // serendah itu, energinya cuma bikin membran pecah/sember.
     // Bass-nya tetap kerasa dari harmoniknya.
     var hp = actx.createBiquadFilter();
     hp.type="highpass"; hp.frequency.value=70; hp.Q.value=0.5;
 
-    hp.connect(shelf);
+    hp.connect(eqLow);
 
     master = actx.createGain();
-    master.gain.value = masterGainFor($("volume").value);
+    master.gain.value = masterGainFor($("volume").value)*currentPreset.master;
+
+    /* Tremolo preset (bila rekamannya memakai): LFO mengayun gain
+       jalur gitar saja; depth 0 = mati total. */
+    tremGain = actx.createGain(); tremGain.gain.value=1;
+    master.connect(tremGain);
+    tremLfo = actx.createOscillator();
+    tremLfo.type="sine"; tremLfo.frequency.value=5;
+    tremDepth = actx.createGain(); tremDepth.gain.value=0;
+    tremLfo.connect(tremDepth); tremDepth.connect(tremGain.gain);
+    tremLfo.start();
+
+    /* Chorus preset: delay pendek termodulasi dicampur tipis ke
+       jalur gitar (jangly ERK, clean Noah/Radiohead, wall Oasis). */
+    var chorusDelay = actx.createDelay(0.06);
+    chorusDelay.delayTime.value=0.019;
+    var chorusLfo = actx.createOscillator();
+    chorusLfo.type="sine"; chorusLfo.frequency.value=0.28;
+    var chorusDepth = actx.createGain(); chorusDepth.gain.value=0.004;
+    chorusLfo.connect(chorusDepth);
+    chorusDepth.connect(chorusDelay.delayTime);
+    chorusLfo.start();
+    chorusWet = actx.createGain(); chorusWet.gain.value=0;
+    master.connect(chorusDelay);
+    chorusDelay.connect(chorusWet); chorusWet.connect(hp);
+
+    /* Delay preset mengikuti tempo lagu (dotted-eighth Let Down /
+       Rumah Ke Rumah / Walau Habis Terang, eighth Street Spirit):
+       gitar + lead lewat master, vokal mengirim ke sini juga. */
+    delayNode = actx.createDelay(1.2);
+    delayFb = actx.createGain(); delayFb.gain.value=0;
+    delayFilter = actx.createBiquadFilter();
+    delayFilter.type="lowpass"; delayFilter.frequency.value=3000;
+    delayFilter.Q.value=0.4;
+    delayWet = actx.createGain(); delayWet.gain.value=0;
+    master.connect(delayNode);
+    delayNode.connect(delayFb); delayFb.connect(delayNode);
+    delayNode.connect(delayFilter); delayFilter.connect(delayWet);
+    delayWet.connect(hp);
 
     // Jalur akustik: resonansi body gitar akustik — udara di lubang
     // suara ~105 Hz, papan atas ~196 Hz, mode body berikutnya
@@ -2848,12 +3343,14 @@
     // ikut lewat sini, jadi Strat/Tele pun tetap kedengaran kayu
     // akustik; sekarang listrik langsung ke amp-nya sendiri.
     acousticGain = actx.createGain();
-    master.connect(acousticGain);
+    tremGain.connect(acousticGain);
     var bodyChain = acousticGain;
+    bodyFilters = [];
     [[105,1.0,2.0],[196,1.15,2.5],[392,1.3,2.0],[800,0.9,-1.2]].forEach(function(cfg){
       var f = actx.createBiquadFilter();
       f.type="peaking"; f.frequency.value=cfg[0]; f.Q.value=cfg[1]; f.gain.value=cfg[2];
       bodyChain.connect(f); bodyChain = f;
+      bodyFilters.push(f); /* gain-nya diskalakan body preset lagu */
     });
     bodyChain.connect(hp);
 
@@ -2863,7 +3360,7 @@
     // (twang tajam). Crunch menaikkan preGain ke waveshaper
     // tanh; ampOut mengompensasi levelnya supaya tidak meledak.
     electricGain = actx.createGain();
-    master.connect(electricGain);
+    tremGain.connect(electricGain);
     // Kompresor amp: serangan pick dirapikan, ekor nada diangkat —
     // sustain listrik yang "nyanyi" itu dari sini, bukan cuma senar.
     ampComp = actx.createDynamicsCompressor();
@@ -2898,21 +3395,21 @@
     ampBite.connect(ampPresence);
     ampPresence.connect(ampLP);
     ampLP.connect(hp);
-    applyAmp(true);
 
     // Bus band Senara Hero (drum, bass, pad, file lagu user): masuk
     // sebelum EQ/compressor/limiter yang sama, tapi tanpa reverb
     // ruangan gitar biar drum dan bass-nya tetap tegas. Levelnya
     // mengikuti slider Volume yang sama.
     bandBus = actx.createGain();
-    bandBus.gain.value = masterGainFor($("volume").value);
+    bandBus.gain.value = masterGainFor($("volume").value)*currentPreset.master;
     bandBus.connect(hp);
 
     // Ruangan kecil biar nggak kering, levelnya diturunin dan ikut
     // lewat EQ + compressor + limiter yang sama kayak bunyi keringnya.
     convolver = actx.createConvolver();
-    convolver.buffer = makeImpulse(1.7, 3.4);
-    wetGain = actx.createGain(); wetGain.gain.value=0.085;
+    convolver.buffer = makeImpulse(currentPreset.revSize, 3.4);
+    impulseCache[Math.round(currentPreset.revSize*10)/10]=convolver.buffer;
+    wetGain = actx.createGain(); wetGain.gain.value=currentPreset.rev;
     // Ekor reverb-nya digelapkan (HP 180 + LP 3600) biar ruangan
     // kecilnya kerasa hangat, bukan desis metalik.
     var wetHP = actx.createBiquadFilter();
@@ -2931,6 +3428,10 @@
     drumNoise = actx.createBuffer(1, Math.floor(actx.sampleRate*1.6), actx.sampleRate);
     var dd = drumNoise.getChannelData(0);
     for(var di=0; di<dd.length; di++) dd[di] = Math.random()*2-1;
+
+    /* Seluruh preset lagu yang sedang dipilih langsung terpasang
+       di rantai yang baru dibuat ini. */
+    applyPresetAudio(true);
   }
   /* Terapkan model + drive ke jalur amp. Dipanggil saat audio
      pertama dibuat dan tiap user mengganti model/drive. */
@@ -2941,16 +3442,17 @@
     var elec = isElectric();
     acousticGain.gain.setTargetAtTime(elec ? 0 : 1, t, tc);
     electricGain.gain.setTargetAtTime(elec ? 1 : 0, t, tc);
-    var crunch = elec && driveMode==="crunch";
-    // Clean: preGain rendah, waveshaper hampir linear.
-    // Crunch: didorong sampai saturasi ringan, output diturunkan
-    // supaya levelnya setara clean (limiter tetap penjaga akhir).
-    // Kurva tanh kemiringan sinyal-kecilnya ~3,2x, jadi preGain
-    // clean kecil saja (hampir linear, cuma hangat tipis di puncak
-    // genjrengan); crunch didorong ~7x lipat sampai saturasi amp
-    // kecil beneran, ampOut menahan levelnya setara clean.
-    ampPre.gain.setTargetAtTime(crunch ? 2.3 : 0.34, t, tc);
-    ampOut.gain.setTargetAtTime(crunch ? 0.38 : 0.95, t, tc);
+    /* Drive kontinu preset lagu (verse vs chorus bisa beda jauh:
+       Creep 12% -> 95%), atau override manual Clean/Crunch user.
+       Kurva tanh kemiringan sinyal-kecilnya ~3,2x, jadi drive 0
+       preGain-nya kecil saja (hampir linear, hangat tipis di
+       puncak genjrengan); drive penuh didorong sampai distorsi
+       amp beneran, ampOut mengompensasi levelnya supaya tidak
+       meledak (limiter tetap penjaga akhir). */
+    var drv = elec ? presetDriveFor(presetSectionKind) : 0;
+    var crunch = drv>=0.45;
+    ampPre.gain.setTargetAtTime(0.34+Math.pow(drv,1.35)*3.4, t, tc);
+    ampOut.gain.setTargetAtTime(0.95/(1+drv*1.5), t, tc);
     if(guitarModel==="tele"){
       // Tele: bridge pickup nempel plate — twang tajam, bite maju.
       ampTone.gain.setTargetAtTime(-1.8, t, tc);
@@ -2964,9 +3466,9 @@
       ampLP.frequency.setTargetAtTime(crunch ? 5400 : 7400, t, tc);
     }
     if(shelf) shelf.gain.setTargetAtTime(
-      elec ? 0.8 : (tone==="nylon" ? -1 : 1.2), t, tc);
-    if(wetGain) wetGain.gain.setTargetAtTime(
-      elec ? (crunch ? 0.04 : 0.06) : 0.085, t, tc);
+      (elec ? 0.8 : (tone==="nylon" ? -1 : 1.2))+currentPreset.pres, t, tc);
+    /* Level reverb milik preset lagu (applyPresetAudio), bukan
+       lagi tebakan dari model/drive. */
   }
   function makeImpulse(dur, decay){
     var rate=actx.sampleRate, len=Math.floor(rate*dur);
@@ -3001,7 +3503,8 @@
      kayak senar beneran yang energinya diserap body. */
   function pluckBuffer(midi){
     var elec = isElectric();
-    var key = (elec ? guitarModel : tone)+":"+midi;
+    var key = (elec ? guitarModel : tone)+":"+
+      Math.round(currentPreset.bright*10)+":"+midi;
     if(bufferCache[key]) return bufferCache[key];
     var steel = elec || tone!=="nylon";
     var freq = 440*Math.pow(2,(midi-69)/12);
@@ -3029,11 +3532,15 @@
     var beta = (elec ? (guitarModel==="tele" ? 0.07 : 0.09)
                      : (steel ? 0.095 : 0.11))
       + 0.02*(((midi*7)%5)/4);
-    var p = elec ? (guitarModel==="tele" ? 0.22 : 0.28)
-                 : (steel ? 0.32 : 0.62);
+    /* Kecerahan preset lagu menggeser kemiringan harmonik
+       excitation: lagu terang (ERK/Oasis) harmoniknya lebih rata,
+       lagu gelap (Hindia/.Feast/Rex) lebih cepat meluruh. */
+    var p = (elec ? (guitarModel==="tele" ? 0.22 : 0.28)
+                 : (steel ? 0.32 : 0.62))
+      / Math.pow(currentPreset.bright,0.9);
     var kMax = Math.max(2, Math.floor(
       (elec ? (guitarModel==="tele" ? 15000 : 13000)
-            : (steel?14000:8000))/freq));
+            : (steel?14000:8000))*currentPreset.bright/freq));
     // Posisi pickup menyaring harmonik kayak comb: Strat (pickup
     // tengah) quack-nya dari sini, Tele bridge pickup lebih dekat
     // bridge jadi comb-nya lebih tinggi dan twang-nya lebih tajam.
@@ -3104,6 +3611,16 @@
     ensureAudio(); if(!actx) return;
     var t = when || actx.currentTime;
     var vel = velocity||0.85;
+    /* Preset piano (Someone Like You): petikan/genjrengan mode
+       chord bunyinya piano rekamannya, bukan gitar — kecuali user
+       override model gitar manual. heroPianoNote menambah
+       transposisi sendiri, jadi midi dikembalikan dulu. */
+    if(currentPreset.model==="piano" && !presetModelOverride &&
+       !(opts && opts.forceGuitar) && typeof heroPianoNote==="function"){
+      heroPianoNote(midi-transpose, vel*1.05, t, 2.2);
+      vibrate(stringIdx, t, vel, !!(opts && opts.mute));
+      return;
+    }
     // Senar yang sama dipetik lagi = bunyi lama berhenti, kayak gitar beneran.
     // opts.voice = jalur suara terpisah (dipakai bunyi latar Senara Hero
     // supaya tidak memotong nada yang dipukul pemain, dan sebaliknya).
@@ -3130,7 +3647,8 @@
     // energinya lebih banyak di harmonik yang cepat meluruh, jadi
     // tanpa kompensasi ini badan nadanya terasa lebih kecil.
     var target = vel * (stringIdx<2 ? 0.26 : 0.23)
-      * (isElectric() ? 0.9 : (tone==="nylon" ? 0.84 : 1.12));
+      * (isElectric() ? 0.9 : (tone==="nylon" ? 0.84 : 1.12))
+      * currentPreset.gtr;
     g.gain.setValueAtTime(0, t);
     g.gain.linearRampToValueAtTime(target, t+0.0012);
     if(opts && opts.mute){
@@ -3145,6 +3663,7 @@
     var lp = actx.createBiquadFilter();
     lp.type="lowpass"; lp.Q.value=0.4;
     lp.frequency.value = Math.max(6500, Math.min(15000, freq*40))
+      * currentPreset.bright
       * (!isElectric() && tone==="nylon" ? 0.68 : 1)
       * (0.82+0.36*vel) * (0.93+Math.random()*0.14)
       * ((opts && opts.mute) ? 0.5 : 1)
@@ -3153,7 +3672,10 @@
     // Senar tersebar tipis kiri-kanan kayak posisi gitar di pangkuan.
     if(actx.createStereoPanner){
       var pan = actx.createStereoPanner();
-      pan.pan.value = -0.22 + stringIdx*0.088;
+      /* Lebar stereo + pan gitar preset: folk sempit di tengah,
+         wall of guitars Oasis melebar ke dua sisi. */
+      pan.pan.value = Math.max(-0.85, Math.min(0.85,
+        currentPreset.pan + (stringIdx-2.5)*0.088*currentPreset.width));
       lp.connect(pan); pan.connect(master);
     } else {
       lp.connect(master);
@@ -3170,12 +3692,13 @@
       ps.playbackRate.value = 0.9+Math.random()*0.25;
       var bp = actx.createBiquadFilter();
       bp.type="bandpass"; bp.Q.value=0.5;
-      bp.frequency.value = isElectric()
+      bp.frequency.value = (isElectric()
         ? (guitarModel==="tele" ? 5000 : 4200)
-        : (tone==="nylon" ? 1900 : 3500);
+        : (tone==="nylon" ? 1900 : 3500))*Math.sqrt(currentPreset.bright);
       var pg = actx.createGain();
       pg.gain.setValueAtTime(
         (isElectric() ? 0.065 : (tone==="nylon"?0.05:0.10))*vel
+        *(0.7+0.45*currentPreset.bright)
         * ((opts && opts.warm) ? 0.3 : 1), t);
       pg.gain.exponentialRampToValueAtTime(0.0001, t+0.02);
       ps.connect(bp); bp.connect(pg); pg.connect(master);
@@ -3645,6 +4168,14 @@
     if(play) songFinished=false;
     stepIdx=((pos%steps.length)+steps.length)%steps.length;
     currentChord=steps[stepIdx].chord;
+    /* Bagian lagu berganti = drive preset ikut berganti
+       (verse clean -> chorus distorsi di Creep, dst). */
+    var kindNow=typeof heroSectionKind==="function"
+      ? heroSectionKind(steps[stepIdx].section) : "verse";
+    if(kindNow!==presetSectionKind){
+      presetSectionKind=kindNow;
+      if(actx) applyAmp(false);
+    }
     refreshStepUI();
     elLive.textContent="Chord bentuk "+shapeName(currentChord)+
       (capo ? ", bunyi "+soundingName(currentChord)+", capo fret "+capo : "")+
@@ -3656,6 +4187,9 @@
     songFinished=false;
     var jumps=$("sectionJumps"); if(jumps) jumps.dataset.key="";
     songIdx=i;
+    /* Preset bunyi lagu ini aktif penuh; override manual lagu
+       sebelumnya dibuang. */
+    applyPreset(SONGS[i]);
     // Capo membuka di rekomendasi tab lagu ini; user bebas geser sesudahnya.
     capo=capoRec(SONGS[i]).fret;
     // Default petikan tiap lagu = rekomendasinya; user bebas ganti sesudahnya.
@@ -3915,6 +4449,11 @@
       var secKey=patternForSection(steps[stepIdx] ? steps[stepIdx].section : "").key;
       scale*= secKey==="chorus" ? 1.07 : (secKey==="soft" ? 0.92 : (secKey==="verse" ? 0.95 : 1));
     }
+    /* Dinamika verse vs chorus preset lagu, di atas velocity
+       pola lagunya sendiri. */
+    scale*=presetDyn(typeof heroSectionKind==="function"
+      ? heroSectionKind(steps[stepIdx] ? steps[stepIdx].section : "")
+      : "verse");
     executeToken(cur.cfg.steps[idx], scale, idx);
     patternStep++;
     if(patternStep%len===0){
@@ -4025,6 +4564,7 @@
   function applySongTempo(){
     $("tempo").value=SONGS[songIdx].pattern.bpm;
     updateTempoLabel();
+    presetDelayTime(); /* delay preset dihitung dari tempo lagu ini */
   }
 
   /* ---------- Panel lirik tempel sendiri (kesimpen per lagu di browser ini) ---------- */
@@ -4264,15 +4804,22 @@
   });
   $("modeStrum").addEventListener("click", function(){ setPatternMode("strum"); });
   $("modePick").addEventListener("click", function(){ setPatternMode("pick"); });
-  $("tempo").addEventListener("input", updateTempoLabel);
+  $("tempo").addEventListener("input", function(){
+    updateTempoLabel();
+    presetDelayTime(); /* delay preset mengikuti tempo */
+  });
   $("btnTempoAsli").addEventListener("click", applySongTempo);
   $("volume").addEventListener("input", function(){
-    if(master) master.gain.value=masterGainFor(this.value);
-    if(bandBus) bandBus.gain.value=masterGainFor(this.value);
+    var v=masterGainFor(this.value)*currentPreset.master;
+    if(master) master.gain.value=v;
+    if(bandBus) bandBus.gain.value=v;
+    if(fileGain) fileGain.gain.value=v*0.9;
   });
   function setTone(t){
     tone=t;
-    if(shelf && !isElectric()) shelf.gain.value = t==="nylon" ? -2 : -1.5;
+    presetToneOverride=true; /* override manual menang sampai ganti lagu */
+    if(actx) applyAmp(false);
+    renderPresetUI();
     $("toneSteel").setAttribute("aria-pressed", t==="steel"?"true":"false");
     $("toneNylon").setAttribute("aria-pressed", t==="nylon"?"true":"false");
     if(g3dReady) g3dSyncTone();
@@ -4322,11 +4869,17 @@
         : "Bunyi melodi: <b>Lead gitar</b> — garis melodi yang sama dimainkan "+
           "lead gitar clean dipick di register vokal aslinya, buat "+
           "membandingkan dengan vokal sintesisnya. ")+
-      (isElectric()
-        ? "Gitar band pengiringnya <b>"+MODEL_INFO[guitarModel].name+" "+
-          (driveMode==="crunch" ? "Crunch" : "Clean")+"</b> lewat amp listrik, bukan akustik."
-        : "Gitar band pengiringnya <b>Akustik</b> hangat. Mau listrik? "+
-          "Pilih <b>Strat</b> atau <b>Tele</b> di atas.");
+      (presetModelOverride || presetDriveOverride
+        ? "Gitar band pengiringnya mengikuti <b>pilihan manualmu</b> ("+
+          MODEL_INFO[guitarModel].name+
+          (isElectric() ? " "+(driveMode==="crunch"?"Crunch":"Clean") : "")+
+          "); tone, reverb, dan mixing preset lagu tetap aktif. "+
+          "Ganti lagu buat balik penuh ke preset aslinya."
+        : "Gitar band pengiringnya mengikuti <b>preset lagu ini</b> ("+
+          presetModelName(currentPreset)+
+          (isElectric() ? ", drive "+Math.round(currentPreset.drive*100)+
+            "% verse → "+Math.round(currentPreset.driveC*100)+"% chorus" : "")+
+          "). Ganti model/drive di atas kalau mau override manual.");
     var tw=$("toneWrap"); if(tw) tw.hidden=isElectric();
     var note=$("modelNote");
     if(note) note.innerHTML=MODEL_INFO[guitarModel].note;
@@ -4337,9 +4890,19 @@
   }
   function setGuitarModel(model, announce){
     if(model!=="akustik" && model!=="strat" && model!=="tele") return;
+    /* Override manual: menang atas preset sampai lagu diganti.
+       Memilih Akustik di lagu preset nylon/piano = akustik steel. */
+    presetModelOverride=true;
+    if(model==="akustik" &&
+       (currentPreset.model==="nylon" || currentPreset.model==="piano")){
+      tone="steel";
+      $("toneSteel").setAttribute("aria-pressed","true");
+      $("toneNylon").setAttribute("aria-pressed","false");
+    }
     guitarModel=model;
     try{ localStorage.setItem("senara-model", model); }catch(e){}
     refreshModelUI();
+    renderPresetUI();
     if(actx) applyAmp(false);
     if(typeof g3dApplyModel==="function") g3dApplyModel();
     if(announce!==false){
@@ -4350,9 +4913,11 @@
   }
   function setDrive(mode, announce){
     if(mode!=="clean" && mode!=="crunch") return;
+    presetDriveOverride=true; /* override manual sampai ganti lagu */
     driveMode=mode;
     try{ localStorage.setItem("senara-drive", mode); }catch(e){}
     refreshModelUI();
+    renderPresetUI();
     ensureAudio();
     if(actx) applyAmp(false);
     if(announce!==false){
@@ -6057,12 +6622,14 @@
       var en=bar.energy*(bar.bandGain||1), root=heroRootMidi(chord);
       var fifth=root+7; if(fifth>47) fifth-=12;
       var octave=root+12;
+      var barKind=typeof heroSectionKind==="function"
+        ? heroSectionKind(bar.section) : "verse";
       function drum(type, step, vel){
-        band.push({t:barStart+step*eighth, type:type, vel:vel*en});
+        band.push({t:barStart+step*eighth, type:type, vel:vel*en, kind:barKind});
       }
       function bass(step, midi, vel, durSteps){
         band.push({t:barStart+step*eighth, type:"bass", midi:midi,
-          vel:vel*en, dur:durSteps*eighth});
+          vel:vel*en, dur:durSteps*eighth, kind:barKind});
       }
       if(bar.sectionStart && en>=0.85 &&
          (bar.style==="pop" || bar.style==="rock"))
@@ -6131,7 +6698,7 @@
         var third=heroIsMinor(chord)?3:4;
         [root+12,root+12+third,root+19].forEach(function(pm){
           band.push({t:barStart, type:"pad", midi:pm, vel:0.38*en,
-            dur:len*eighth});
+            dur:len*eighth, kind:barKind});
         });
       }
   }
@@ -6259,7 +6826,7 @@
         var arpParsed=heroDemoTokenMidi(song,sec.kind,arpTok);
         var arpMidi=arpParsed ? arpParsed.midi : 60;
         backing.push({t:step*eighth, tok:"arp", chord:ev.chord,
-          midi:arpMidi, voiceIdx:step%4, warm:true,
+          midi:arpMidi, voiceIdx:step%4, warm:true, kind:sec.kind,
           vel:0.62, energy:energyFor(sec.label,sec.kind)});
         if(part!=="ritme") return;
         if(diff==="santai" && step%4!==0) return;
@@ -6274,7 +6841,7 @@
         return;
       }
       backing.push({t:step*eighth, tok:tok, chord:ev.chord,
-        vel:0.92, warm:!!snd.warm, arpCap:snd.arpCap||0,
+        vel:0.92, warm:!!snd.warm, arpCap:snd.arpCap||0, kind:sec.kind,
         energy:energyFor(sec.label,sec.kind)});
       if(part!=="ritme") return;
       var include = diff==="santai" ? step%4===0 : true;
@@ -6651,7 +7218,8 @@
       for(var e=0;e<len;e++){
         var tok=pat.steps[e], nt=barStart+e*eighth;
         backing.push({t:nt, tok:tok, chord:chord, vel:pat.vel,
-          energy:bar.energy, warm:bar.warm, arpCap:bar.arpCap});
+          energy:bar.energy, warm:bar.warm, arpCap:bar.arpCap,
+          kind:heroSectionKind(bar.section)});
         var include = part==="melodi" ? false
           : diff==="ngebut" ? true
           : diff==="santai" ? (!!tok && e%2===0)
@@ -7081,7 +7649,7 @@
     lp.type="lowpass"; lp.Q.value=0.4;
     lp.frequency.value=Math.min(2800, 700+1500*vel+freq*1.6);
     var g=actx.createGain();
-    var peak=0.17*Math.min(1.15,vel);
+    var peak=0.17*Math.min(1.15,vel)*currentPreset.lead;
     var hold=Math.max(0.9, durSec||0);
     g.gain.setValueAtTime(0,t);
     g.gain.linearRampToValueAtTime(peak,t+0.005);
@@ -7259,7 +7827,7 @@
     body.type="peaking"; body.frequency.value=M.bodyHz;
     body.Q.value=0.8; body.gain.value=M.bodyDb;
     var g=actx.createGain();
-    var peak=0.22*v*(midi>=77?0.88:1);
+    var peak=0.22*v*(midi>=77?0.88:1)*currentPreset.lead;
     /* Envelope senar: serangan pick 4 ms, lalu meluruh terus
        — tidak ada dataran sustain konstan. Titik-titiknya
        diskalakan lama decay model; nada pendek dilepas di
@@ -7283,7 +7851,7 @@
     lp.connect(body); body.connect(g);
     g.connect(master||bandBus);
     if(convolver){
-      var send=actx.createGain(); send.gain.value=0.10;
+      var send=actx.createGain(); send.gain.value=presetRevSend(0.10);
       g.connect(send); send.connect(convolver);
     }
     var oscs=[];
@@ -7435,7 +8003,7 @@
          sub:0.12, peak:0.23, vibHz:5.3, vibCents:26};
     var qs=[4,6,8,10];
     var g=actx.createGain();
-    var peak=F.peak*v;
+    var peak=F.peak*v*currentPreset.vocal;
     var attack=legato ? 0.035 : (female?0.055:0.07);
     if(dur<0.4) attack=Math.min(attack,dur*0.3);
     var releaseAt=t+Math.max(attack+0.06,dur-0.14);
@@ -7445,8 +8013,14 @@
     g.gain.setTargetAtTime(0,releaseAt,0.055);
     g.connect(bandBus||master);
     if(convolver){
-      var send=actx.createGain(); send.gain.value=0.15;
+      var send=actx.createGain(); send.gain.value=presetRevSend(0.15);
       g.connect(send); send.connect(convolver);
+    }
+    if(delayNode && currentPreset.delay){
+      /* Ekor delay vokal mengikuti preset lagu (hall pop-rock). */
+      var dSend=actx.createGain();
+      dSend.gain.value=currentPreset.delay.mix*0.7;
+      g.connect(dSend); dSend.connect(delayNode);
     }
     /* Sumber glottal -> lowpass penjinak -> formant paralel. */
     var src=actx.createOscillator();
@@ -7541,7 +8115,7 @@
     var lp=actx.createBiquadFilter();
     lp.type="lowpass"; lp.frequency.value=1500; lp.Q.value=0.4;
     var g=actx.createGain();
-    var peak=0.055*Math.min(1.15,vel);
+    var peak=0.055*Math.min(1.15,vel)*currentPreset.vocal;
     g.gain.setValueAtTime(0,t);
     g.gain.linearRampToValueAtTime(peak,t+0.04);
     g.gain.setTargetAtTime(peak*0.72,t+0.05,0.3);
@@ -7574,7 +8148,7 @@
     var lp=actx.createBiquadFilter();
     lp.type="lowpass"; lp.frequency.value=2600; lp.Q.value=0.4;
     var g=actx.createGain();
-    var peak=0.032*Math.min(1.15,vel);
+    var peak=0.032*Math.min(1.15,vel)*currentPreset.lead;
     var hold=Math.max(0.9, durSec||0);
     g.gain.setValueAtTime(0,t);
     g.gain.linearRampToValueAtTime(peak,t+0.006);
@@ -7706,7 +8280,7 @@
   function heroMissSound(note){
     ensureAudio(); if(!actx) return;
     pluckMidi(note.string, note.midi+transpose, 0.16, actx.currentTime+0.005,
-      {mute:true, voice:30+note.lane});
+      {mute:true, voice:30+note.lane, forceGuitar:true});
   }
   /* Gitar pengiring: pola genjreng/petikan lagu ini, dimainkan
      penuh sebagai bagian band — bukan lagi penanda ritme pelan.
@@ -7719,7 +8293,8 @@
          register tengah-rendah, nada-nadanya berdengung tumpang
          tindih ala pedal — bukan petikan senar atas berulang. */
       var pvel=(ev.vel||0.85)*(0.72+0.48*(ev.energy||0.75))
-        *(hero.part==="melodi"?0.85:1)*(0.94+Math.random()*0.12);
+        *(hero.part==="melodi"?0.85:1)*(0.94+Math.random()*0.12)
+        *presetDyn(ev.kind);
       if(ev.tok==="D"||ev.tok==="U"||ev.tok==="d"||ev.tok==="u"){
         heroPianoNote(heroPianoArpMidi(ev.chord,"4"),0.6*pvel,t0,2.2);
         heroPianoNote(heroPianoArpMidi(ev.chord,"5"),0.66*pvel,t0+0.03,2.2);
@@ -7733,7 +8308,8 @@
     var arr=chordNotes(ev.chord), played=[], s;
     for(s=0;s<6;s++) if(arr[s]>=0) played.push(s);
     var t=when||actx.currentTime+0.005;
-    var vel=(ev.vel||0.85)*(0.72+0.48*(ev.energy||0.75))*(hero.part==="melodi"?0.8:1);
+    var vel=(ev.vel||0.85)*(0.72+0.48*(ev.energy||0.75))*(hero.part==="melodi"?0.8:1)
+      *presetDyn(ev.kind);
     /* Petikan pengiring lagu demo: hangat (lowpass) dan register
        treble-nya ditahan — petikan senar atas terang berulang
        di register tinggi itu yang terdengar kecapi/pentatonik. */
@@ -7794,15 +8370,19 @@
   function heroDrum(type, vel, when){
     if(!actx || !drumNoise) return;
     var out=bandBus||master, t=when;
+    /* Level + karakter drum preset lagu: Oasis besar dan panjang,
+       folk kering pendek, Rex lo-fi gelap. */
+    vel*=currentPreset.drum;
+    var dSize=currentPreset.drumSize;
     if(type==="kick"){
       var osc=actx.createOscillator(), g=actx.createGain();
       osc.type="sine";
       osc.frequency.setValueAtTime(155,t);
-      osc.frequency.exponentialRampToValueAtTime(47,t+0.11);
+      osc.frequency.exponentialRampToValueAtTime(47,t+0.11*dSize);
       g.gain.setValueAtTime(0.95*vel,t);
-      g.gain.exponentialRampToValueAtTime(0.001,t+0.26);
+      g.gain.exponentialRampToValueAtTime(0.001,t+0.26*dSize);
       osc.connect(g); g.connect(out);
-      osc.start(t); osc.stop(t+0.3);
+      osc.start(t); osc.stop(t+0.3*dSize+0.05);
       var click=heroNoiseSrc(t,0.03), cf=actx.createBiquadFilter(),
           cg=actx.createGain();
       cf.type="highpass"; cf.frequency.value=1200;
@@ -7810,12 +8390,17 @@
       cg.gain.exponentialRampToValueAtTime(0.001,t+0.03);
       click.connect(cf); cf.connect(cg); cg.connect(out);
     } else if(type==="snare"){
-      var n=heroNoiseSrc(t,0.16), bp=actx.createBiquadFilter(),
+      var n=heroNoiseSrc(t,0.16*dSize), bp=actx.createBiquadFilter(),
           ng=actx.createGain();
-      bp.type="bandpass"; bp.frequency.value=1900; bp.Q.value=0.7;
+      bp.type="bandpass"; bp.frequency.value=currentPreset.snareHz; bp.Q.value=0.7;
       ng.gain.setValueAtTime(0.55*vel,t);
-      ng.gain.exponentialRampToValueAtTime(0.001,t+0.15);
+      ng.gain.exponentialRampToValueAtTime(0.001,t+0.15*dSize);
       n.connect(bp); bp.connect(ng); ng.connect(out);
+      if(convolver){ /* ekor snare mengikuti ruang preset lagu */
+        var sSend=actx.createGain();
+        sSend.gain.value=presetRevSend(0.35);
+        ng.connect(sSend); sSend.connect(convolver);
+      }
       var body=actx.createOscillator(), bg=actx.createGain();
       body.type="triangle"; body.frequency.value=196;
       bg.gain.setValueAtTime(0.28*vel,t);
@@ -7823,20 +8408,25 @@
       body.connect(bg); bg.connect(out);
       body.start(t); body.stop(t+0.12);
     } else if(type==="hat" || type==="hatOpen"){
-      var open=type==="hatOpen", dur=open?0.34:0.055;
+      var open=type==="hatOpen", dur=(open?0.34:0.055)*dSize;
       var hn=heroNoiseSrc(t,dur), hf=actx.createBiquadFilter(),
           hg=actx.createGain();
-      hf.type="highpass"; hf.frequency.value=7600;
+      hf.type="highpass"; hf.frequency.value=currentPreset.hatHz;
       hg.gain.setValueAtTime((open?0.24:0.17)*vel,t);
       hg.gain.exponentialRampToValueAtTime(0.001,t+dur);
       hn.connect(hf); hf.connect(hg); hg.connect(out);
     } else if(type==="crash"){
-      var cn=heroNoiseSrc(t,1.4), cf2=actx.createBiquadFilter(),
+      var cn=heroNoiseSrc(t,1.4*dSize), cf2=actx.createBiquadFilter(),
           cg2=actx.createGain();
       cf2.type="highpass"; cf2.frequency.value=5200;
       cg2.gain.setValueAtTime(0.3*vel,t);
-      cg2.gain.exponentialRampToValueAtTime(0.001,t+1.35);
+      cg2.gain.exponentialRampToValueAtTime(0.001,t+1.35*dSize);
       cn.connect(cf2); cf2.connect(cg2); cg2.connect(out);
+      if(convolver){
+        var cSend=actx.createGain();
+        cSend.gain.value=presetRevSend(0.3);
+        cg2.connect(cSend); cSend.connect(convolver);
+      }
     }
   }
   function heroBassNote(midi, vel, when, dur){
@@ -7844,9 +8434,9 @@
     var out=bandBus||master, t=when;
     var freq=440*Math.pow(2,(midi+transpose-69)/12);
     var lp=actx.createBiquadFilter();
-    lp.type="lowpass"; lp.frequency.value=720; lp.Q.value=0.6;
+    lp.type="lowpass"; lp.frequency.value=currentPreset.bassTone; lp.Q.value=0.6;
     var g=actx.createGain();
-    var peak=0.52*vel;
+    var peak=0.52*vel*currentPreset.bass;
     g.gain.setValueAtTime(0,t);
     g.gain.linearRampToValueAtTime(peak,t+0.01);
     g.gain.setTargetAtTime(peak*0.55,t+0.03,Math.max(0.05,dur*0.35));
@@ -7867,17 +8457,23 @@
     var osc=actx.createOscillator(), lp=actx.createBiquadFilter(),
         g=actx.createGain();
     osc.type="triangle"; osc.frequency.value=freq;
-    lp.type="lowpass"; lp.frequency.value=1300; lp.Q.value=0.4;
+    lp.type="lowpass"; lp.frequency.value=currentPreset.padTone; lp.Q.value=0.4;
     g.gain.setValueAtTime(0,t);
-    g.gain.linearRampToValueAtTime(0.045*vel,t+Math.min(0.25,dur*0.3));
+    g.gain.linearRampToValueAtTime(0.045*vel*currentPreset.pad,t+Math.min(0.25,dur*0.3));
     g.gain.setTargetAtTime(0,t+Math.max(0.05,dur-0.12),0.07);
     osc.connect(lp); lp.connect(g); g.connect(out);
+    if(convolver){ /* pad/strings hidup di ruang preset lagu */
+      var pSend=actx.createGain();
+      pSend.gain.value=presetRevSend(0.5);
+      g.connect(pSend); pSend.connect(convolver);
+    }
     osc.start(t); osc.stop(t+dur+0.4);
   }
   function heroBandSound(ev, when){
-    if(ev.type==="bass") heroBassNote(ev.midi, ev.vel, when, ev.dur||0.3);
-    else if(ev.type==="pad") heroPadNote(ev.midi, ev.vel, when, ev.dur||1);
-    else heroDrum(ev.type, ev.vel, when);
+    var v=ev.vel*presetDyn(ev.kind);
+    if(ev.type==="bass") heroBassNote(ev.midi, v, when, ev.dur||0.3);
+    else if(ev.type==="pad") heroPadNote(ev.midi, v, when, ev.dur||1);
+    else heroDrum(ev.type, v, when);
   }
 
   /* ----- File lagu user (lokal, tidak diunggah) ----- */
@@ -7888,8 +8484,12 @@
     if(hero.fileGraphReady) return true;
     try{
       var src=actx.createMediaElementSource(heroFileAudio());
-      var g=actx.createGain(); g.gain.value=0.9;
-      src.connect(g); g.connect(bandBus||master);
+      var g=actx.createGain();
+      g.gain.value=masterGainFor($("volume").value)*currentPreset.master*0.9;
+      /* File rekaman asli user tidak diwarnai EQ/reverb preset;
+         hanya level master lagu + compressor/limiter pengaman. */
+      src.connect(g); g.connect(presetComp||bandBus||master);
+      fileGain=g;
       hero.fileGraphReady=true;
     }catch(e){
       /* Kalau graph gagal, elemen audio bunyi langsung seperti biasa. */
@@ -8281,6 +8881,12 @@
     if(bi!==hero.barIdx && bi>=0){
       hero.barIdx=bi;
       var bar=hero.bars[bi], song=SONGS[hero.songIdx];
+      /* Drive preset mengikuti bagian yang sedang berjalan. */
+      var barKindNow=heroSectionKind(bar.section);
+      if(barKindNow!==presetSectionKind){
+        presetSectionKind=barKindNow;
+        applyAmp(false);
+      }
       $("heroNow").innerHTML="";
       var bEl=document.createElement("b");
       bEl.textContent=bar.section+" · "+soundingName(bar.chord);
@@ -8331,6 +8937,11 @@
     heroStopPreview();
     heroStopLeadVoices();
     var song=SONGS[hero.songIdx];
+    /* Preset lagu Hero yang aktif; override manual user tetap
+       menang karena applyPreset hanya bila lagunya beda. */
+    if(SONGS[songIdx]!==song) applyPreset(song);
+    presetSectionKind="verse";
+    applyPresetAudio(false);
     var chart=heroBuildChart(song, hero.diff, hero.part);
     hero.notes=chart.notes; hero.backing=chart.backing; hero.band=chart.band;
     hero.bars=chart.bars; hero.duration=chart.duration; hero.bpm=chart.bpm;
@@ -8465,6 +9076,8 @@
   function heroStop(){
     if(hero.state!=="playing") return;
     hero.state="idle"; hero.paused=false;
+    presetSectionKind="verse";
+    if(actx) applyAmp(false);
     heroStopLeadVoices();
     heroResetLanes();
     if(hero.fileWait){ clearTimeout(hero.fileWait.timer); hero.fileWait=null; }
@@ -8484,6 +9097,8 @@
   }
   function heroFinish(){
     hero.state="done";
+    presetSectionKind="verse";
+    if(actx) applyAmp(false);
     heroStopLeadVoices();
     heroResetLanes();
     if(hero.fileWait){ clearTimeout(hero.fileWait.timer); hero.fileWait=null; }
@@ -9972,6 +10587,8 @@
   renderPickPicker();
   initHero();
   initView();
+  /* Lagu pembuka langsung membuka dengan preset aslinya. */
+  applyPreset(SONGS[0]);
   goToStep(0,false);
   /* Gitar 3D dibangun sesaat setelah halaman terbuka, supaya
      katalog/chord langsung bisa dipakai dan HP ringan. */
