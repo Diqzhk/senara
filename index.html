@@ -1343,6 +1343,56 @@
 (function(){
   "use strict";
 
+  /* ---------- Mode hemat perangkat lemah ----------
+     HP kelas menengah lama (mis. Redmi Note 9 / Helio G85) bisa
+     ngadat di Senara Hero: band pengiring + lead/vokal + reverb
+     convolver stereo panjang + canvas DPR tinggi jalan bareng.
+     Mode hemat terdeteksi otomatis dari memori inti perangkat,
+     dan pengawas FPS di loop Hero menyalakannya juga bila frame
+     terbukti lambat walau deteksi awal lolos. Yang diringankan
+     hanya efek: reverb mono lebih pendek, harmonik/parsial
+     sintesis lebih sedikit, oversampling waveshaper mati, canvas
+     resolusi lebih rendah, partikel lebih sedikit. Chart, tempo,
+     chord, dan bunyi inti lagu tidak berubah. */
+  var perfLite=false, perfLite2=false;
+  try{
+    var dm0=navigator.deviceMemory||0,
+        cores0=navigator.hardwareConcurrency||0;
+    var coarse0=!!(window.matchMedia &&
+      window.matchMedia("(pointer:coarse)").matches);
+    var small0=Math.min(window.innerWidth||9999,
+      window.innerHeight||9999)<=540;
+    if(dm0 && dm0<=4) perfLite=true;
+    else if(coarse0 && cores0 && cores0<=4) perfLite=true;
+    else if(coarse0 && small0 && !dm0 &&
+      /Android/i.test(navigator.userAgent||"") &&
+      cores0 && cores0<=8) perfLite=true;
+  }catch(e){}
+  function perfSetLite(level){
+    /* level 1 = hemat, level 2 = hemat berat (FPS tetap rendah) */
+    var changed=false;
+    if(level>=1 && !perfLite){ perfLite=true; changed=true; }
+    if(level>=2 && !perfLite2){ perfLite2=true; changed=true; }
+    if(!changed) return;
+    try{ document.body.setAttribute("data-perf","hemat"); }catch(e){}
+    if(typeof actx!=="undefined" && actx){
+      if(typeof ampShaper!=="undefined" && ampShaper)
+        ampShaper.oversample="none";
+      /* Impulse reverb diganti versi mono pendek preset ini. */
+      if(typeof applyPresetAudio==="function") applyPresetAudio(false);
+    }
+    if(typeof heroResize==="function" &&
+       typeof hero!=="undefined" && heroW) heroResize();
+    if(typeof heroRefreshInfo==="function" &&
+       typeof hero!=="undefined" && hero.state!=="playing")
+      heroRefreshInfo();
+  }
+  if(perfLite){
+    try{ document.addEventListener("DOMContentLoaded",function(){
+      document.body.setAttribute("data-perf","hemat");
+    }); }catch(e){}
+  }
+
   /* ---------- Data chord: nada MIDI per senar (E A D G B e), -1 = tidak dipetik ---------- */
   var CHORDS = {
     "C":    [-1,48,52,55,60,64],
@@ -2974,13 +3024,23 @@
       f.gain.setTargetAtTime(bodyBaseGains[i]*p.body,t,tc);
     });
     if(convolver){
-      var sizeKey=Math.round(p.revSize*10)/10;
-      if(!impulseCache[sizeKey])
-        impulseCache[sizeKey]=makeImpulse(sizeKey,
-          sizeKey<1.2 ? 4.2 : sizeKey<2 ? 3.4 : sizeKey<2.8 ? 2.8 : 2.3);
+      var sizeKey=impulseKeyFor(p.revSize);
+      var sizeNum=perfLite ? Math.min(p.revSize,1.5) : p.revSize;
+      if(!impulseCache[sizeKey]){
+        impulseCache[sizeKey]=makeImpulse(sizeNum,
+          sizeNum<1.2 ? 4.2 : sizeNum<2 ? 3.4 : sizeNum<2.8 ? 2.8 : 2.3);
+        impulseKeys.push(sizeKey);
+        /* Cache impulse dibatasi: tiap ukuran stereo panjang
+           ~1 MB; yang lama dibuang, bukan menumpuk per lagu. */
+        while(impulseKeys.length>(perfLite?4:6)){
+          var oldKey=impulseKeys.shift();
+          if(oldKey!==sizeKey) delete impulseCache[oldKey];
+        }
+      }
       if(convolver.buffer!==impulseCache[sizeKey])
         convolver.buffer=impulseCache[sizeKey];
       wetGain.gain.setTargetAtTime(p.rev,t,tc);
+      fxSet("wet",wetOutNode,hpNode,p.rev>0.004);
     }
     if(delayWet){
       var d=p.delay;
@@ -2988,11 +3048,17 @@
       delayFb.gain.setTargetAtTime(d ? d.fb : 0,t,tc);
       delayFilter.frequency.setTargetAtTime(3000-p.lofi*1400,t,tc);
       presetDelayTime();
+      /* Delay hanya tersambung bila preset lagu memakainya. */
+      fxSet("delay",delayWet,hpNode,!!d);
     }
-    if(chorusWet) chorusWet.gain.setTargetAtTime(p.chorus*0.55,t,tc);
+    if(chorusWet){
+      chorusWet.gain.setTargetAtTime(p.chorus*0.55,t,tc);
+      fxSet("chorus",chorusWet,hpNode,p.chorus>0.01);
+    }
     if(tremDepth){
       tremDepth.gain.setTargetAtTime(p.trem*0.5,t,tc);
       tremLfo.frequency.setTargetAtTime(p.tremHz||5,t,tc);
+      fxSet("trem",tremDepth,tremGain.gain,p.trem>0.01);
     }
     applyAmp(instant);
   }
@@ -3246,6 +3312,7 @@
   /* Node preset per lagu: EQ mixing, glue compressor, resonansi
      body, delay, chorus, tremolo, dan gain file lagu user. */
   var presetComp=null, eqLow=null, eqMid=null, eqHigh=null, lofiLP=null,
+      hpNode=null, wetOutNode=null, fxState={}, impulseKeys=[],
       bodyFilters=null, bodyBaseGains=[2.0,2.5,2.0,-1.2],
       delayNode=null, delayFb=null, delayWet=null, delayFilter=null,
       chorusWet=null, tremGain=null, tremDepth=null, tremLfo=null,
@@ -3257,11 +3324,36 @@
   var acousticGain=null, electricGain=null, ampComp=null, ampPre=null,
       ampShaper=null, ampOut=null, ampTone=null, ampBite=null,
       ampPresence=null, ampLP=null;
-  var bufferCache={};
+  var bufferCache={}, bufferCacheKeys=[], pluckActive=0;
   var stringVoices=[null,null,null,null,null,null];
 
   function masterGainFor(v){ return Math.pow(v/100, 1.4) * 0.85; }
 
+  /* Sambung/putus cabang efek yang tidak dipakai preset lagu
+     ini (chorus/delay/tremolo/amp/body/reverb): node yang
+     cabangnya putus tidak ditarik graph audio, jadi HP lemah
+     tidak membayar prosesnya. Putus ditunda sebentar supaya
+     ekor bunyi sebelumnya meluruh dulu, tidak klik. */
+  function fxSet(key,node,dest,on){
+    if(!node || !dest) return;
+    if(on){
+      if(!fxState[key]){
+        try{ node.connect(dest); }catch(e){}
+        fxState[key]=true;
+      }
+    } else if(fxState[key]){
+      fxState[key]=false;
+      setTimeout(function(){
+        if(fxState[key]) return;
+        try{ node.disconnect(dest); }
+        catch(e){ try{ node.disconnect(); }catch(e2){} }
+      },180);
+    }
+  }
+  function impulseKeyFor(revSize){
+    var size=perfLite ? Math.min(revSize,1.5) : revSize;
+    return (Math.round(size*10)/10)+(perfLite?"L":"");
+  }
   function ensureAudio(){
     if(actx){ if(actx.state==="suspended") actx.resume(); return; }
     var AC = window.AudioContext || window.webkitAudioContext;
@@ -3315,6 +3407,7 @@
     hp.type="highpass"; hp.frequency.value=70; hp.Q.value=0.5;
 
     hp.connect(eqLow);
+    hpNode=hp;
 
     master = actx.createGain();
     master.gain.value = masterGainFor($("volume").value)*currentPreset.master;
@@ -3328,6 +3421,7 @@
     tremDepth = actx.createGain(); tremDepth.gain.value=0;
     tremLfo.connect(tremDepth); tremDepth.connect(tremGain.gain);
     tremLfo.start();
+    fxState.trem=true;
 
     /* Chorus preset: delay pendek termodulasi dicampur tipis ke
        jalur gitar (jangly ERK, clean Noah/Radiohead, wall Oasis). */
@@ -3342,6 +3436,7 @@
     chorusWet = actx.createGain(); chorusWet.gain.value=0;
     master.connect(chorusDelay);
     chorusDelay.connect(chorusWet); chorusWet.connect(hp);
+    fxState.chorus=true;
 
     /* Delay preset mengikuti tempo lagu (dotted-eighth Let Down /
        Rumah Ke Rumah / Walau Habis Terang, eighth Street Spirit):
@@ -3356,6 +3451,7 @@
     delayNode.connect(delayFb); delayFb.connect(delayNode);
     delayNode.connect(delayFilter); delayFilter.connect(delayWet);
     delayWet.connect(hp);
+    fxState.delay=true;
 
     // Jalur akustik: resonansi body gitar akustik — udara di lubang
     // suara ~105 Hz, papan atas ~196 Hz, mode body berikutnya
@@ -3397,7 +3493,7 @@
       curve[ci] = Math.tanh(3.2*cx)/Math.tanh(3.2);
     }
     ampShaper.curve = curve;
-    ampShaper.oversample = "2x";
+    ampShaper.oversample = perfLite ? "none" : "2x";
     ampOut = actx.createGain();
     ampTone = actx.createBiquadFilter();      // scoop / body amp
     ampTone.type="peaking"; ampTone.frequency.value=420; ampTone.Q.value=0.7;
@@ -3417,6 +3513,7 @@
     ampBite.connect(ampPresence);
     ampPresence.connect(ampLP);
     ampLP.connect(hp);
+    fxState.amp=true; fxState.body=true;
 
     // Bus band Senara Hero (drum, bass, pad, file lagu user): masuk
     // sebelum EQ/compressor/limiter yang sama, tapi tanpa reverb
@@ -3429,8 +3526,11 @@
     // Ruangan kecil biar nggak kering, levelnya diturunin dan ikut
     // lewat EQ + compressor + limiter yang sama kayak bunyi keringnya.
     convolver = actx.createConvolver();
-    convolver.buffer = makeImpulse(currentPreset.revSize, 3.4);
-    impulseCache[Math.round(currentPreset.revSize*10)/10]=convolver.buffer;
+    var initSize=perfLite ? Math.min(currentPreset.revSize,1.5)
+      : currentPreset.revSize;
+    convolver.buffer = makeImpulse(initSize, 3.4);
+    impulseCache[impulseKeyFor(currentPreset.revSize)]=convolver.buffer;
+    impulseKeys.push(impulseKeyFor(currentPreset.revSize));
     wetGain = actx.createGain(); wetGain.gain.value=currentPreset.rev;
     // Ekor reverb-nya digelapkan (HP 180 + LP 3600) biar ruangan
     // kecilnya kerasa hangat, bukan desis metalik.
@@ -3439,7 +3539,8 @@
     var wetLP = actx.createBiquadFilter();
     wetLP.type="lowpass"; wetLP.frequency.value=4200; wetLP.Q.value=0.4;
     master.connect(convolver); convolver.connect(wetGain);
-    wetGain.connect(wetHP); wetHP.connect(wetLP); wetLP.connect(hp);
+        wetGain.connect(wetHP); wetHP.connect(wetLP); wetLP.connect(hp);
+    wetOutNode=wetLP; fxState.wet=true;
 
     // Buffer noise pendek buat transient pick per petikan.
     pickNoise = actx.createBuffer(1, Math.floor(actx.sampleRate*0.06), actx.sampleRate);
@@ -3464,6 +3565,12 @@
     var elec = isElectric();
     acousticGain.gain.setTargetAtTime(elec ? 0 : 1, t, tc);
     electricGain.gain.setTargetAtTime(elec ? 1 : 0, t, tc);
+    /* Cabang yang tidak bunyi diputus dari graph: amp
+       (kompresor + waveshaper) saat akustik, resonansi body
+       saat listrik. */
+    fxSet("amp",electricGain,ampComp,elec);
+    if(bodyFilters && bodyFilters[0])
+      fxSet("body",acousticGain,bodyFilters[0],!elec);
     /* Drive kontinu preset lagu (verse vs chorus bisa beda jauh:
        Creep 12% -> 95%), atau override manual Clean/Crunch user.
        Kurva tanh kemiringan sinyal-kecilnya ~3,2x, jadi drive 0
@@ -3493,10 +3600,25 @@
        lagi tebakan dari model/drive. */
   }
   function makeImpulse(dur, decay){
+    /* Mode hemat: impulse mono maks 1,5 dtk. Convolver stereo
+       3+ dtk adalah beban audio termahal di HP lemah; mono
+       pendek tetap memberi ruang yang sama karakternya. */
+    if(perfLite) dur=Math.min(dur,1.5);
     var rate=actx.sampleRate, len=Math.floor(rate*dur);
     var pre=Math.floor(rate*0.014); // pre-delay 14ms: ruangan kecil
-    var buf=actx.createBuffer(2,len,rate);
-    for(var ch=0;ch<2;ch++){
+    var chans=perfLite ? 1 : 2;
+    var buf=actx.createBuffer(chans,len,rate);
+    /* Envelope peluruhan dihitung per 64 sampel lalu
+       diinterpolasi: Math.pow per sampel (ratusan ribu kali)
+       bikin freeze sesaat tiap ganti lagu ber-reverb panjang. */
+    var envStep=64, envN=Math.ceil(len/envStep)+1,
+        env=new Float32Array(envN);
+    for(var e=0;e<envN;e++){
+      var ei=Math.min(len-1,e*envStep);
+      env[e]=ei<pre ? 0
+        : Math.pow(1-(ei-pre)/Math.max(1,len-pre),decay);
+    }
+    for(var ch=0;ch<chans;ch++){
       var d=buf.getChannelData(ch);
       var lp=0;
       for(var i=0;i<len;i++){
@@ -3504,7 +3626,8 @@
         // Noise impulse-nya di-lowpass: dinding ruangan menyerap
         // treble, ekornya gelap dan halus, nggak mendesis.
         lp += 0.32*((Math.random()*2-1)-lp);
-        d[i]=lp*1.8*Math.pow(1-(i-pre)/(len-pre),decay);
+        var seg=(i/envStep)|0, frac=(i-seg*envStep)/envStep;
+        d[i]=lp*1.8*(env[seg]+(env[seg+1]-env[seg])*frac);
       }
     }
     return buf;
@@ -3525,8 +3648,14 @@
      kayak senar beneran yang energinya diserap body. */
   function pluckBuffer(midi){
     var elec = isElectric();
+    /* Kecerahan preset dikuantisasi 0,1 supaya varian buffer
+       tidak meledak per lagu (tiap buffer ~0,3-0,8 MB).
+       Key sengaja tidak membedakan mode hemat: buffer yang
+       sudah dipanaskan tetap dipakai bila mode hemat menyala
+       di tengah lagu, tidak dibuat ulang. */
+    var brightQ = Math.round(currentPreset.bright*10)/10;
     var key = (elec ? guitarModel : tone)+":"+
-      Math.round(currentPreset.bright*10)+":"+midi;
+      Math.round(brightQ*10)+":"+midi;
     if(bufferCache[key]) return bufferCache[key];
     var steel = elec || tone!=="nylon";
     var freq = 440*Math.pow(2,(midi-69)/12);
@@ -3542,7 +3671,11 @@
                     : Math.max(1.9, Math.min(3.8, 3.6*Math.pow(110/freq,0.28)));
     var hMag = Math.abs(1-4*b*Math.pow(Math.sin(Math.PI*freq/rate),2));
     var damp = Math.min(0.9995, Math.exp(-6.908/(freq*t60))/hMag);
-    var dur = Math.max(1.8, Math.min(elec ? 4.4 : 3.8, t60*0.8));
+    /* Mode hemat: buffer lebih pendek (ekornya sudah sangat
+       pelan di titik itu) — memori dan waktu buatnya turun. */
+    var dur = perfLite
+      ? Math.max(1.4, Math.min(elec ? 2.6 : 2.2, t60*0.55))
+      : Math.max(1.8, Math.min(elec ? 4.4 : 3.8, t60*0.8));
     var len = Math.floor(rate*dur);
     var buf = actx.createBuffer(1,len,rate);
     var d = buf.getChannelData(0);
@@ -3559,10 +3692,12 @@
        lagu gelap (Hindia/.Feast/Rex) lebih cepat meluruh. */
     var p = (elec ? (guitarModel==="tele" ? 0.22 : 0.28)
                  : (steel ? 0.32 : 0.62))
-      / Math.pow(currentPreset.bright,0.9);
-    var kMax = Math.max(2, Math.floor(
-      (elec ? (guitarModel==="tele" ? 15000 : 13000)
-            : (steel?14000:8000))*currentPreset.bright/freq));
+      / Math.pow(brightQ,0.9);
+    var ceilHz = perfLite
+      ? (elec ? 9500 : (steel?9000:6500))
+      : (elec ? (guitarModel==="tele" ? 15000 : 13000)
+              : (steel?14000:8000));
+    var kMax = Math.max(2, Math.floor(ceilHz*brightQ/freq));
     // Posisi pickup menyaring harmonik kayak comb: Strat (pickup
     // tengah) quack-nya dari sini, Tele bridge pickup lebih dekat
     // bridge jadi comb-nya lebih tinggi dan twang-nya lebih tajam.
@@ -3573,8 +3708,18 @@
       var notch = notchBase + (1-notchBase)*Math.abs(Math.sin(Math.PI*k*beta));
       var amp = Math.pow(1/k,p)*notch;
       if(elec) amp *= 0.45 + 0.55*Math.abs(Math.sin(Math.PI*k*pickupPos));
+      /* Osilator rekursif menggantikan sin() per sampel:
+         harmonik senar bass bisa 170 x 585 sampel sin() =
+         freeze terasa di HP lemah saat buffer pertama dibuat
+         di tengah lagu. Hasilnya sama, jauh lebih murah. */
       var w = 2*Math.PI*k/N, ph = Math.random()*2*Math.PI;
-      for(i=0;i<N;i++) exc[i] += amp*Math.sin(w*i+ph);
+      var cw=Math.cos(w), sw=Math.sin(w),
+          re=Math.cos(ph), im=Math.sin(ph);
+      for(i=0;i<N;i++){
+        exc[i] += amp*im;
+        var nre=re*cw-im*sw;
+        im=re*sw+im*cw; re=nre;
+      }
     }
     var rms=0;
     for(i=0;i<N;i++) rms += exc[i]*exc[i];
@@ -3613,20 +3758,27 @@
     }
 
     // Loop KS 3-tap; riwayat sebelum sampel 0 = ekor excitation.
+    // Dua sampel pertama menangani riwayat itu, sisanya loop
+    // bersih tanpa cabang (ratusan ribu iterasi per buffer).
     var w0=b, w1=1-2*b, w2=b;
-    for(i=N;i<len;i++){
-      var a=d[i-N];
-      var bb=(i-N-1>=0)?d[i-N-1]:d[N-1];
-      var c=(i-N-2>=0)?d[i-N-2]:d[N-2+(i-N)];
-      d[i]=damp*(w0*a+w1*bb+w2*c);
-    }
+    if(len>N) d[N]=damp*(w0*d[0]+w1*d[N-1]+w2*d[N-2]);
+    if(len>N+1) d[N+1]=damp*(w0*d[1]+w1*d[0]+w2*d[N-1]);
+    for(i=N+2;i<len;i++)
+      d[i]=damp*(w0*d[i-N]+w1*d[i-N-1]+w2*d[i-N-2]);
     var fade=Math.floor(rate*0.08);
     for(i=0;i<fade;i++) d[len-1-i]*= i/fade;
     var entry = {buffer:buf, rate:(N+1)/period};
-    // Jaga memori HP: buffer per nada ~0,5 MB, cache dibersihkan
-    // kalau sudah kebanyakan (semua chord x transpose x 2 tone).
-    if(Object.keys(bufferCache).length>56) bufferCache={};
+    /* Jaga memori HP dengan eviksi tertua satu-satu (LRU
+       sederhana). Dulu cache dikosongkan sekaligus saat >56:
+       semua buffer lagu yang sedang jalan dibuat ulang di
+       tengah Hero — freeze besar persis saat chorus ramai. */
     bufferCache[key]=entry;
+    bufferCacheKeys.push(key);
+    var cap=perfLite?36:56;
+    while(bufferCacheKeys.length>cap){
+      var oldK=bufferCacheKeys.shift();
+      if(oldK!==key) delete bufferCache[oldK];
+    }
     return entry;
   }
   function pluckMidi(stringIdx, midi, velocity, when, opts){
@@ -3655,8 +3807,17 @@
         old.src.stop(t+0.08);
       }catch(e){}
     }
+    /* Batas polifoni mode hemat: kalau sumber senar yang
+       masih berdengung sudah terlalu banyak, petikan backing
+       baru dilewati daripada menumpuk node sampai ngadat.
+       Nada yang dipukul pemain tidak pernah dilewati. */
+    if(perfLite && opts && opts.voice!==undefined &&
+       opts.voice>=10 && opts.voice<24 && pluckActive>22)
+      return;
     var entry = pluckBuffer(midi);
     var src = actx.createBufferSource();
+    pluckActive++;
+    src.onended=function(){ if(pluckActive>0) pluckActive--; };
     src.buffer = entry.buffer;
     // Variasi manusiawi ±0,8 cents: nggak kedengaran fals, tapi
     // petikan berulang nggak identik kayak mesin.
@@ -3692,7 +3853,8 @@
       * ((opts && opts.warm) ? (isElectric() ? 0.8 : 0.55) : 1);
     src.connect(g); g.connect(lp);
     // Senar tersebar tipis kiri-kanan kayak posisi gitar di pangkuan.
-    if(actx.createStereoPanner){
+    // Mode hemat: backing tanpa panner per senar (node lebih sedikit).
+    if(actx.createStereoPanner && !(opts && opts.noPan)){
       var pan = actx.createStereoPanner();
       /* Lebar stereo + pan gitar preset: folk sempit di tengah,
          wall of guitars Oasis melebar ke dua sisi. */
@@ -3708,7 +3870,7 @@
     // Transient pick: bunyi gesekan pick/jari ~20ms pertama, tegas
     // dan tinggi — lapisan renyah di atas excitation-nya. Decay-nya
     // cepat biar jadi "krek" singkat, bukan desis berkepanjangan.
-    if(pickNoise){
+    if(pickNoise && !(opts && opts.noPick)){
       var ps = actx.createBufferSource();
       ps.buffer = pickNoise;
       ps.playbackRate.value = 0.9+Math.random()*0.25;
@@ -3869,6 +4031,13 @@
     if(g3dReady) g3dSyncChord();
   }
   function vibrate(i, when, vel, mute){
+    /* Panel gitar hanya terlihat di mode Main Gitar. Di Senara
+       Hero tiap petikan backing (bisa 20+/detik) dulu tetap
+       membuat timer + memaksa reflow (offsetWidth) ke panel
+       yang tersembunyi — beban main-thread murni sia-sia dan
+       salah satu biang ngadat di HP lemah. */
+    if(typeof currentView!=="undefined" && currentView!=="gitar")
+      return;
     var delay = Math.max(0, ((when||0) - (actx?actx.currentTime:0))*1000);
     if(g3dReady) g3dPluck(i, delay, vel, mute);
     setTimeout(function(){
@@ -5098,7 +5267,8 @@
        selama sesi ini). */
     fileUrl:null, fileName:"", fileDur:0, fileSongId:null, fileSaved:false,
     fileLoadToken:0, offsetMs:0, offsets:{},
-    fileWait:null, fileFrozenSong:null, previewing:false, fileGraphReady:false
+    fileWait:null, fileFrozenSong:null, previewing:false, fileGraphReady:false,
+    lastProgress:-1, frameN:0, frameSlow:0, frameLast:0, prewarmToken:0
   };
   var heroCanvas=$("heroCanvas"), heroCtx=heroCanvas.getContext("2d");
   var heroW=0, heroH=0;
@@ -6768,9 +6938,9 @@
          lagu — itu yang bikin folk/piano terdengar sintesis. */
       if(bar.pad && bar.energy>=0.7){
         var third=heroIsMinor(chord)?3:4;
-        [root+12,root+12+third,root+19].forEach(function(pm){
+        [root+12,root+12+third,root+19].forEach(function(pm,pi2){
           band.push({t:barStart, type:"pad", midi:pm, vel:0.38*en,
-            dur:len*eighth, kind:barKind});
+            dur:len*eighth, kind:barKind, padThird:pi2===1});
         });
       }
   }
@@ -7487,15 +7657,36 @@
         ? "Pukulanmu memainkan melodinya di atas band."
         : "Pukulanmu lead ritmenya.";
     }
+    if(perfLite) tail+="Mode hemat aktif di perangkat ini: "+
+      "reverb, efek visual, dan lapisan sintesis diringankan "+
+      "supaya Hero stabil; chart dan bunyi intinya tetap sama. ";
     info.appendChild(document.createTextNode(tail));
     if(hero.state!=="playing")
       $("heroStart").disabled = hero.mode==="file" && !hero.fileUrl;
   }
 
+  var heroGradCache=null;
+  /* Indeks pertama dengan t >= waktu (array terurut naik).
+     Dipakai menggambar/menilai supaya tidak memindai seluruh
+     chart (ratusan nada) tiap frame / tiap pukulan. */
+  function heroLowerBound(arr,time){
+    var lo=0, hi=arr.length;
+    while(lo<hi){
+      var mid=(lo+hi)>>1;
+      if(arr[mid].t<time) lo=mid+1; else hi=mid;
+    }
+    return lo;
+  }
   function heroResize(){
     var stage=$("heroStage");
     var r=stage.getBoundingClientRect();
-    var dpr=Math.min(2, window.devicePixelRatio||1);
+    /* Canvas arena di DPR 2 = ~900 ribu piksel digambar ulang
+       60x/detik; di HP lemah itu beban GPU terbesar Hero.
+       Mode hemat 1,3 (hemat berat 1) — nada tetap tajam
+       terbaca, jauh lebih ringan. */
+    var dprCap=perfLite2 ? 1 : perfLite ? 1.3 : 2;
+    var dpr=Math.min(dprCap, window.devicePixelRatio||1);
+    heroGradCache=null;
     heroW=r.width; heroH=r.height;
     heroCanvas.width=Math.round(r.width*dpr);
     heroCanvas.height=Math.round(r.height*dpr);
@@ -7524,13 +7715,25 @@
   function heroDraw(songTime){
     if(!heroW) return;
     var ctx=heroCtx, g=heroGeom(), i, lane;
+    /* Gradien latar dibuat sekali per ukuran, bukan tiap frame. */
+    if(!heroGradCache){
+      var bgG=ctx.createLinearGradient(0,0,0,heroH);
+      bgG.addColorStop(0,"#241609"); bgG.addColorStop(1,"#120a04");
+      var glowG=ctx.createRadialGradient(g.cx,heroH*0.1,10,
+        g.cx,heroH*0.1,heroW*0.75);
+      glowG.addColorStop(0,"rgba(224,168,60,.20)");
+      glowG.addColorStop(1,"rgba(224,168,60,0)");
+      var roadG=ctx.createLinearGradient(0,g.horizon,0,heroH);
+      roadG.addColorStop(0,"rgba(245,234,211,.05)");
+      roadG.addColorStop(1,"rgba(245,234,211,.13)");
+      heroGradCache={bg:bgG,glow:glowG,road:roadG};
+    }
     /* Latar kayu gelap, sama keluarga warnanya dengan panel gitar */
-    var bg=ctx.createLinearGradient(0,0,0,heroH);
-    bg.addColorStop(0,"#241609"); bg.addColorStop(1,"#120a04");
-    ctx.fillStyle=bg; ctx.fillRect(0,0,heroW,heroH);
-    var glow=ctx.createRadialGradient(g.cx,heroH*0.1,10,g.cx,heroH*0.1,heroW*0.75);
-    glow.addColorStop(0,"rgba(224,168,60,.20)"); glow.addColorStop(1,"rgba(224,168,60,0)");
-    ctx.fillStyle=glow; ctx.fillRect(0,0,heroW,heroH);
+    ctx.fillStyle=heroGradCache.bg; ctx.fillRect(0,0,heroW,heroH);
+    if(!perfLite){
+      ctx.fillStyle=heroGradCache.glow;
+      ctx.fillRect(0,0,heroW,heroH);
+    }
 
     /* Badan jalan */
     ctx.beginPath();
@@ -7539,10 +7742,7 @@
     ctx.lineTo(g.cx+g.halfBot,heroH);
     ctx.lineTo(g.cx-g.halfBot,heroH);
     ctx.closePath();
-    var road=ctx.createLinearGradient(0,g.horizon,0,heroH);
-    road.addColorStop(0,"rgba(245,234,211,.05)");
-    road.addColorStop(1,"rgba(245,234,211,.13)");
-    ctx.fillStyle=road; ctx.fill();
+    ctx.fillStyle=heroGradCache.road; ctx.fill();
 
     /* Kilat jalur saat dipukul / menyala selama jalur ditahan */
     var now=actx ? actx.currentTime : 0;
@@ -7575,11 +7775,14 @@
 
     var approach=HERO_DIFF[hero.diff].approach;
     if(hero.state==="playing" || hero.state==="done"){
-      /* Garis birama + nama bagian yang masuk */
-      for(i=0;i<hero.bars.length;i++){
+      /* Garis birama + nama bagian yang masuk (hanya jendela
+         yang terlihat, bukan seluruh lagu tiap frame) */
+      for(i=heroLowerBound(hero.bars,songTime-approach*0.15);
+          i<hero.bars.length;i++){
         var bar=hero.bars[i];
         var bp=1-(bar.t-songTime)/approach;
-        if(bp<0||bp>1.12) continue;
+        if(bp<0) break;
+        if(bp>1.12) continue;
         var bl=heroPoint(g,0,bp), br=heroPoint(g,4,bp);
         var newSection = i===0 || hero.bars[i-1].section!==bar.section;
         ctx.beginPath();
@@ -7597,10 +7800,11 @@
          pita mengikuti perspektif jalur dari kepala ke ujung
          durasinya. Menyala emas selama ditahan, meredup kalau
          dilepas di tengah, abu-abu kalau kepalanya meleset. */
-      for(i=0;i<hero.notes.length;i++){
+      for(i=heroLowerBound(hero.notes,songTime-5);
+          i<hero.notes.length;i++){
         var hn=hero.notes[i];
-        if(!hn.hold) continue;
         if(hn.t-songTime>approach) break;
+        if(!hn.hold) continue;
         var tailEnd=hn.t+hn.dur;
         if(tailEnd<songTime-0.25) continue;
         var pHead=1-(hn.t-songTime)/approach;
@@ -7645,7 +7849,8 @@
         ctx.fill();
       }
       /* Nada jatuh */
-      for(i=0;i<hero.notes.length;i++){
+      for(i=heroLowerBound(hero.notes,songTime-5);
+          i<hero.notes.length;i++){
         var n=hero.notes[i];
         if(n.state==="hit") continue;
         var p=1-(n.t-songTime)/approach;
@@ -7688,20 +7893,22 @@
     ctx.beginPath();
     ctx.moveTo(g.cx-g.halfBot-6,g.hitY); ctx.lineTo(g.cx+g.halfBot+6,g.hitY);
     ctx.strokeStyle="rgba(245,234,211,.55)"; ctx.lineWidth=2; ctx.stroke();
+    var holdLanes=[false,false,false,false,false];
+    if(hero.state==="playing"){
+      for(var hi2=heroLowerBound(hero.notes,songTime-5);
+          hi2<hero.notes.length;hi2++){
+        var hnote=hero.notes[hi2];
+        if(hnote.t>songTime+0.3) break;
+        if(hnote.state==="holding") holdLanes[hnote.lane]=true;
+      }
+    }
     for(lane=0;lane<5;lane++){
       var rp=heroPoint(g,lane,1);
       var rr=rp.laneW*0.40;
       var flashAge=now-hero.flashes[lane];
       var laneDown=hero.laneDownCount[lane]>0;
       var hot=hero.state==="playing" && (flashAge<0.18 || laneDown);
-      var holdActive=false;
-      if(laneDown) for(var hi2=0;hi2<hero.notes.length;hi2++){
-        var hnote=hero.notes[hi2];
-        if(hnote.t>songTime+0.3) break;
-        if(hnote.state==="holding" && hnote.lane===lane){
-          holdActive=true; break;
-        }
-      }
+      var holdActive=laneDown && holdLanes[lane];
       ctx.beginPath(); ctx.arc(rp.x,g.hitY,rr,0,Math.PI*2);
       ctx.fillStyle=hot ? HERO_LANE_COLORS[lane] : "rgba(18,10,4,.85)";
       ctx.fill();
@@ -7781,7 +7988,8 @@
     g.gain.setTargetAtTime(peak*0.42,t+0.01,0.32);
     g.gain.setTargetAtTime(0,t+hold,0.45);
     lp.connect(g); g.connect(bandBus||master);
-    var amps=[1,0.6,0.32,0.16,0.08,0.04], sum=2.2;
+    var amps=perfLite ? [1,0.6,0.32] : [1,0.6,0.32,0.16,0.08,0.04],
+        sum=perfLite ? 1.92 : 2.2;
     amps.forEach(function(amp,k){
       var osc=actx.createOscillator(), og=actx.createGain();
       osc.type="sine";
@@ -7791,10 +7999,10 @@
       og.gain.setValueAtTime(amp/sum,t);
       og.gain.setTargetAtTime(amp/sum*0.25,t+0.01,0.9/(1+k*0.8));
       osc.connect(og); og.connect(lp);
-      osc.start(t); osc.stop(t+hold+2.2);
+      osc.start(t); osc.stop(t+hold+(perfLite?1.2:2.2));
     });
     /* Sentuhan palu: noise sangat lembut dan gelap, bukan pick. */
-    if(pickNoise){
+    if(pickNoise && !perfLite){
       var hs=actx.createBufferSource(); hs.buffer=pickNoise;
       var hf=actx.createBiquadFilter();
       hf.type="lowpass"; hf.frequency.value=850;
@@ -7940,7 +8148,7 @@
     var gritIn=actx.createGain(); gritIn.gain.value=M.grit;
     var shaper=actx.createWaveShaper();
     shaper.curve=heroLeadGritCurve(1.6);
-    shaper.oversample="2x";
+    shaper.oversample=perfLite ? "none" : "2x";
     var gritOut=actx.createGain();
     gritOut.gain.value=1/Math.sqrt(M.grit);
     var lp=actx.createBiquadFilter();
@@ -7987,9 +8195,12 @@
        akhirnya pun jauh di bawah awalnya. */
     var floors=[0.38,0.24,0.14,0.09,0.05,0.03,0.02];
     var taus=[0.85,0.55,0.36,0.24,0.16,0.11,0.08];
+    /* Mode hemat: 4 harmonik pertama saja (yang paling
+       terdengar); sisanya nyaris tak terdengar di speaker HP. */
+    var harmList=perfLite ? M.harm.slice(0,4) : M.harm;
     var harmSum=0;
-    M.harm.forEach(function(a){ harmSum+=a; });
-    M.harm.forEach(function(amp,k){
+    harmList.forEach(function(a){ harmSum+=a; });
+    harmList.forEach(function(amp,k){
       if(freq*(k+1)>12000) return;
       var osc=actx.createOscillator(), og=actx.createGain();
       osc.type="sine"; osc.frequency.value=freq*(k+1);
@@ -8029,6 +8240,8 @@
       pg.gain.exponentialRampToValueAtTime(0.0001,t+0.028);
       ps.connect(bp); bp.connect(pg); pg.connect(master||bandBus);
       ps.start(t); ps.stop(t+0.05);
+      if(perfLite){ /* ketukan body kedua dilewati di mode hemat */ }
+      else {
       var ts=actx.createBufferSource(); ts.buffer=pickNoise;
       var tf=actx.createBiquadFilter();
       tf.type="lowpass"; tf.frequency.value=900;
@@ -8037,6 +8250,7 @@
       tg.gain.exponentialRampToValueAtTime(0.0001,t+0.02);
       ts.connect(tf); tf.connect(tg); tg.connect(master||bandBus);
       ts.start(t); ts.stop(t+0.04);
+      }
     }
     /* Vibrato gitar: hanya nada panjang, masuk belakangan
        (~0,3 dtk) dan membesar pelan — tangan yang menggetar
@@ -8164,7 +8378,8 @@
     src.connect(srcLp); srcLp.connect(pre);
     var morph=legato ? Math.min(0.16,Math.max(0.08,dur*0.25))
       : Math.min(0.3,Math.max(0.13,dur*0.35));
-    F.ooh.forEach(function(f1,i){
+    /* Mode hemat: 3 formant pertama (F4 paling tipis). */
+    F.ooh.slice(0,perfLite?3:4).forEach(function(f1,i){
       var bp=actx.createBiquadFilter();
       bp.type="bandpass"; bp.Q.value=qs[i];
       /* Nada sambungan frasa yang sama tidak mengulang "ooh"
@@ -8199,7 +8414,7 @@
     src.start(t); src.stop(t+dur+0.5);
     sub.start(t); sub.stop(t+dur+0.5);
     /* Napas: desis sangat tipis, menonjol sesaat di serangan. */
-    if(drumNoise){
+    if(drumNoise && !perfLite){
       var ns=actx.createBufferSource();
       ns.buffer=drumNoise; ns.loop=true;
       ns.playbackRate.value=0.9+Math.random()*0.15;
@@ -8318,7 +8533,8 @@
         leadDur=Math.max(note.dur||0,0.9);
       } else {
         var gap=0;
-        for(var ni=0;ni<hero.notes.length;ni++){
+        for(var ni=heroLowerBound(hero.notes,note.t);
+            ni<hero.notes.length;ni++){
           var nn=hero.notes[ni];
           if(nn.melody && nn.t>note.t+0.02){ gap=nn.t-note.t; break; }
         }
@@ -8481,10 +8697,16 @@
       var base=((ev.tok==="D"||ev.tok==="U") ? 0.56
         : ev.tok==="m" ? 0.5 : 0.45)*(ev.warm?0.92:1);
       order.forEach(function(si,i){
+        /* Mode hemat: senar tengah genjrengan tanpa transient
+           pick + panner terpisah — serangan senar pertama dan
+           terakhir tetap renyah, node per genjrengan turun
+           hampir separuh. */
+        var inner=perfLite && i>0 && i<order.length-1;
         pluckMidi(si, arr[si]+transpose,
           base*vel*(1-i*(ev.warm?0.1:0.06)),
           t+i*(up?0.02:0.026),
-          {voice:10+si, mute:ev.tok==="m", warm:!!ev.warm});
+          {voice:10+si, mute:ev.tok==="m", warm:!!ev.warm,
+           noPick:inner, noPan:perfLite});
       });
     }
   }
@@ -8516,6 +8738,7 @@
       g.gain.exponentialRampToValueAtTime(0.001,t+0.26*dSize);
       osc.connect(g); g.connect(out);
       osc.start(t); osc.stop(t+0.3*dSize+0.05);
+      if(perfLite) return;
       var click=heroNoiseSrc(t,0.03), cf=actx.createBiquadFilter(),
           cg=actx.createGain();
       cf.type="highpass"; cf.frequency.value=1200;
@@ -8575,7 +8798,8 @@
     g.gain.setTargetAtTime(peak*0.55,t+0.03,Math.max(0.05,dur*0.35));
     g.gain.setTargetAtTime(0,t+Math.max(0.03,dur-0.04),0.025);
     lp.connect(g); g.connect(out);
-    [["triangle",1],["sine",0.7]].forEach(function(cfg){
+    (perfLite ? [["triangle",1.35]]
+              : [["triangle",1],["sine",0.7]]).forEach(function(cfg){
       var osc=actx.createOscillator(), og=actx.createGain();
       osc.type=cfg[0]; osc.frequency.value=freq;
       og.gain.value=cfg[1];
@@ -8605,7 +8829,12 @@
   function heroBandSound(ev, when){
     var v=ev.vel*presetDyn(ev.kind);
     if(ev.type==="bass") heroBassNote(ev.midi, v, when, ev.dur||0.3);
-    else if(ev.type==="pad") heroPadNote(ev.midi, v, when, ev.dur||1);
+    else if(ev.type==="pad"){
+      /* Mode hemat: pad dua nada (akar+kelima), nada ketiga
+         dilewati — warna strings-nya tetap terasa. */
+      if(!(perfLite && ev.padThird))
+        heroPadNote(ev.midi, v, when, ev.dur||1);
+    }
     else heroDrum(ev.type, v, when);
   }
 
@@ -8812,8 +9041,11 @@
      Santai paling lama) menyambung tick-nya. Ekor yang ditahan
      sampai ujung memberi bonus. */
   function heroActiveHold(lane){
-    for(var i=0;i<hero.notes.length;i++){
+    var st=heroSongTime();
+    for(var i=heroLowerBound(hero.notes,st-5);
+        i<hero.notes.length;i++){
       var n=hero.notes[i];
+      if(n.t>st+0.3) break;
       if(n.state==="holding" && n.lane===lane) return n;
     }
     return null;
@@ -8824,7 +9056,8 @@
     var songTime=heroSongTime();
     var win=HERO_DIFF[hero.diff];
     var best=null, bestDt=1e9;
-    for(var i=0;i<hero.notes.length;i++){
+    for(var i=heroLowerBound(hero.notes,songTime-win.good-0.01);
+        i<hero.notes.length;i++){
       var n=hero.notes[i];
       if(n.t-songTime>win.good) break;
       if(n.state!=="pending" || n.lane!==lane) continue;
@@ -8865,7 +9098,10 @@
                         : (perfect?"Sempurna!":"Bagus"),
               perfect?"perfect":"good");
     var g=heroGeom(), rp=heroPoint(g,lane,1);
-    for(var k=0;k<12;k++){
+    var pCount=perfLite2 ? 0 : perfLite ? 5 : 12;
+    if(hero.particles.length>(perfLite?36:90))
+      hero.particles.splice(0,hero.particles.length-(perfLite?36:90));
+    for(var k=0;k<pCount;k++){
       var ang=Math.random()*Math.PI*2, sp=26+Math.random()*72;
       hero.particles.push({x:rp.x, y:g.hitY, vx:Math.cos(ang)*sp,
         vy:Math.sin(ang)*sp-34, r:2.4+Math.random()*3.2,
@@ -8899,7 +9135,8 @@
     hero.lastSongTime=songTime;
     if(dt<0 || dt>0.25) dt=0;
     var changed=false;
-    for(var i=0;i<hero.notes.length;i++){
+    for(var i=heroLowerBound(hero.notes,songTime-5);
+        i<hero.notes.length;i++){
       var n=hero.notes[i];
       if(n.t>songTime+0.05 && n.state!=="holding") break;
       if(n.state!=="holding") continue;
@@ -8913,7 +9150,7 @@
           n.tickAcc-=ticks*0.2;
           hero.score+=20*ticks*heroMultiplier();
           changed=true;
-          if(actx && Math.random()<0.7){
+          if(actx && !perfLite2 && Math.random()<(perfLite?0.3:0.7)){
             var g=heroGeom(), rp=heroPoint(g,n.lane,1);
             hero.particles.push({x:rp.x+(Math.random()-0.5)*24,
               y:g.hitY-6, vx:(Math.random()-0.5)*30,
@@ -8953,11 +9190,89 @@
     hero.keyLanes={};
   }
 
-  function heroLoop(){
-    if(hero.state!=="playing") return;
+  /* Redam semua senar yang masih berdengung (start/stop/
+     selesai): tidak ada suara sisa menumpuk antar permainan. */
+  function heroStopStringVoices(){
+    if(!actx) return;
+    var t=actx.currentTime;
+    stringVoices.forEach(function(v,i){
+      if(!v) return;
+      try{
+        v.gain.gain.cancelScheduledValues(t);
+        v.gain.gain.setTargetAtTime(0,t,0.02);
+        v.src.stop(t+0.12);
+      }catch(e){}
+      stringVoices[i]=null;
+    });
+  }
+  /* Panaskan buffer senar lagu ini selama hitung mundur,
+     dicicil per irisan waktu supaya tidak freeze: buffer
+     yang dibuat pertama kali di tengah chorus ramai adalah
+     penyebab tersendat paling terasa di HP lemah. */
+  function heroPrewarmBuffers(){
+    if(!actx || currentPreset.model==="piano") return;
+    var seen={}, list=[];
+    function add(midi,at){
+      if(midi===undefined || midi===null || midi<0) return;
+      var m=midi+transpose;
+      if(seen[m]===undefined){ seen[m]=at||0; list.push(m); }
+      else if((at||0)<seen[m]) seen[m]=at||0;
+    }
+    hero.backing.forEach(function(ev){
+      if(ev.tok==="arp") add(ev.midi,ev.t);
+      else if(ev.tok && ev.tok!=="lead" && ev.chord)
+        chordNotes(ev.chord).forEach(function(m){ add(m,ev.t); });
+    });
+    hero.notes.forEach(function(n){ if(!n.melody) add(n.midi,n.t); });
+    /* Urut waktu pakai pertama: nada intro siap duluan. */
+    list.sort(function(a,b){ return seen[a]-seen[b]; });
+    var token=++hero.prewarmToken, idx=0;
+    function slice(){
+      if(token!==hero.prewarmToken || hero.state!=="playing")
+        return;
+      var t0=performance.now();
+      while(idx<list.length && performance.now()-t0<8){
+        try{ pluckBuffer(list[idx]); }catch(e){}
+        idx++;
+      }
+      if(idx<list.length) setTimeout(slice,4);
+    }
+    setTimeout(slice,30);
+  }
+
+  function heroLoop(frameTs){
+    if(hero.state!=="playing" || hero.paused) return;
     hero.raf=requestAnimationFrame(heroLoop);
     if(!actx) return;
     var songTime=heroSongTime();
+    /* Pengawas FPS: frame yang terbukti lambat menyalakan
+       mode hemat (lalu hemat berat) di tengah lagu, tanpa
+       mengubah chart/bunyi inti. Ini jaring pengaman buat
+       HP lemah yang lolos deteksi awal. */
+    if(frameTs && songTime>0){
+      if(hero.frameLast){
+        var fdt=frameTs-hero.frameLast;
+        if(fdt>0 && fdt<250){
+          hero.frameN++;
+          if(fdt>26) hero.frameSlow++;
+          if(hero.frameN>=150){
+            var slowFrac=hero.frameSlow/hero.frameN;
+            hero.frameN=0; hero.frameSlow=0;
+            if(slowFrac>0.45){
+              if(!perfLite){
+                perfSetLite(1);
+                elLive.textContent="Mode hemat dinyalakan "+
+                  "supaya Senara Hero stabil di perangkat ini.";
+              } else if(!perfLite2){
+                perfSetLite(2);
+                hero.particles=[];
+              }
+            }
+          }
+        }
+      }
+      hero.frameLast=frameTs;
+    }
     var win=HERO_DIFF[hero.diff];
 
     /* Hitung mundur sebelum birama pertama */
@@ -8983,7 +9298,10 @@
        biar drum/bass/gitar-nya rapat mengikuti tempo, bukan
        mengikuti frame layar. Di mode file, musiknya file user. */
     if(hero.mode==="band"){
-      var horizon=songTime+0.14;
+      /* Lookahead lebih jauh di mode hemat: frame yang
+         tersendat tidak membuat bunyi band terlambat/
+         menumpuk sekaligus. */
+      var horizon=songTime+(perfLite?0.24:0.14);
       while(hero.backingIdx<hero.backing.length &&
             hero.backing[hero.backingIdx].t<=horizon){
         var bev=hero.backing[hero.backingIdx++];
@@ -9030,8 +9348,11 @@
         " · birama "+(bi+1)+" dari "+hero.bars.length;
       $("heroNow").appendChild(span);
     }
-    $("heroProgressFill").style.width=
-      Math.max(0,Math.min(100,songTime/hero.duration*100))+"%";
+    var prog=Math.max(0,Math.min(100,songTime/hero.duration*100));
+    if(Math.abs(prog-hero.lastProgress)>=0.25 || prog>=100){
+      hero.lastProgress=prog;
+      $("heroProgressFill").style.width=prog+"%";
+    }
 
     heroUpdateHolds(songTime);
     heroDraw(songTime);
@@ -9069,6 +9390,8 @@
     stopPattern();
     heroStopPreview();
     heroStopLeadVoices();
+    heroStopStringVoices();
+    hero.prewarmToken++;
     var song=SONGS[hero.songIdx];
     /* Preset lagu Hero yang aktif; override manual user tetap
        menang karena applyPreset hanya bila lagunya beda. */
@@ -9082,6 +9405,8 @@
     hero.counts={perfect:0, good:0, miss:0};
     hero.backingIdx=0; hero.bandIdx=0; hero.missIdx=0; hero.barIdx=-1;
     hero.particles=[]; hero.countLast=99; hero.paused=false;
+    hero.lastProgress=-1; hero.frameN=0; hero.frameSlow=0;
+    hero.frameLast=0;
     heroResetLanes(); hero.lastSongTime=-99;
     hero.state="playing";
     $("heroResults").hidden=true;
@@ -9137,7 +9462,10 @@
       ", tingkat "+HERO_DIFF[hero.diff].label+", "+hero.notes.length+" nada"+
       (hero.mode==="file" ? ", musik dari file lagumu." : ", musik band Senara.");
     var stage=$("heroStage");
-    if(stage.scrollIntoView) stage.scrollIntoView({behavior:"smooth", block:"center"});
+    if(stage.scrollIntoView)
+      stage.scrollIntoView({behavior:perfLite?"auto":"smooth",
+        block:"center"});
+    heroPrewarmBuffers();
     cancelAnimationFrame(hero.raf);
     heroLoop();
   }
@@ -9145,6 +9473,10 @@
   function heroPause(){
     if(hero.state!=="playing" || hero.paused || !actx) return;
     hero.paused=true;
+    /* Loop gambar berhenti total selama jeda (dulu canvas
+       tetap digambar 60x/detik di belakang overlay). */
+    cancelAnimationFrame(hero.raf);
+    hero.frameLast=0;
     /* Di mode file jam audio tidak dibekukan, jadi suara lead
        yang sedang bunyi diredam manual; di mode band actx
        dibekukan di bawah. */
@@ -9198,6 +9530,9 @@
       if(n.state==="holding" && hero.laneDownCount[n.lane]===0)
         n.releasedAt=heroSongTime();
     });
+    hero.frameLast=0;
+    cancelAnimationFrame(hero.raf);
+    heroLoop();
   }
   function heroResetHud(){
     hero.score=0; hero.combo=0; hero.maxCombo=0; hero.judged=0;
@@ -9209,9 +9544,11 @@
   function heroStop(){
     if(hero.state!=="playing") return;
     hero.state="idle"; hero.paused=false;
+    hero.prewarmToken++;
     presetSectionKind="verse";
     if(actx) applyAmp(false);
     heroStopLeadVoices();
+    heroStopStringVoices();
     heroResetLanes();
     if(hero.fileWait){ clearTimeout(hero.fileWait.timer); hero.fileWait=null; }
     hero.fileFrozenSong=null;
@@ -9230,9 +9567,11 @@
   }
   function heroFinish(){
     hero.state="done";
+    hero.prewarmToken++;
     presetSectionKind="verse";
     if(actx) applyAmp(false);
     heroStopLeadVoices();
+    heroStopStringVoices();
     heroResetLanes();
     if(hero.fileWait){ clearTimeout(hero.fileWait.timer); hero.fileWait=null; }
     hero.fileFrozenSong=null;
@@ -9629,6 +9968,8 @@
 
   function g3dPluck(i, delayMs, vel, mute){
     if(!g3d || i<0 || i>5) return;
+    if(typeof currentView!=="undefined" && currentView!=="gitar")
+      return;
     var start=function(){
       if(!g3d) return;
       g3d.vib[i]={start:performance.now(), vel:vel||0.85, mute:!!mute};
@@ -9893,12 +10234,15 @@
       if(!window.THREE) throw new Error("three tidak termuat");
       var THREE=window.THREE;
       var wrap=$("g3dCanvas"), stage=$("g3dStage"), labelsBox=$("g3dLabels");
-      var renderer=new THREE.WebGLRenderer({antialias:true, alpha:true, powerPreference:"low-power"});
-      renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,1.75));
+      var renderer=new THREE.WebGLRenderer({
+        antialias:!perfLite, alpha:true,
+        powerPreference:"low-power"});
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,
+        perfLite?1.25:1.75));
       renderer.outputColorSpace=THREE.SRGBColorSpace;
       renderer.toneMapping=THREE.ACESFilmicToneMapping;
       renderer.toneMappingExposure=1.12;
-      renderer.shadowMap.enabled=true;
+      renderer.shadowMap.enabled=!perfLite;
       renderer.shadowMap.type=THREE.PCFShadowMap;
       renderer.setClearColor(0x000000,0);
       wrap.appendChild(renderer.domElement);
@@ -9912,8 +10256,8 @@
       var fill=new THREE.DirectionalLight(0xfff6e6,0.85);
       fill.position.set(-4,1.5,7); scene.add(fill);
       var key=new THREE.DirectionalLight(0xffe8c4,2.1);
-      key.position.set(3,4,6); key.castShadow=true;
-      key.shadow.mapSize.set(1024,1024);
+      key.position.set(3,4,6); key.castShadow=!perfLite;
+      key.shadow.mapSize.set(perfLite?512:1024,perfLite?512:1024);
       key.shadow.camera.left=-5; key.shadow.camera.right=5;
       key.shadow.camera.top=4; key.shadow.camera.bottom=-4;
       key.shadow.camera.near=1; key.shadow.camera.far=20;
@@ -10624,9 +10968,15 @@
      = jeda otomatis; pindah dari Gitar menghentikan pola otomatis,
      supaya tidak ada dua musik bertumpuk. */
   var currentView="awal";
+  var g3dInitDone=false;
   function setView(view, targetId){
     if(view!=="awal" && view!=="gitar" && view!=="hero") view="awal";
     if(view!==currentView){
+      if(view==="hero" && typeof g3d!=="undefined" && g3d){
+        /* Gitar 3D tidak boleh render sama sekali selama Hero. */
+        g3d.visible=false;
+        if(g3d.raf){ cancelAnimationFrame(g3d.raf); g3d.raf=0; }
+      }
       if(currentView==="hero"){
         heroPause();
         heroStopPreview();
@@ -10676,9 +11026,17 @@
     /* Arena game & gitar 3D tadinya tersembunyi (ukuran 0):
        ukur ulang supaya langsung tampil benar. */
     if(view==="hero") heroResize();
-    if(view==="gitar" && typeof g3dResize==="function"){
-      g3dResize();
-      if(typeof g3dRenderOnce==="function") g3dRenderOnce();
+    if(view==="gitar"){
+      /* Gitar 3D dibangun malas: hanya saat mode Main Gitar
+         pertama dibuka. Pengguna yang langsung main Hero
+         tidak membayar memori/GPU scene 3D sama sekali. */
+      if(!g3dInitDone){
+        g3dInitDone=true;
+        setTimeout(initGuitar3D,30);
+      } else if(typeof g3dResize==="function"){
+        g3dResize();
+        if(typeof g3dRenderOnce==="function") g3dRenderOnce();
+      }
     }
   }
   function initView(){
@@ -10723,9 +11081,9 @@
   /* Lagu pembuka langsung membuka dengan preset aslinya. */
   applyPreset(SONGS[0]);
   goToStep(0,false);
-  /* Gitar 3D dibangun sesaat setelah halaman terbuka, supaya
-     katalog/chord langsung bisa dipakai dan HP ringan. */
-  setTimeout(initGuitar3D,30);
+  /* Gitar 3D tidak dibangun di awal: dibangun malas saat mode
+     Main Gitar pertama dibuka (lihat setView), supaya membuka
+     Senara Hero di HP lemah seringan mungkin. */
 })();
 </script>
 </body>
