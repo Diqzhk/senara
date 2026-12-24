@@ -6,7 +6,7 @@
 <meta name="color-scheme" content="light dark" />
 <link rel="icon" href="data:," />
 <title>Senara — Gitar Virtual &amp; Katalog Chord Lagu</title>
-<meta name="description" content="Senara adalah gitar virtual dengan gitar 3D interaktif — akustik, Strat, dan Tele — dan katalog 54 lagu dari 13 artis, termasuk Dongker, Radiohead, Oasis, dan Adele. Chord di kunci asli rekaman, pola genjreng dan petikan otomatis per lagu, panel lirik yang kamu tempel sendiri, dan Senara Hero — game ritme lima jalur dari lagu-lagu yang sama, dengan pilihan part Melodi (garis vokal/lead) atau Ritme/Chord. Lagu andalan demo chart-nya diriset dari tab." />
+<meta name="description" content="Senara adalah gitar virtual dengan gitar 3D interaktif — akustik, Strat, dan Tele — dan katalog 54 lagu dari 13 artis, termasuk Dongker, Radiohead, Oasis, dan Adele. Chord di kunci asli rekaman, pola genjreng dan petikan otomatis per lagu, panel lirik yang kamu tempel sendiri, dan Senara Hero — game ritme lima jalur dari lagu-lagu yang sama, dengan pilihan part Melodi (garis vokal dinyanyikan vokal sintesis di register vokal aslinya, atau dimainkan lead gitar) atau Ritme/Chord. Lagu andalan demo chart-nya diriset dari tab." />
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700;12..96,800&family=IBM+Plex+Mono:wght@500;600&family=Public+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -881,7 +881,7 @@
         <button type="button" class="mode-choice choice-hero" data-go-view="hero">
           <svg viewBox="0 0 48 48" fill="none" aria-hidden="true"><g stroke-width="2.6" stroke-linecap="round"><path d="M8 5v38" stroke="#3fae5a"/><path d="M16 5v38" stroke="#d64533"/><path d="M24 5v38" stroke="#e0a83c"/><path d="M32 5v38" stroke="#3a7bd5"/><path d="M40 5v38" stroke="#e0653a"/></g><circle cx="16" cy="35" r="3.6" fill="#d64533"/><circle cx="32" cy="27" r="3.6" fill="#3a7bd5"/><circle cx="24" cy="15" r="3.6" fill="#e0a83c"/></svg>
           <span class="mc-title">Senara Hero</span>
-          <span class="mc-desc">Game ritme lima jalur dari lagu yang sama. Part Melodi atau Ritme/Chord — lagu andalan chart-nya diriset dari tab — diiringi band Senara atau file lagumu sendiri.</span>
+          <span class="mc-desc">Game ritme lima jalur dari lagu yang sama. Part Melodi dinyanyikan vokal sintesis di register vokal aslinya (atau lead gitar, tinggal pilih) — lagu andalan chart-nya diriset dari tab — diiringi band Senara atau file lagumu sendiri.</span>
           <span class="mc-cta">Main sekarang <span class="arr" aria-hidden="true">→</span></span>
         </button>
       </div>
@@ -1125,7 +1125,7 @@
     <div class="section-head">
       <div class="titles">
         <h2 id="heroGameTitle">Senara Hero</h2>
-        <p class="note">Game ritme lima jalur dari katalog yang sama, lengkap dengan musiknya: <b>band pengiring Senara</b> (drum, bass, dan gitar mengikuti chord serta energi tiap bagian lagu) atau <b>file lagu dari HP-mu sendiri</b>. Pilih part-nya: <b>Melodi</b> memainkan garis vokal/lead lagunya — nada rendah di jalur kiri, nada tinggi di jalur kanan — atau <b>Ritme/Chord</b> memainkan pola genjreng/petikan chord-nya. Pukulanmu jadi lead-nya. Bunyi lead dan gitar band-nya mengikuti <b>model gitar pilihanmu</b> — Akustik, Strat, atau Tele lengkap dengan Clean/Crunch-nya, dipilih langsung di bawah ini.</p>
+        <p class="note">Game ritme lima jalur dari katalog yang sama, lengkap dengan musiknya: <b>band pengiring Senara</b> (drum, bass, dan gitar mengikuti chord serta energi tiap bagian lagu) atau <b>file lagu dari HP-mu sendiri</b>. Pilih part-nya: <b>Melodi</b> memainkan garis vokal lagunya di register vokal aslinya — nada rendah di jalur kiri, nada tinggi di jalur kanan — atau <b>Ritme/Chord</b> memainkan pola genjreng/petikan chord-nya. Bunyi melodinya <b>Vokal</b> (bawaan): vokal sintesis aaah/ooh yang menyanyikan garis itu, pria rendah atau perempuan hangat mengikuti artisnya — ini vokal sintesis mengikuti melodi asli, <b>bukan rekaman vokal artis</b>; rekaman asli hanya lewat mode File lagumu. Atau pilih <b>Gitar</b> buat mendengar garis yang sama sebagai lead gitar. Gitar band pengiringnya mengikuti <b>model gitar pilihanmu</b> — Akustik, Strat, atau Tele lengkap dengan Clean/Crunch-nya, dipilih langsung di bawah ini.</p>
       </div>
       <span class="count-badge">54 lagu · 2 part · 3 kesulitan</span>
     </div>
@@ -1137,6 +1137,12 @@
         <div class="hero-diff" role="group" aria-label="Part yang dimainkan">
           <button type="button" data-part="melodi" aria-pressed="true">Melodi</button>
           <button type="button" data-part="ritme" aria-pressed="false">Ritme/Chord</button>
+        </div>
+      </div>
+      <div class="hero-field"><span>Bunyi melodi</span>
+        <div class="hero-diff" role="group" aria-label="Bunyi part Melodi">
+          <button type="button" data-leadsound="vokal" aria-pressed="true">Vokal</button>
+          <button type="button" data-leadsound="gitar" aria-pressed="false">Gitar</button>
         </div>
       </div>
       <div class="hero-field"><span>Tingkat kesulitan</span>
@@ -1249,7 +1255,7 @@
         <button type="button" id="heroStopBtn" hidden>■ Berhenti</button>
       </div>
     </div>
-    <p class="hint"><b>Cara main:</b> di HP, <b>ketuk jalur</b> tepat saat nada menyentuh lingkaran di garis pukul. <b>Nada panjang</b> tampil berekor mengikuti durasi aslinya — nada vokal/lead yang ditahan dan chord yang dibiarkan berdengung: tekan kepalanya lalu <b>tahan jalur itu</b> (jari di HP, tombol di desktop) selama ekornya lewat; skor tick berjalan dan combo terjaga, ekor yang ditahan sampai ujung memberi bonus. Melepas di tengah menghentikan tick dan menurunkan penilaian, tapi combo tidak langsung putus, dan kamu bisa menyambung lagi sebentar sesudahnya — tingkat <b>Santai</b> paling toleran. Di desktop pakai tombol <span class="hero-keys"><i>D</i><i>F</i><i>G</i><i>H</i><i>J</i></span> atau <span class="hero-keys"><i>1</i><i>2</i><i>3</i><i>4</i><i>5</i></span> dari jalur kiri ke kanan; <b>Spasi</b> atau <b>P</b> untuk jeda. <b>Part Melodi:</b> chart-nya mengikuti garis vokal/lead lagu — kontur naik-turun dan ritme frasanya per bagian (intro, verse, chorus, bridge, outro) — dan jalurnya dipetakan dari tinggi nada: <b>rendah di kiri, tinggi di kanan</b>, jadi tanganmu ikut menggambar melodinya. Nada yang kena membunyikan nada melodi itu sebagai lead yang menonjol di atas backing-nya; yang meleset bunyinya redup dan combo putus. <b>Part Ritme/Chord:</b> chart-nya mengikuti pola genjreng/petikan chord lagu seperti sebelumnya. Musiknya dua pilihan: <b>Band Senara</b> — drum, bass, dan gitar sintesis yang mengikuti chord, pola, dan energi tiap bagian (verse lebih pelan, chorus lebih penuh) — atau <b>File laguku</b>, file audio dari perangkatmu yang diputar lokal, tersimpan hanya di perangkat ini (IndexedDB, per lagu — otomatis termuat lagi kunjungan berikutnya, bisa dihapus kapan pun), dan tidak diunggah ke mana pun, dengan offset dan ketuk kalibrasi buat menyelaraskan intro rekamannya; lagu bertanda terselaraskan offset-nya terpasang otomatis. <b>Catatan jujur:</b> tiap lagu ditandai di atas arena. Sebelas lagu andalan — lima lagu Dongker, Menghapus Jejakmu, Wonderwall, No Surprises, Creep, Let Down, dan Someone Like You — bertanda <b>Chart: riset tab</b>: chord per bagian, pola ritme khas, dan garis melodi per bagiannya disusun dari tab Ultimate Guitar, tab intro/lead publik, letter-notes, dan not angka yang terdokumentasi (sumber melodi tiap lagu ditulis di info lagu; untuk Dongker sumber nada vokal persisnya tidak ditemukan di publik, jadi garis vokalnya disusun nada-per-nada dari nada chord yang berjalan mengikuti frasa lirik tab, dan itu dikatakan apa adanya). Bunyi pengiring sebelas lagu itu juga mengikuti karakter rekamannya masing-masing — balada dan folk drumnya pelan, intro Wonderwall gitar saja, No Surprises arpeggio bentuk D capo 3 dengan drum lullaby sangat pelan dan warna glockenspiel sangat tipis di intro/interlude/outro, melodinya berbunyi lead gitar clean dipick yang meluruh alami, Someone Like You piano tanpa drum — bukan satu band generik buat semua lagu. Lagu lain bertanda <b>Melodi: pendekatan chord</b>: garisnya disusun dari nada chord yang sedang berjalan + tangga nada kunci lagunya. Semuanya bukan transkripsi nada-per-nada persis rekamannya, dan di mode file chart-nya mengikuti tempo/struktur katalog. Lagu berjalan intro sampai outro, lalu berhenti.</p>
+    <p class="hint"><b>Cara main:</b> di HP, <b>ketuk jalur</b> tepat saat nada menyentuh lingkaran di garis pukul. <b>Nada panjang</b> tampil berekor mengikuti durasi aslinya — nada vokal/lead yang ditahan dan chord yang dibiarkan berdengung: tekan kepalanya lalu <b>tahan jalur itu</b> (jari di HP, tombol di desktop) selama ekornya lewat; skor tick berjalan dan combo terjaga, ekor yang ditahan sampai ujung memberi bonus. Melepas di tengah menghentikan tick dan menurunkan penilaian, tapi combo tidak langsung putus, dan kamu bisa menyambung lagi sebentar sesudahnya — tingkat <b>Santai</b> paling toleran. Di desktop pakai tombol <span class="hero-keys"><i>D</i><i>F</i><i>G</i><i>H</i><i>J</i></span> atau <span class="hero-keys"><i>1</i><i>2</i><i>3</i><i>4</i><i>5</i></span> dari jalur kiri ke kanan; <b>Spasi</b> atau <b>P</b> untuk jeda. <b>Part Melodi:</b> chart-nya mengikuti garis vokal/lead lagu — kontur naik-turun dan ritme frasanya per bagian (intro, verse, chorus, bridge, outro) — dan jalurnya dipetakan dari tinggi nada: <b>rendah di kiri, tinggi di kanan</b>, jadi tanganmu ikut menggambar melodinya. Nada yang kena membunyikan nada melodi itu menonjol di atas backing-nya — dinyanyikan <b>vokal sintesis</b> (pilihan Bunyi melodi: Vokal, bawaan) di register vokal asli lagunya, atau dimainkan lead gitar bila kamu memilih Gitar; keduanya bisa diganti selagi main. Vokal sintesis ini mengikuti melodi aslinya, <b>bukan rekaman vokal artis</b> — rekaman asli hanya terdengar lewat mode File lagumu. Bagian intro riff/lead tetap bunyi gitar, glockenspiel No Surprises tetap bell di intro/interlude/outro, dan Someone Like You pengiringnya tetap piano dengan garis vokalnya dinyanyikan vokal perempuan. Yang meleset bunyinya redup dan combo putus. <b>Part Ritme/Chord:</b> chart-nya mengikuti pola genjreng/petikan chord lagu seperti sebelumnya. Musiknya dua pilihan: <b>Band Senara</b> — drum, bass, dan gitar sintesis yang mengikuti chord, pola, dan energi tiap bagian (verse lebih pelan, chorus lebih penuh) — atau <b>File laguku</b>, file audio dari perangkatmu yang diputar lokal, tersimpan hanya di perangkat ini (IndexedDB, per lagu — otomatis termuat lagi kunjungan berikutnya, bisa dihapus kapan pun), dan tidak diunggah ke mana pun, dengan offset dan ketuk kalibrasi buat menyelaraskan intro rekamannya; lagu bertanda terselaraskan offset-nya terpasang otomatis. <b>Catatan jujur:</b> tiap lagu ditandai di atas arena. Sebelas lagu andalan — lima lagu Dongker, Menghapus Jejakmu, Wonderwall, No Surprises, Creep, Let Down, dan Someone Like You — bertanda <b>Chart: riset tab</b>: chord per bagian, pola ritme khas, dan garis melodi per bagiannya disusun dari tab Ultimate Guitar, tab intro/lead publik, letter-notes, dan not angka yang terdokumentasi (sumber melodi tiap lagu ditulis di info lagu; untuk Dongker sumber nada vokal persisnya tidak ditemukan di publik, jadi garis vokalnya disusun nada-per-nada dari nada chord yang berjalan mengikuti frasa lirik tab, dan itu dikatakan apa adanya). Bunyi pengiring sebelas lagu itu juga mengikuti karakter rekamannya masing-masing — balada dan folk drumnya pelan, intro Wonderwall gitar saja, No Surprises arpeggio bentuk D capo 3 dengan drum lullaby sangat pelan dan warna glockenspiel sangat tipis di intro/interlude/outro, garis vokalnya di register vokal aslinya (Kisah Sedih Kontemporer mayoritas F#3–B3 dengan puncak D4–E4, dicek dari analisis pitch rekaman aslinya; Thom Yorke dan vokal Indonesia pria rendah, Liam Gallagher tengah, Adele perempuan), Someone Like You piano tanpa drum dengan vokal perempuan di atasnya — bukan satu band generik buat semua lagu. Lagu lain bertanda <b>Melodi: pendekatan chord</b>: garisnya disusun dari nada chord yang sedang berjalan + tangga nada kunci lagunya. Semuanya bukan transkripsi nada-per-nada persis rekamannya, dan di mode file chart-nya mengikuti tempo/struktur katalog. Lagu berjalan intro sampai outro, lalu berhenti.</p>
   </section>
 
   <section class="card guide view-shared" id="panduan" aria-labelledby="guideTitle">
@@ -1268,7 +1274,7 @@
       <div class="guide-item"><span class="guide-num" aria-hidden="true">6</span><div><h3>Sumber chord &amp; kunci asli</h3><p>Semua 54 lagu punya tautan tab <b>Ultimate Guitar</b> versi original di bawah urutan chord-nya, dan progresinya mengikuti tab tersebut. Bila isi tab tidak terbaca penuh dari luar, progresi dicocokkan dengan aransemen yang sama dari sumber chord publik dan capo disimpulkan dari bentuk chord serta kunci asli rekaman — jadi tidak semua capo terverifikasi langsung dari header tab UG. Pola genjreng/petikan ditandai <b>hasil riset tab/tutorial</b> bila tab-nya memang memuat cara memainkannya (mis. intro Menghapus Jejakmu, Rumah Ke Rumah, Desember, Sebelah Mata, arpeggio Street Spirit dan Let Down, genjreng Wonderwall, arpeggio piano Someone Like You), dan <b>pendekatan karakter</b> bila Ultimate Guitar tidak mencantumkan pola genjreng — yang terakhir meniru rasa rekamannya, bukan transkripsi persis. Bila tab memakai capo (misalnya Kata Mereka capo 2 bentuk G, Berjalan Lebih Jauh capo 3 bentuk A, Best Friend capo 2 bentuk E, Television capo 5 bentuk C, Hannah Montana capo 3 bentuk D, Wonderwall capo 2 bentuk Em7, No Surprises bentuk D capo 3 sebagai alternatif tab-nya), Senara membuka lagu itu <b>dengan capo tersebut terpasang</b>: yang ditampilkan besar adalah bentuk chord tab-nya, sedangkan yang berbunyi tetap nada asli rekaman. Khusus <b>Lautan Bunga Warna Terang</b>: chord-nya dari tab Ultimate Guitar tanpa capo (kunci asli F#m), dan capo fret 2 bentuk Cmaj7–B7–Am7 yang terpasang saat lagu dibuka berasal dari tutorial akustiknya, bukan dari tab UG. Tempo bertanda <b>± / estimasi</b> berarti sumber publiknya berbeda-beda — geser slider-nya hingga nyaman di suaramu.</p></div></div>
       <div class="guide-item"><span class="guide-num" aria-hidden="true">7</span><div><h3>Bagian Naif di Kisah Sedih Kontemporer</h3><p>Chorus lagu ini menyisipkan interpolasi <b>“Air dan Api”</b> dari Naif. Perhatikan chord intro/verse-nya: <b>G–B7–Am7–D7</b>, bukan B–Am–D polos — di situlah letak fals-nya bila tertukar. Genjrengannya rapat eighth-note beraksen tiap ketukan dengan sinkop di akhir birama.</p></div></div>
       <div class="guide-item"><span class="guide-num" aria-hidden="true">8</span><div><h3>Capo: bentuk vs bunyi</h3><p>Kontrol <b>Capo</b> di panel gitar (fret 0–7, slider atau tombol −/+) bekerja seperti capo beneran. Lagu tetap berbunyi di kunci aslinya, tetapi <b>bentuk chord yang ditampilkan turun sesuai fret capo</b> — contohnya No Surprises berbunyi F, dengan capo 3 bentuknya D, Bbm menjadi Gm, Gm menjadi Em, C menjadi A, Bb menjadi G. Panel gitar, chip urutan chord, bar lirik, dan pad chord semuanya menampilkan <b>Bentuk · Bunyi</b>, dan garis hitam di senar menunjukkan posisi caponya. Setiap lagu membuka dengan <b>capo rekomendasi tab-nya</b> (Wonderwall 2, Television 5, Hannah Montana 3, lagu tanpa capo di tab-nya membuka di 0); tombol <b>Capo asli lagu</b> mengembalikan ke rekomendasi itu, <b>Reset</b> melepas capo. Bentuk yang paling enak dipencet biasanya yang chord-nya terbuka (C, G, D, A, E, Am, Em) — coba geser caponya sampai bentuknya ramah di jari, bunyinya tidak akan fals.</p></div></div>
-      <div class="guide-item"><span class="guide-num" aria-hidden="true">9</span><div><h3>Senara Hero — part Melodi &amp; Ritme/Chord</h3><p>Di bagian <b>Senara Hero</b>, semua 54 lagu katalog bisa dimainkan sebagai game lima jalur lengkap dengan musiknya, dalam dua part. <b>Part Melodi</b>: nada yang jatuh mengikuti garis vokal/lead lagu — kontur dan ritme frasanya berubah per bagian (intro, verse, chorus, bridge, outro) — dan jalurnya dipetakan dari tinggi nada, rendah di kiri dan tinggi di kanan; pukulan yang kena membunyikan nada melodi itu sebagai lead di atas backing. Sebelas lagu andalan (lima Dongker, Menghapus Jejakmu, Wonderwall, No Surprises, Creep, Let Down, Someone Like You) chart-nya diriset sampai level tab dan ditandai <b>Chart: riset tab</b> di atas arena: chord per bagian persis tab-nya, pola ritme khasnya (genjrengan sinkop Wonderwall, arpeggio Creep + hentakan senar mati sebelum chorus, motif 5 nada Let Down yang berputar melawan 4/4, arpeggio eighth-note bentuk D capo 3 No Surprises, D-D-U-U-D-U Disarankan di Bandung, power-chord break Lautan, arpeggio piano A–C#m/G#–F#m–D Someone Like You), dan garis melodi per bagian dari tab/letter-notes/not angka publik — untuk Dongker, yang sumber nada vokal persisnya tidak ditemukan di publik, garis vokalnya disusun dari nada chord yang berjalan mengikuti frasa liriknya dan ditandai apa adanya. Lagu lain ditandai <b>Melodi: pendekatan chord</b> (nada chord + tangga nada kunci). Semuanya bukan transkripsi persis rekaman. <b>Part Ritme/Chord</b> memainkan pola genjreng/petikan chord-nya. Bunyi lead dan backing Hero mengikuti model gitar terpilih — akustik, Strat, atau Tele, lengkap dengan Clean/Crunch-nya — dan pemilihnya ada langsung di layar Hero, tersinkron dengan panel gitar. Sebelas lagu andalan diperlakukan per lagu seperti rekamannya: register melodi/arpeggio di wilayah aslinya, timbre hangat sustain, pola ritme khas tiap lagu (verse palm mute Bertaruh Pada Api dan Menghapus Jejakmu, verse sparse Selepas Hujan, genjreng D-D-U-U-D-U Disarankan di Bandung), dan band-nya menyesuaikan — balada/folk drum pelan, intro Wonderwall gitar saja tanpa drum, No Surprises arpeggio eighth-note bentuk D capo 3 bunyi F (tanpa capo fret 5–6, lead tinggi fret 14–17) dengan drum lullaby sangat pelan dan warna glockenspiel sangat tipis hanya di intro/interlude/outro; lead melodinya lead gitar clean dipick dengan decay senar alami, Someone Like You piano lembut di register aslinya tanpa drum. Musiknya <b>Band Senara</b> (drum, bass, gitar pengiring sintesis mengikuti karakter tiap lagu) atau <b>File laguku</b> (file audio dari HP-mu, diputar lokal dan tersimpan hanya di perangkat ini per lagu — otomatis termuat lagi kunjungan berikutnya, tidak diunggah, tidak ikut ke perangkat lain, bisa dihapus lewat <b>Hapus file tersimpan</b>; selaraskan pakai <b>offset ± milidetik</b> atau <b>ketuk kalibrasi</b>, lagu bertanda terselaraskan offset-nya otomatis, jeda/ulang ikut mengendalikan file-nya) — keduanya jalan di kedua part. Ketuk jalur di HP atau tekan <b>D F G H J</b> (atau 1–5) di desktop tepat saat nada menyentuh garis pukul; <b>nada panjang berekor</b> (nada vokal/lead yang ditahan, chord let-ring/ring-out) ditekan lalu <b>ditahan jalurnya</b> sampai ekornya habis buat skor tick + bonus tahan penuh — melepas di tengah menurunkan penilaian tanpa langsung memutus combo, dan bisa disambung lagi sebentar sesudahnya. <b>Santai</b> nadanya jarang, jatuhnya pelan, dan ekornya paling toleran; <b>Ngebut</b> rapat dan cepat — di chart riset tab kerapatannya dari pola aslinya sendiri, bukan nada tambahan. Skor, combo, dan akurasi berjalan langsung, dan di akhir outro kamu dapat grade <b>S/A/B/C</b>.</p></div></div>
+      <div class="guide-item"><span class="guide-num" aria-hidden="true">9</span><div><h3>Senara Hero — part Melodi &amp; Ritme/Chord</h3><p>Di bagian <b>Senara Hero</b>, semua 54 lagu katalog bisa dimainkan sebagai game lima jalur lengkap dengan musiknya, dalam dua part. <b>Part Melodi</b>: nada yang jatuh mengikuti garis vokal/lead lagu — kontur dan ritme frasanya berubah per bagian (intro, verse, chorus, bridge, outro) — dan jalurnya dipetakan dari tinggi nada, rendah di kiri dan tinggi di kanan; pukulan yang kena membunyikan nada melodi itu di atas backing — dinyanyikan vokal sintesis aaah/ooh (formant, vibrato alami masuk belakangan, napas tipis) di register vokal asli lagunya sebagai bunyi bawaan, atau dimainkan lead gitar clean dipick bila Bunyi melodi kamu pindah ke Gitar; bisa diganti selagi main buat membandingkan. Vokal sintesis ini mengikuti melodi aslinya, bukan rekaman vokal artis — rekaman asli hanya lewat File laguku. Intro riff/lead tetap gitar, glockenspiel No Surprises tetap bell, Someone Like You tetap piano pengiring dengan vokal perempuan menyanyikan garis vokalnya. Sebelas lagu andalan (lima Dongker, Menghapus Jejakmu, Wonderwall, No Surprises, Creep, Let Down, Someone Like You) chart-nya diriset sampai level tab dan ditandai <b>Chart: riset tab</b> di atas arena: chord per bagian persis tab-nya, pola ritme khasnya (genjrengan sinkop Wonderwall, arpeggio Creep + hentakan senar mati sebelum chorus, motif 5 nada Let Down yang berputar melawan 4/4, arpeggio eighth-note bentuk D capo 3 No Surprises, D-D-U-U-D-U Disarankan di Bandung, power-chord break Lautan, arpeggio piano A–C#m/G#–F#m–D Someone Like You), dan garis melodi per bagian dari tab/letter-notes/not angka publik — untuk Dongker, yang sumber nada vokal persisnya tidak ditemukan di publik, garis vokalnya disusun dari nada chord yang berjalan mengikuti frasa liriknya di register vokal pria rendah dan ditandai apa adanya — kecuali Kisah Sedih Kontemporer, yang register dan kontur frasanya dicek dari analisis pitch rekaman aslinya. Lagu lain ditandai <b>Melodi: pendekatan chord</b> (nada chord + tangga nada kunci). Semuanya bukan transkripsi persis rekaman. <b>Part Ritme/Chord</b> memainkan pola genjreng/petikan chord-nya. Register melodi sebelas lagu andalan diaudit ke vokal artisnya — Dongker dan vokal Indonesia lain pria rendah (Kisah Sedih Kontemporer mayoritas F#3–B3, puncak D4–E4 dari analisis pitch rekaman aslinya, frasa verse bergerak F#3–G3–A3–B3 dan naik C#4/D4/E4 di ujung frasa, chorus Naif di wilayah yang sama), Thom Yorke rendah, Liam Gallagher tengah, Adele perempuan — tidak ada lagi melodi seoktaf terlalu tinggi yang terdengar seperti tukang es krim. Gitar backing Hero mengikuti model gitar terpilih — akustik, Strat, atau Tele, lengkap dengan Clean/Crunch-nya — dan pemilihnya ada langsung di layar Hero, tersinkron dengan panel gitar. Sebelas lagu andalan diperlakukan per lagu seperti rekamannya: register melodi/arpeggio di wilayah aslinya, timbre hangat sustain, pola ritme khas tiap lagu (verse palm mute Bertaruh Pada Api dan Menghapus Jejakmu, verse sparse Selepas Hujan, genjreng D-D-U-U-D-U Disarankan di Bandung), dan band-nya menyesuaikan — balada/folk drum pelan, intro Wonderwall gitar saja tanpa drum, No Surprises arpeggio eighth-note bentuk D capo 3 bunyi F (tanpa capo fret 5–6, lead tinggi fret 14–17) dengan drum lullaby sangat pelan dan warna glockenspiel sangat tipis hanya di intro/interlude/outro; garis vokalnya dinyanyikan vokal sintesis pria rendah, Someone Like You piano lembut di register aslinya tanpa drum dengan vokal perempuan di atasnya. Musiknya <b>Band Senara</b> (drum, bass, gitar pengiring sintesis mengikuti karakter tiap lagu) atau <b>File laguku</b> (file audio dari HP-mu, diputar lokal dan tersimpan hanya di perangkat ini per lagu — otomatis termuat lagi kunjungan berikutnya, tidak diunggah, tidak ikut ke perangkat lain, bisa dihapus lewat <b>Hapus file tersimpan</b>; selaraskan pakai <b>offset ± milidetik</b> atau <b>ketuk kalibrasi</b>, lagu bertanda terselaraskan offset-nya otomatis, jeda/ulang ikut mengendalikan file-nya) — keduanya jalan di kedua part. Ketuk jalur di HP atau tekan <b>D F G H J</b> (atau 1–5) di desktop tepat saat nada menyentuh garis pukul; <b>nada panjang berekor</b> (nada vokal/lead yang ditahan, chord let-ring/ring-out) ditekan lalu <b>ditahan jalurnya</b> sampai ekornya habis buat skor tick + bonus tahan penuh — melepas di tengah menurunkan penilaian tanpa langsung memutus combo, dan bisa disambung lagi sebentar sesudahnya. <b>Santai</b> nadanya jarang, jatuhnya pelan, dan ekornya paling toleran; <b>Ngebut</b> rapat dan cepat — di chart riset tab kerapatannya dari pola aslinya sendiri, bukan nada tambahan. Skor, combo, dan akurasi berjalan langsung, dan di akhir outro kamu dapat grade <b>S/A/B/C</b>.</p></div></div>
       <div class="guide-item"><span class="guide-num" aria-hidden="true">10</span><div><h3>Audio &amp; volume</h3><p>Gunakan <b>earphone atau speaker</b> agar bunyi senar terasa penuh; speaker HP saja cenderung tipis. Bila bunyi pecah saat genjreng keras, turunkan slider <b>Volume</b> di panel Semua chord — speaker kecil mudah jebol pada nada bass.</p></div></div>
       <div class="guide-item"><span class="guide-num" aria-hidden="true">11</span><div><h3>Gitar 3D</h3><p>Panel gitar membuka dengan gitar 3D dan tiga pilihan model: <b>Akustik</b> (bodi kayu + soundhole), <b>Strat</b> (bodi solid double-cutaway, tiga single-coil, tremolo), dan <b>Tele</b> (single-cutaway, bridge plate, dua pickup) — pilihanmu tersimpan, dan bunyinya ikut model: akustik hangat beresonansi bodi, Strat clean bright, Tele lebih tajam, plus toggle <b>Clean/Crunch</b> untuk drive ringan gitar listriknya (limiter tetap menjaga tidak clipping). Semua model sama interaktifnya: <b>seret</b> untuk memutar (sudutnya dibatasi supaya tidak terbalik membingungkan), <b>cubit atau scroll</b> untuk zoom, tombol <b>− / +</b> dan <b>Reset sudut</b> di atasnya, dan <b>ketuk senar</b> di modelnya untuk memetik senar itu. Label senar <b>E–A–D–G–B–e</b> dan nomor fret tetap terbaca selagi diputar. <b>Titik oranye</b> di fretboard adalah posisi jari bentuk chord yang sedang berjalan — senar kosong ditandai cincin emas, senar yang tidak dipetik tanda × merah, dan chord barre digambar sebagai palang — sedangkan <b>capo</b> terlihat menempel melintang di fretnya dan ikut berpindah saat kamu menggeser kontrol capo. Senar yang berbunyi, termasuk saat lagu dimainkan otomatis, <b>bergetar dan menyala emas</b> sesuai senarnya. Kalau HP-mu terasa berat, ganti ke <b>Senar 2D</b> — tampilan senar lama tetap ada dan semua fitur berjalan sama.</p></div></div>
     </div>
@@ -2032,7 +2038,7 @@
        ["Outro","“for a minute there, I lost myself…”","Bm D G D G D E7 Bm D G D G D E7 Bm D G D G D Eadd9 E7"]],
       {soft:{name:"Outro — ditahan, makin pelan", steps:["B",null,"d",null,"u",null,"d","u"], vel:0.68}}),
     mkSong("radiohead-no-surprises","Radiohead","No Surprises","kunci bunyi F · bentuk D capo 3",
-      "Kunci bunyi <b>F mayor</b>, tempo ±77 BPM. Di gitar bentuknya <b>D dengan capo fret 3</b>: arpeggio eighth-note tenang di senar atas (e fret 2, B fret 3, G fret 2 bergantian — nada bunyi <b>A–F–C</b>, ujung birama turun ke <b>Db–Bb</b> buat Bbm). Tanpa capo posisi yang sama di <b>fret 5–6</b> (e5 B6 G5, Bbm-nya e1/B2/G3), dan garis lead tinggi Ed O'Brien dimainkan di sekitar <b>fret 14–17</b>. Progresinya intro <b>F–Bbm</b>, verse <b>F–Dm7–Gm7–C</b> lalu F–Bbm, chorus <b>Gm7–C</b> berulang lalu F–Bbm, interlude <b>C–Bbm</b> dan <b>Gm7–Bbm</b>, outro F–Bbm ditutup satu genjrengan F. Bbm itu minor pinjaman yang bikin lagunya nyesek, jangan diganti Bb. Di <b>Senara Hero</b> part Ritme memainkan arpeggio tab itu persis di register tengah hangat, part Melodi vokal datar rendahnya berbunyi lead gitar clean dipick yang meluruh alami, glockenspiel hanya warna sangat tipis di intro/interlude/outro, dan band-nya sangat pelan seperti rekamannya.",
+      "Kunci bunyi <b>F mayor</b>, tempo ±77 BPM. Di gitar bentuknya <b>D dengan capo fret 3</b>: arpeggio eighth-note tenang di senar atas (e fret 2, B fret 3, G fret 2 bergantian — nada bunyi <b>A–F–C</b>, ujung birama turun ke <b>Db–Bb</b> buat Bbm). Tanpa capo posisi yang sama di <b>fret 5–6</b> (e5 B6 G5, Bbm-nya e1/B2/G3), dan garis lead tinggi Ed O'Brien dimainkan di sekitar <b>fret 14–17</b>. Progresinya intro <b>F–Bbm</b>, verse <b>F–Dm7–Gm7–C</b> lalu F–Bbm, chorus <b>Gm7–C</b> berulang lalu F–Bbm, interlude <b>C–Bbm</b> dan <b>Gm7–Bbm</b>, outro F–Bbm ditutup satu genjrengan F. Bbm itu minor pinjaman yang bikin lagunya nyesek, jangan diganti Bb. Di <b>Senara Hero</b> part Ritme memainkan arpeggio tab itu persis di register tengah hangat, part Melodi vokal datar rendahnya (A3–Bb3, puncak D4) dinyanyikan vokal sintesis pria rendah — atau lead gitar di register yang sama bila Bunyi melodi dipindah ke Gitar — dan glockenspiel intro/interlude/outro tetap bunyi bell di register aslinya, dan band-nya sangat pelan seperti rekamannya.",
       "Ultimate Guitar — No Surprises (Radiohead, chords ver. 3)","https://tabs.ultimate-guitar.com/tab/radiohead/no-surprises-chords-1050911",
       77,true,"Lullaby ±77 BPM. Arpeggio eighth-note lurus bentuk D capo 3 (bunyi F) sepanjang lagu — tenang dan renggang, chorus pun tetap pelan, outro ditutup satu genjrengan F.",
       PAT.sparse,PAT.gentle,
@@ -2196,7 +2202,7 @@
        ["Outro","","Cmaj7 Fmaj7 Cmaj7 Fmaj7 Cmaj7 C/B Am D7 Fmaj7"]]),
     /* ---------- Adele ---------- */
     mkSong("adele-someone-like-you","Adele","Someone Like You","kunci asli A · arpeggio piano",
-      "Balada piano dari album <b>21</b>, kunci asli <b>A mayor</b> tanpa capo (versi capo 2 bentuk G juga beredar; di sini bentuk kunci aslinya). Verse-nya arpeggio piano <b>A–C#m/G#–F#m–D</b> dengan bass jalan turun A–G#–F#–D — chord kedua itu sering ditulis A/G# atau E/G# karena bass-nya sama-sama G#, tapi nada arpeggio pianonya G#–C#–E, jadi C#m/G# yang paling persis; sheet music menulis chord ketiga F#5 (tanpa nada ketiga), di gitar dimainkan F#m. Pre-chorus <b>Eadd9–F#m7–D</b> ditutup E/D, chorus <b>A–E–F#m–D</b> dua chord per birama (dua kali lebih rapat dari verse), bridge bass-nya naik <b>E/B–F#m/C#–D–Bm–A/C#–D–E</b>, chorus akhir E-nya jadi <b>E/G#</b> lagi. Tempo data publik <b>135 BPM</b> (rasa half-time ±68, seperti sheet music-nya): di Senara satu kotak chord = setengah birama sheet music, jadi verse satu chord dua kotak, chorus satu chord satu kotak — totalnya tetap sepanjang rekaman. Petikannya meniru arpeggio piano 1–3–5–3 (bass–treble–puncak–treble), bukan digenjreng. Nada-nadanya <b>diatonik A mayor</b> (A B C# D E F# G#) — bukan pentatonik; kesan pentatonik/kecapi muncul kalau arpeggio itu dipetik terang di register tinggi, jadi di <b>Senara Hero</b> lagu ini berbunyi <b>piano lembut</b> di register tengah-rendah aslinya dengan sustain panjang dan tanpa drum, dan garis vokalnya di register vokal Adele sendiri (verse rendah E–C#–B–A, chorus naik ke C#–E).",
+      "Balada piano dari album <b>21</b>, kunci asli <b>A mayor</b> tanpa capo (versi capo 2 bentuk G juga beredar; di sini bentuk kunci aslinya). Verse-nya arpeggio piano <b>A–C#m/G#–F#m–D</b> dengan bass jalan turun A–G#–F#–D — chord kedua itu sering ditulis A/G# atau E/G# karena bass-nya sama-sama G#, tapi nada arpeggio pianonya G#–C#–E, jadi C#m/G# yang paling persis; sheet music menulis chord ketiga F#5 (tanpa nada ketiga), di gitar dimainkan F#m. Pre-chorus <b>Eadd9–F#m7–D</b> ditutup E/D, chorus <b>A–E–F#m–D</b> dua chord per birama (dua kali lebih rapat dari verse), bridge bass-nya naik <b>E/B–F#m/C#–D–Bm–A/C#–D–E</b>, chorus akhir E-nya jadi <b>E/G#</b> lagi. Tempo data publik <b>135 BPM</b> (rasa half-time ±68, seperti sheet music-nya): di Senara satu kotak chord = setengah birama sheet music, jadi verse satu chord dua kotak, chorus satu chord satu kotak — totalnya tetap sepanjang rekaman. Petikannya meniru arpeggio piano 1–3–5–3 (bass–treble–puncak–treble), bukan digenjreng. Nada-nadanya <b>diatonik A mayor</b> (A B C# D E F# G#) — bukan pentatonik; kesan pentatonik/kecapi muncul kalau arpeggio itu dipetik terang di register tinggi, jadi di <b>Senara Hero</b> lagu ini berbunyi <b>piano lembut</b> di register tengah-rendah aslinya dengan sustain panjang dan tanpa drum, dan garis vokalnya dinyanyikan vokal sintesis perempuan hangat di register vokal Adele sendiri (verse rendah E–C#–B–A, chorus naik ke C#–E) di atas piano pengiringnya.",
       "Ultimate Guitar — Someone Like You (Adele, chords ver. 3, arpeggio piano)","https://tabs.ultimate-guitar.com/tab/adele/someone-like-you-chords-1050199",
       135,false,"Balada piano 135 BPM rasa half-time (±68). Arpeggio 1–3–5–3 meniru piano aslinya sepanjang lagu: verse chord-nya bertahan dua kotak, chorus ganti dua kali lebih rapat, bridge bass-nya naik, outro diturunkan lalu A berdengung sampai habis.",
       PAT.pianoArp,PAT.pianoArp,
@@ -2574,6 +2580,12 @@
      sama seperti lirik tempelan user. */
   var guitarModel = "akustik";
   var driveMode = "clean";   // clean | crunch (gitar listrik saja)
+  /* Bunyi part Melodi Senara Hero: "vokal" (bawaan) = vokal
+     sintesis formant yang menyanyikan garis melodi di register
+     vokal asli lagunya; "gitar" = lead gitar clean dipick buat
+     membandingkan. Bisa diganti selagi main, berlaku nada
+     berikutnya. */
+  var heroLeadSoundChoice = "vokal";
   try{
     var savedModel = localStorage.getItem("senara-model");
     if(savedModel==="strat" || savedModel==="tele" || savedModel==="akustik")
@@ -4185,12 +4197,21 @@
         dw.hidden=!isElectric();
       });
     var hmn=$("heroModelNote");
-    if(hmn) hmn.innerHTML = isElectric()
-      ? "Bunyi Senara Hero: <b>"+MODEL_INFO[guitarModel].name+" "+
-        (driveMode==="crunch" ? "Crunch" : "Clean")+"</b> — lead pukulanmu "+
-        "dan gitar band pengiringnya lewat amp listrik, bukan akustik."
-      : "Bunyi Senara Hero: <b>Akustik</b> — lead dan gitar band-nya "+
-        "akustik hangat. Mau listrik? Pilih <b>Strat</b> atau <b>Tele</b> di atas.";
+    if(hmn) hmn.innerHTML =
+      (heroLeadSoundChoice==="vokal"
+        ? "Bunyi melodi: <b>Vokal sintesis</b> — garis vokalnya dinyanyikan "+
+          "suara aaah/ooh hasil sintesis formant di register vokal asli "+
+          "lagunya (pria rendah, perempuan buat Adele/Bernadya/Banda Neira), "+
+          "bukan rekaman vokal artisnya. Intro riff, lead, dan glockenspiel "+
+          "tetap bunyi instrumennya; pengiring Someone Like You tetap piano. "
+        : "Bunyi melodi: <b>Lead gitar</b> — garis melodi yang sama dimainkan "+
+          "lead gitar clean dipick di register vokal aslinya, buat "+
+          "membandingkan dengan vokal sintesisnya. ")+
+      (isElectric()
+        ? "Gitar band pengiringnya <b>"+MODEL_INFO[guitarModel].name+" "+
+          (driveMode==="crunch" ? "Crunch" : "Clean")+"</b> lewat amp listrik, bukan akustik."
+        : "Gitar band pengiringnya <b>Akustik</b> hangat. Mau listrik? "+
+          "Pilih <b>Strat</b> atau <b>Tele</b> di atas.");
     var tw=$("toneWrap"); if(tw) tw.hidden=isElectric();
     var note=$("modelNote");
     if(note) note.innerHTML=MODEL_INFO[guitarModel].note;
@@ -4486,9 +4507,13 @@
       return "Melodi: riset tab";
     return "Melodi: pendekatan chord";
   }
-  /* Derajat tangga nada -> MIDI. Tonika ditaruh di register lead
-     gitar (sekitar MIDI 57–65) supaya melodinya menonjol di atas
-     backing tapi tetap hangat. */
+  /* Derajat tangga nada -> MIDI. Satu-satunya pemakai token
+     derajat di demo set adalah Creep (tonika G): penempatan
+     tonika di bawah ini membungkus G ke MIDI 55 (G3), jadi
+     verse-nya B3–A3–G3 dan chorus falsettonya G4–A4 —
+     register vokal Thom aslinya, jangan diturunkan lagi.
+     Lagu demo lain memakai nama nada persis yang sudah
+     diaudit ke register vokal artisnya masing-masing. */
   function heroDegreeMidi(mel, mode, tok){
     var m=/^(-?\d+)(#|b)?$/.exec(tok);
     if(!m) return null;
@@ -4550,6 +4575,16 @@
     var base=ref+(((pc-ref)%12)+12)%12;
     return (base-ref>6) ? base-12 : base;
   }
+  /* Jenis vokal sintesis per artis: perempuan buat Adele,
+     Bernadya, dan Banda Neira; sisanya pria (Dongker, Noah,
+     Dewa, Hindia, .Feast, Jason Ranti, ERK, Rex Orange County,
+     Radiohead, Oasis). Register garis melodinya mengikuti
+     jenis ini — pria rendah, perempuan lebih tinggi dan hangat. */
+  function heroVocalType(song){
+    var a=(song && song.artist) || "";
+    return (a==="Adele" || a==="Bernadya" || a==="Banda Neira")
+      ? "female" : "male";
+  }
   /* Bangun nada part Melodi untuk lagu di luar demo set.
      BUKAN kontur/pentatonik generik: tiap nada dipilih dari
      chord yang sedang berjalan — ketukan kuat selalu nada
@@ -4570,7 +4605,15 @@
       seed=(seed*31+song.id.charCodeAt(ci))%9973;
     function rnd(n){ seed=(seed*1103515245+12345)%2147483648;
       return seed%n; }
-    var tonicBase=60+mel.t; if(tonicBase>65) tonicBase-=12;
+    /* Register vokal, bukan lead gitar: tonika pria di MIDI
+       45–52 (garis verse sekitar 52–59, puncak chorus ±64),
+       perempuan seperlima lebih tinggi (verse ±57–64, puncak
+       ±69). Dulu tonikanya 57–65 sehingga melodinya jalan
+       seoktaf di atas vokal aslinya. */
+    var female=heroVocalType(song)==="female";
+    var tonicBase=(female?50:45)+mel.t;
+    if(tonicBase>(female?57:52)) tonicBase-=12;
+    var loMidi=female?50:43, hiMidi=female?69:65;
     var prevMidi=tonicBase+7;
     var sectionStartBar=0, prevSection=null, kindCount={};
     /* Target nada chord per birama dihitung dulu (lookahead),
@@ -4633,7 +4676,7 @@
           chordPcs.forEach(function(pc){
             for(var oct=-1;oct<=1;oct++){
               var m=heroNearestPcMidi(pc, ref2)+oct*12;
-              if(m<53||m>76) continue;
+              if(m<loMidi||m>hiMidi) continue;
               var sc=Math.abs(m-prevMidi)*1.4+Math.abs(m-target);
               if(sc<bestS){ bestS=sc; bestM=m; }
             }
@@ -4658,7 +4701,7 @@
             var d=Math.abs(pc-pc2);
             if(d===1||d===11) clash=true;
           });
-          if(clash || midi<53 || midi>76){
+          if(clash || midi<loMidi || midi>hiMidi){
             var bestM2=null, bestS2=1e9;
             chordPcs.forEach(function(pc){
               var m=heroNearestPcMidi(pc, prevMidi);
@@ -4672,6 +4715,9 @@
         notes.push({t:bar.t+e*eighth, lane:2, midi:midi,
           string:midi>=64?5:midi>=59?4:midi>=55?3:midi>=50?2:midi>=45?1:0,
           chord:bar.chord, section:bar.section, kind:kind,
+          /* Intro/interlude = motif instrumen (lead gitar),
+             verse/pre/chorus/bridge/outro = garis vokal. */
+          instr:(kind==="intro"||kind==="lead"),
           barInSection:barInSection, perc:false, melody:true,
           accent:(e===0 && barInSection%2===0), state:"pending"});
       });
@@ -4721,6 +4767,7 @@
      ============================================================ */
   var HERO_DEMO = {
     "selepas":{
+       "instr": ["intro"],
        "src": "tab Ultimate Guitar (bentuk C–F capo 4) + tab solo tutorial",
        "sound": {"band":"soft","gain":0.5,"cap":0.82,"warm":true,"arpCap":66},
        "note": "Chord per bagian persis tab UG-nya, motif solo intro G#–A–B dari tab tutorial. Sumber nada vokal persis lagu ini tidak ditemukan di publik (tab Dongker hanya memuat chord), jadi garis vokalnya disusun nada-per-nada dari nada chord yang sedang berjalan mengikuti frasa lirik tab — bukan transkripsi vokal, dan ditandai apa adanya. Di Hero bunyinya balada pelan seperti rekamannya: verse dipetik sparse, chorus genjreng lembut, drum/bass sangat pelan, petikan di register tengah hangat, tanpa pad sintesis.",
@@ -4737,68 +4784,68 @@
         },
         "verse": {
          "E": [
-          "B4 . G#4 B4 . A4 G#4 .",
-          "G#4 . B4 A4 G#4 . E4 .",
-          "B4 . G#4 A4 G#4~4 . . ."
+          "B3 . G#3 B3 . A3 G#3 .",
+          "G#3 . B3 A3 G#3 . E3 .",
+          "B3 . G#3 A3 G#3~4 . . ."
          ],
          "A": [
-          "C#5 . B4 A4 . B4 C#5 .",
-          "A4 . B4 C#5 . B4 A4 .",
-          "C#5~4 . B4 A4 . . . ."
+          "C#4 . B3 A3 . B3 C#4 .",
+          "A3 . B3 C#4 . B3 A3 .",
+          "C#4~4 . B3 A3 . . . ."
          ],
          "F#m": [
-          "A4 . F#4 A4 C#5 . B4 A4",
-          "C#5 . B4 A4 F#4 . A4 .",
-          "A4~6 . . F#4 . . . ."
+          "A3 . F#3 A3 C#4 . B3 A3",
+          "C#4 . B3 A3 F#3 . A3 .",
+          "A3~6 . . F#3 . . . ."
          ],
          "G#m": [
-          "B4 . G#4 B4 D#5 . B4 .",
-          "D#5 . B4 G#4 B4 . D#5 .",
-          "B4~6 . . G#4 . . . ."
+          "B3 . G#3 B3 D#4 . B3 .",
+          "D#4 . B3 G#3 B3 . D#4 .",
+          "B3~6 . . G#3 . . . ."
          ]
         },
         "chorus": {
          "E": [
-          "E5 . C#5 B4 . C#5 B4 .",
-          "B4 . C#5 D#5 E5 . B4 .",
-          "E5~6 . . C#5 B4 . . ."
+          "E4 . C#4 B3 . C#4 B3 .",
+          "B3 . C#4 D#4 E4 . B3 .",
+          "E4~6 . . C#4 B3 . . ."
          ],
          "A": [
-          "E5 . C#5 B4 A4 . B4 .",
-          "C#5 . B4 A4 B4 C#5 . .",
-          "E5~4 . C#5 B4 A4 . . ."
+          "E4 . C#4 B3 A3 . B3 .",
+          "C#4 . B3 A3 B3 C#4 . .",
+          "E4~4 . C#4 B3 A3 . . ."
          ],
          "F#m": [
-          "C#5 . A4 B4 C#5 . B4 .",
-          "A4 . B4 C#5 D5 . C#5 .",
-          "C#5~6 . . B4 A4 . . ."
+          "C#4 . A3 B3 C#4 . B3 .",
+          "A3 . B3 C#4 D4 . C#4 .",
+          "C#4~6 . . B3 A3 . . ."
          ],
          "G#m": [
-          "D#5 . B4 G#4 B4 . D#5 .",
-          "B4 . D#5 E5 D#5 . B4 .",
-          "D#5~6 . . B4 G#4 . . ."
+          "D#4 . B3 G#3 B3 . D#4 .",
+          "B3 . D#4 E4 D#4 . B3 .",
+          "D#4~6 . . B3 G#3 . . ."
          ],
          "B": [
-          "D#5 . C#5 B4 F#4 . B4 .",
-          "B4 . D#5 F#5 . D#5 . .",
-          "D#5~8 . . . . . . ."
+          "D#4 . C#4 B3 F#3 . B3 .",
+          "B3 . D#4 F#4 . D#4 . .",
+          "D#4~8 . . . . . . ."
          ]
         },
         "outro": {
          "E": [
-          "B4 . G#4 E4~6 . . . ."
+          "B3 . G#3 E3~6 . . . ."
          ],
          "A": [
-          "C#5 . B4 A4~6 . . . ."
+          "C#4 . B3 A3~6 . . . ."
          ],
          "F#m": [
-          "A4~6 . . F#4 . . . ."
+          "A3~6 . . F#3 . . . ."
          ],
          "G#m": [
-          "B4~6 . . G#4 . . . ."
+          "B3~6 . . G#3 . . . ."
          ],
          "B": [
-          "D#5~8 . . . . . . ."
+          "D#4~8 . . . . . . ."
          ]
         }
        },
@@ -4810,174 +4857,175 @@
        }
       },
     "kisah":{
-       "src": "tab Ultimate Guitar + analisis onset audio rekaman + file referensi 3:27",
+       "instr": ["intro"],
+       "src": "tab Ultimate Guitar + analisis onset & pitch (pYIN) rekaman asli + file referensi 3:27",
        "sound": {"band":{"outro":"soft","*":"pop"},"gain":0.82,"cap":1,"warm":true,"arpCap":67},
-       "note": "Struktur 93 birama terselaraskan file referensi (108 BPM, ketukan pertama ~0,33 dtk). Chord intro/verse G–B7–Am7–D7, chorus G–D/F#–F–E–Am–D, verse akhir G–Em–Am–D–Bm–Em. Genjrengan part Ritme eighth-note rapat: downstroke aksen tiap ketukan, upstroke ringan di antara, sinkop akhir birama, chorus lebih penuh — dari analisis onset audio rekaman + tab, bukan klaim transkripsi tangan persis. Sumber nada vokal persis tidak ditemukan di publik, jadi garis vokalnya disusun dari nada chord yang berjalan (B7 dengan D#, chorus F natural lalu E mayor dengan G#) mengikuti frasa lirik tab — bukan transkripsi vokal. Band Hero-nya pop penuh mengikuti genjrengan rapatnya, tanpa pad sintesis, dan outro diturunkan pelan.",
+       "note": "Struktur 93 birama terselaraskan file referensi (108 BPM, ketukan pertama ~0,33 dtk). Chord intro/verse G–B7–Am7–D7, chorus G–D/F#–F–E–Am–D, verse akhir G–Em–Am–D–Bm–Em. Genjrengan part Ritme eighth-note rapat: downstroke aksen tiap ketukan, upstroke ringan di antara, sinkop akhir birama, chorus lebih penuh — dari analisis onset audio rekaman + tab, bukan klaim transkripsi tangan persis. Garis vokalnya mengikuti analisis pitch rekaman aslinya: vokal Dongker di lagu ini pria rendah, mayoritas F#3–B3 dengan puncak D4–E4 sesekali — verse bergerak di sekitar F#3–G3–A3–B3 lalu naik ke C#4/D4/E4 di ujung frasa, chorus Naif di wilayah yang sama, nada panjangnya mengikuti frasa vokal. Dulu garis ini dimainkan seoktaf lebih tinggi (D5–G5) dengan timbre bell, makanya terdengar seperti tukang es krim; sekarang dinyanyikan vokal sintesis pria rendah di register aslinya (atau lead gitar di register yang sama bila kamu memilih Gitar). Frasa nada-per-nadanya tetap pendekatan mengikuti kontur pitch + chord yang berjalan (B7 dengan D#, chorus F natural lalu E mayor dengan G#), bukan transkripsi vokal persis. Band Hero-nya pop penuh mengikuti genjrengan rapatnya, tanpa pad sintesis, dan outro diturunkan pelan.",
        "melBars": {
         "intro": {
          "G": [
-          "D5 . B4 G4 B4 . D5 .",
-          "B4 . D5 C5 B4 . G4 ."
+          "D4 . B3 G3 B3 . D4 .",
+          "B3 . A3 G3 F#3~4 . . ."
          ],
          "B": [
-          "D#5 . B4 F#4 B4 . D#5 .",
-          "B4 . D#5 C#5 B4 . F#4 ."
+          "D#4 . B3 F#3 B3 . D#4 .",
+          "B3 . A3 F#3 A3 . B3 ."
          ],
          "Am": [
-          "E5 . C5 A4 C5 . E5 .",
-          "C5 . E5 D5 C5 . A4 ."
+          "C4 . B3 A3 G3 A3 . .",
+          "A3 . C4 B3 A3 . G3 ."
          ],
          "D": [
-          "A4 . F#4 D4 F#4 . A4 .",
-          "D5 . A4 F#4 A4 . D5 ."
+          "A3 . F#3 A3 D4 . C#4 B3",
+          "D4 . A3 F#3 A3 . D4 ."
          ]
         },
         "verse": {
          "G": [
-          "D5 D5 . B4 D5 . C5 B4",
-          "D5 . B4 C5 D5 . B4 .",
-          "D5~4 . B4 G4 . . . ."
+          "B3 B3 . A3 B3 . A3 G3",
+          "A3 . B3 A3 G3 . F#3 .",
+          "B3~4 . A3 G3 . . . ."
          ],
          "B": [
-          "D#5 . B4 D#5 F#5 . D#5 .",
-          "B4 . D#5 C#5 B4 . F#4 .",
-          "D#5~6 . . B4 F#4 . . ."
+          "B3 . A3 B3 . F#3 . .",
+          "A3 . B3 D#4~2 . B3 . .",
+          "B3~6 . . A3 F#3 . . ."
          ],
          "Am": [
-          "E5 . C5 B4 A4 . B4 .",
-          "C5 . B4 A4 G4 A4 . .",
-          "E5~4 . C5 A4 . . . ."
+          "A3 . G3 A3 B3 . A3 .",
+          "C4 . B3 A3 G3 A3 . .",
+          "A3~4 . G3 F#3 . . . ."
          ],
          "D": [
-          "A4 . F#4 A4 D5 . C5 B4",
-          "D5 . C5 B4 A4 . F#4 .",
-          "A4~6 . . G4 F#4 . . ."
+          "A3 . F#3 A3 B3 . A3 .",
+          "F#3 . A3 B3 C#4~2 . . .",
+          "A3~6 . . G3 F#3 . . ."
          ],
          "Em": [
-          "B4 . G4 B4 A4 G4 . .",
-          "G4 . B4 A4 G4 . E4 .",
-          "B4~6 . . G4 E4 . . ."
+          "B3 . G3 B3 A3 G3 . .",
+          "G3 . B3 A3 G3 . F#3 .",
+          "B3~6 . . G3 F#3 . . ."
          ],
          "Bm": [
-          "D5 . B4 A4 F#4 . A4 .",
-          "F#4 . A4 D5 C#5 . B4 .",
-          "D5~6 . . B4 F#4 . . ."
+          "B3 . A3 F#3 . A3 . .",
+          "F#3 . A3 B3 C#4 . B3 .",
+          "D4~4 . B3 A3 . . . ."
          ],
          "F": [
-          "A4 . F4 A4 Bb4 A4 G4 .",
-          "C5 . Bb4 A4 G4 A4 . .",
-          "A4~6 . . F4 . . . ."
+          "A3 . G3 A3 Bb3 A3 G3 .",
+          "C4 . Bb3 A3 G3 A3 . .",
+          "A3~6 . . G3 . . . ."
          ]
         },
         "chorus": {
          "G": [
-          "D5 . E5 G5 . E5 D5 .",
-          "B4 . D5 E5 D5 . B4 .",
-          "D5~6 . . B4 G4 . . ."
+          "B3 . C#4 D4 . C#4 B3 .",
+          "D4 . B3 A3 B3 . G3 .",
+          "D4~6 . . B3 G3 . . ."
          ],
          "D/F#": [
-          "D5 . C5 B4 A4 . B4 .",
-          "F#4 . A4 D5 C5 . B4 .",
-          "A4~6 . . F#4 D4 . . ."
+          "A3 . B3 A3 F#3 . A3 .",
+          "F#3 . A3 B3 C#4 . B3 .",
+          "D4~6 . . A3 F#3 . . ."
          ],
          "F": [
-          "C5 . A4 F4 A4 . C5 .",
-          "A4 . C5 D5 C5 . A4 .",
-          "C5~6 . . A4 F4 . . ."
+          "C4 . A3 G3 A3 . C4 .",
+          "A3 . C4 D4 C4 . A3 .",
+          "C4~6 . . A3 G3 . . ."
          ],
          "E": [
-          "B4 . G#4 B4 E5 . D5 B4",
-          "E5 . D5 B4 G#4 . B4 .",
-          "B4~6 . . G#4 E4 . . ."
+          "B3 . G#3 B3 C#4 . B3 .",
+          "E4 . D4 B3 G#3 . B3 .",
+          "B3~6 . . G#3 F#3 . . ."
          ],
          "Am": [
-          "C5 . B4 A4 G4 A4~2 . .",
-          "E5 . C5 B4 A4 . G4 .",
-          "A4~6 . . G4 E4 . . ."
+          "C4 . B3 A3 G3 A3~2 . .",
+          "B3 . C4 B3 A3 . G3 .",
+          "A3~6 . . G3 F#3 . . ."
          ],
          "D": [
-          "A4 . B4 C#5 D5~2 . . .",
-          "F#4 . A4 B4 A4 . F#4 .",
-          "D5~6 . . A4 F#4 . . ."
+          "A3 . B3 C#4 D4~2 . . .",
+          "F#3 . A3 B3 A3 . F#3 .",
+          "D4~6 . . A3 F#3 . . ."
          ]
         },
         "lead": {
          "G": [
-          "D5 . E5 G5 . E5 D5 .",
-          "B4 . D5 E5 D5 . B4 .",
-          "D5~6 . . B4 G4 . . ."
+          "B3 . C#4 D4 . C#4 B3 .",
+          "D4 . B3 A3 B3 . G3 .",
+          "D4~6 . . B3 G3 . . ."
          ],
          "D/F#": [
-          "D5 . C5 B4 A4 . B4 .",
-          "F#4 . A4 D5 C5 . B4 .",
-          "A4~6 . . F#4 D4 . . ."
+          "A3 . B3 A3 F#3 . A3 .",
+          "F#3 . A3 B3 C#4 . B3 .",
+          "D4~6 . . A3 F#3 . . ."
          ],
          "F": [
-          "C5 . A4 F4 A4 . C5 .",
-          "A4 . C5 D5 C5 . A4 .",
-          "C5~6 . . A4 F4 . . ."
+          "C4 . A3 G3 A3 . C4 .",
+          "A3 . C4 D4 C4 . A3 .",
+          "C4~6 . . A3 G3 . . ."
          ],
          "E": [
-          "B4 . G#4 B4 E5 . D5 B4",
-          "E5 . D5 B4 G#4 . B4 .",
-          "B4~6 . . G#4 E4 . . ."
+          "B3 . G#3 B3 C#4 . B3 .",
+          "E4 . D4 B3 G#3 . B3 .",
+          "B3~6 . . G#3 F#3 . . ."
          ],
          "Am": [
-          "C5 . B4 A4 G4 A4~2 . .",
-          "E5 . C5 B4 A4 . G4 .",
-          "A4~6 . . G4 E4 . . ."
+          "C4 . B3 A3 G3 A3~2 . .",
+          "B3 . C4 B3 A3 . G3 .",
+          "A3~6 . . G3 F#3 . . ."
          ],
          "D": [
-          "A4 . B4 C#5 D5~2 . . .",
-          "F#4 . A4 B4 A4 . F#4 .",
-          "D5~6 . . A4 F#4 . . ."
+          "A3 . B3 C#4 D4~2 . . .",
+          "F#3 . A3 B3 A3 . F#3 .",
+          "D4~6 . . A3 F#3 . . ."
          ]
         },
         "bridge": {
          "Am": [
-          "A4 . C5 B4 A4 G4 E4 .",
-          "C5~6 . . B4 A4 . . ."
+          "A3 . C4 B3 A3 G3 F#3 .",
+          "C4~6 . . B3 A3 . . ."
          ],
          "D": [
-          "A4 . F#4 A4 D5~4 . . .",
-          "D5~6 . . A4 F#4 . . ."
+          "A3 . F#3 A3 D4~4 . . .",
+          "D4~6 . . A3 F#3 . . ."
          ],
          "G": [
-          "D5~6 . . B4 G4 . . .",
-          "B4 . D5 E5 D5~4 . . ."
+          "D4~6 . . B3 G3 . . .",
+          "B3 . C#4 D4~4 . . . ."
          ]
         },
         "outro": {
          "G": [
-          "D5~6 . . B4 G4 . . .",
-          "B4 . G4 B4 D5~4 . . ."
+          "D4~6 . . B3 G3 . . .",
+          "B3 . G3 B3 D4~4 . . ."
          ],
          "D/F#": [
-          "A4 . F#4 A4 D5~4 . . .",
-          "D5~6 . . A4 F#4 . . ."
+          "A3 . F#3 A3 D4~4 . . .",
+          "D4~6 . . A3 F#3 . . ."
          ],
          "F": [
-          "C5~6 . . A4 F4 . . .",
-          "A4 . F4 A4 C5~4 . . ."
+          "C4~6 . . A3 G3 . . .",
+          "A3 . G3 A3 C4~4 . . ."
          ],
          "E": [
-          "B4 . G#4 B4 E5~4 . . .",
-          "E5~6 . . B4 G#4 . . ."
+          "B3 . G#3 B3 E4~4 . . .",
+          "E4~6 . . B3 G#3 . . ."
          ],
          "Am": [
-          "A4~6 . . G4 E4 . . .",
-          "E5 . C5 B4 A4~4 . . ."
+          "A3~6 . . G3 F#3 . . .",
+          "C4 . B3 A3~4 . . . ."
          ],
          "D": [
-          "F#4 . A4 D5~4 . . . .",
-          "A4~6 . . F#4 D4 . . .",
-          "D5~8 . . . . . . ."
+          "F#3 . A3 D4~4 . . . .",
+          "A3~6 . . F#3 . . . .",
+          "D4~8 . . . . . . ."
          ],
          "Em": [
-          "B4~6 . . G4 E4 . . ."
+          "B3~6 . . G3 F#3 . . ."
          ],
          "Bm": [
-          "D5~6 . . B4 F#4 . . ."
+          "D4~6 . . B3 F#3 . . ."
          ]
         }
        },
@@ -4990,6 +5038,7 @@
        }
       },
     "bertaruh":{
+       "instr": ["intro"],
        "src": "tab Ultimate Guitar (A–F#m7–Bm7–E7, lead A–Bm–C#m–D–E) + karakter palm mute verse rekaman",
        "sound": {"band":{"intro":"rock","verse":"rock","chorus":"pop","bridge":"rock","lead":"soft","outro":"soft"},"gain":0.82,"cap":1,"warm":true,"arpCap":66},
        "note": "Chord per bagian persis tab UG termasuk chorus Bm(add9)–Bm6–A dan bridge naik A–B–C#–D–E. Sumber nada vokal persis tidak ditemukan di publik, jadi garis vokalnya disusun dari nada chord yang berjalan mengikuti frasa lirik tab — bukan transkripsi vokal. Verse/intro-nya palm mute rapat rasa double-time seperti rekamannya, chorus dibuka anthem, band rock/pop tanpa pad sintesis.",
@@ -5018,94 +5067,94 @@
         },
         "verse": {
          "A": [
-          "E5 . C#5 B4 A4 . B4 .",
-          "C#5 . B4 A4 E4 . A4 .",
-          "E5~6 . . C#5 B4 . . ."
+          "E4 . C#4 B3 A3 . B3 .",
+          "C#4 . B3 A3 E3 . A3 .",
+          "E4~6 . . C#4 B3 . . ."
          ],
          "F#m7": [
-          "C#5 . A4 F#4 A4 . C#5 .",
-          "A4 . C#5 B4 A4 . F#4 .",
-          "C#5~6 . . A4 F#4 . . ."
+          "C#4 . A3 F#3 A3 . C#4 .",
+          "A3 . C#4 B3 A3 . F#3 .",
+          "C#4~6 . . A3 F#3 . . ."
          ],
          "Bm7": [
-          "D5 . B4 A4 F#4 . A4 .",
-          "B4 . D5 C#5 B4 . F#4 .",
-          "D5~6 . . B4 A4 . . ."
+          "D4 . B3 A3 F#3 . A3 .",
+          "B3 . D4 C#4 B3 . F#3 .",
+          "D4~6 . . B3 A3 . . ."
          ],
-         "E7": [
-          "B4 . G#4 B4 D5 . B4 .",
-          "D5 . B4 G#4 E4 . G#4 .",
-          "G#4~6 . . B4 E5 . . ."
+         "E6": [
+          "B3 . G#3 B3 D4 . B3 .",
+          "D4 . B3 G#3 E3 . G#3 .",
+          "G#3~6 . . B3 E4 . . ."
          ]
         },
         "chorus": {
          "Bm(add9)": [
-          "D5 . C#5 B4 A4 . B4 .",
-          "F#4 . A4 C#5 D5 . C#5 .",
-          "D5~6 . . C#5 B4 . . ."
+          "D4 . C#4 B3 A3 . B3 .",
+          "F#3 . A3 C#4 D4 . C#4 .",
+          "D4~6 . . C#4 B3 . . ."
          ],
          "Bm6": [
-          "D5 . B4 G#4 B4 . A4 .",
-          "B4 . G#4 B4 D5 . B4 .",
-          "B4~6 . . G#4 F#4 . . ."
+          "D4 . B3 G#3 B3 . A3 .",
+          "B3 . G#3 B3 D4 . B3 .",
+          "B3~6 . . G#3 F#3 . . ."
          ],
          "A": [
-          "C#5~4 . B4 A4 . B4 . .",
-          "E5 . C#5 B4 A4~4 . . .",
-          "A4~8 . . . . . . ."
+          "C#4~4 . B3 A3 . B3 . .",
+          "E4 . C#4 B3 A3~4 . . .",
+          "A3~8 . . . . . . ."
          ]
         },
         "bridge": {
          "A": [
-          "A4 . B4 C#5 . . . .",
-          "E5~6 . . C#5 B4 . . ."
+          "A3 . B3 C#4 . . . .",
+          "E4~6 . . C#4 B3 . . ."
          ],
          "B": [
-          "B4 . C#5 D#5 . . . ."
+          "B3 . C#4 D#4 . . . ."
          ],
          "C#": [
-          "C#5 . D#5 F5 . . . ."
+          "C#4 . D#4 F4 . . . ."
          ],
          "D": [
-          "D5 . E5 F#5 . . . ."
+          "D4 . E4 F#4 . . . ."
          ],
          "E": [
-          "E5~8 . . . . . . ."
+          "E4~8 . . . . . . ."
          ],
          "G#": [
-          "D#5 . C5 G#4~4 . . . ."
+          "D#4 . C4 G#3~4 . . . ."
          ],
          "F#": [
-          "C#5 . A#4 F#4~4 . . . ."
+          "C#4 . A#3 F#3~4 . . . ."
          ],
          "F#m7": [
-          "C#5 . A4 F#4 A4 . C#5 .",
-          "A4 . C#5 B4 A4 . F#4 .",
-          "C#5~6 . . A4 F#4 . . ."
+          "C#4 . A3 F#3 A3 . C#4 .",
+          "A3 . C#4 B3 A3 . F#3 .",
+          "C#4~6 . . A3 F#3 . . ."
          ],
          "Bm7": [
-          "D5 . B4 A4 F#4 . A4 .",
-          "B4 . D5 C#5 B4 . F#4 .",
-          "D5~6 . . B4 A4 . . ."
+          "D4 . B3 A3 F#3 . A3 .",
+          "B3 . D4 C#4 B3 . F#3 .",
+          "D4~6 . . B3 A3 . . ."
          ],
-         "E7": [
-          "B4 . G#4 B4 D5 . B4 .",
-          "D5 . B4 G#4 E4 . G#4 .",
-          "G#4~6 . . B4 E5 . . ."
+         "E6": [
+          "B3 . G#3 B3 D4 . B3 .",
+          "D4 . B3 G#3 E3 . G#3 .",
+          "G#3~6 . . B3 E4 . . ."
          ]
         },
         "outro": {
          "A": [
-          "E5~6 . . C#5 A4 . . ."
+          "E4~6 . . C#4 A3 . . ."
          ],
          "F#m7": [
-          "C#5~6 . . A4 F#4 . . ."
+          "C#4~6 . . A3 F#3 . . ."
          ],
          "Bm7": [
-          "D5~6 . . B4 A4 . . ."
+          "D4~6 . . B3 A3 . . ."
          ],
-         "E7": [
-          "G#4~6 . . B4 E5 . . ."
+         "E6": [
+          "G#3~6 . . B3 E4 . . ."
          ]
         }
        },
@@ -5119,6 +5168,7 @@
        }
       },
     "bandung":{
+       "instr": ["intro"],
        "src": "tab Ultimate Guitar + tutorial petikan intro & pola D-D-U-U-D-U",
        "sound": {"band":"soft","gain":0.45,"cap":0.84,"warm":true,"arpCap":65},
        "note": "Intro dipetik melodinya (motif fret 12–15 dari tutorial), verse/chorus genjreng D-D-U-U-D-U. Sumber nada vokal persis tidak ditemukan di publik, jadi garis vokalnya disusun dari nada chord yang berjalan (E mayor dengan G#, bukan G natural) mengikuti frasa lirik tab — bukan transkripsi vokal. Folk pelan: drum/bass sangat lembut di belakang genjreng D-D-U-U-D-U, petikan register tengah hangat, tanpa pad sintesis.",
@@ -5139,87 +5189,87 @@
         },
         "verse": {
          "F": [
-          "A4 . G4 F4 E4 . F4 .",
-          "F4 . A4 G4 F4 E4 . .",
-          "A4~6 . . G4 F4 . . ."
+          "A3 . G3 F3 E3 . F3 .",
+          "F3 . A3 G3 F3 E3 . .",
+          "A3~6 . . G3 F3 . . ."
          ],
          "C": [
-          "G4 . E4 G4 A4 . G4 .",
-          "E4 . G4 A4 B4 . A4 .",
-          "G4~6 . . E4 C4 . . ."
+          "G3 . E3 G3 A3 . G3 .",
+          "E3 . G3 A3 B3 . A3 .",
+          "G3~6 . . E3 G3 . . ."
          ],
          "E": [
-          "G#4 . B4 A4 G#4 . E4 .",
-          "B4 . A4 G#4 E4 . G#4 .",
-          "G#4~6 . . B4 E5 . . ."
+          "G#3 . B3 A3 G#3 . E3 .",
+          "B3 . A3 G#3 E3 . G#3 .",
+          "G#3~6 . . B3 E4 . . ."
          ],
          "Am": [
-          "A4 . G4 E4 A4 . G4 .",
-          "E4 . G4 A4 B4 . A4 .",
-          "E4~6 . . G4 A4 . . ."
+          "A3 . G3 E3 A3 . G3 .",
+          "E3 . G3 A3 B3 . A3 .",
+          "E3~6 . . G3 A3 . . ."
          ]
         },
         "pre": {
          "C": [
-          "A4 . B4 C5 . B4 A4 .",
-          "E5 . D5 C5 B4 A4 . .",
-          "C5~6 . . B4 A4 . . ."
+          "A3 . B3 C4 . B3 A3 .",
+          "E4 . D4 C4 B3 A3 . .",
+          "C4~6 . . B3 A3 . . ."
          ],
          "E": [
-          "B4 . G#4 B4 E5 . D5 B4",
-          "G#4 . B4 D5 E5 . D5 .",
-          "B4~6 . . G#4 E4 . . ."
+          "B3 . G#3 B3 E4 . D4 B3",
+          "G#3 . B3 D4 E4 . D4 .",
+          "B3~6 . . G#3 E3 . . ."
          ],
          "Am": [
-          "C5 . B4 A4 G4 A4~2 . .",
-          "A4 . C5 B4 A4 G4 E4 .",
-          "A4~6 . . G4 E4 . . ."
+          "C4 . B3 A3 G3 A3~2 . .",
+          "A3 . C4 B3 A3 G3 E3 .",
+          "A3~6 . . G3 E3 . . ."
          ],
          "F": [
-          "A4 . C5 Bb4 A4 G4 F4 .",
-          "F4 . A4 C5 . Bb4 A4 .",
-          "F4~6 . . A4 G4 . . ."
+          "A3 . C4 Bb3 A3 G3 F3 .",
+          "F3 . A3 C4 . Bb3 A3 .",
+          "F3~6 . . A3 G3 . . ."
          ]
         },
         "chorus": {
          "C": [
-          "G4 . A4 B4 C5 . B4 .",
-          "C5 . B4 A4 G4 E4 . .",
-          "C5~6 . . B4 A4 . . ."
+          "G3 . A3 B3 C4 . B3 .",
+          "C4 . B3 A3 G3 E3 . .",
+          "C4~6 . . B3 A3 . . ."
          ],
          "E": [
-          "B4 . G#4 E4 G#4 B4~2 . .",
-          "E5 . D5 B4 G#4 . B4 .",
-          "B4~6 . . G#4 E4 . . ."
+          "B3 . G#3 E3 G#3 B3~2 . .",
+          "E4 . D4 B3 G#3 . B3 .",
+          "B3~6 . . G#3 E3 . . ."
          ],
          "Am": [
-          "A4 . C5 B4 A4 G4 E4 .",
-          "C5 . B4 A4 G4 A4~2 . .",
-          "A4~6 . . G4 E4 . . ."
+          "A3 . C4 B3 A3 G3 E3 .",
+          "C4 . B3 A3 G3 A3~2 . .",
+          "A3~6 . . G3 E3 . . ."
          ],
          "F": [
-          "F4 . A4 G4 F4~4 . . .",
-          "A4 . C5 Bb4 A4 G4 F4 .",
-          "F4~6 . . A4 G4 . . ."
+          "F3 . A3 G3 F3~4 . . .",
+          "A3 . C4 Bb3 A3 G3 F3 .",
+          "F3~6 . . A3 G3 . . ."
          ],
          "A": [
-          "C#5~6 . . B4 A4 . . .",
-          "E5 . C#5 B4 A4~4 . . .",
-          "A4~8 . . . . . . ."
+          "C#4~6 . . B3 A3 . . .",
+          "E4 . C#4 B3 A3~4 . . .",
+          "A3~8 . . . . . . ."
          ]
         },
         "outro": {
          "F": [
-          "A4~6 . . F4 . . . ."
+          "A3~6 . . F3 . . . ."
          ],
          "C": [
-          "G4~6 . . E4 C4 . . ."
+          "G3~6 . . E3 G3 . . ."
          ],
          "E": [
-          "G#4~6 . . B4 E5 . . ."
+          "G#3~6 . . B3 E4 . . ."
          ],
          "Am": [
-          "A4~8 . . . . . . ."
+          "A3~8 . . . . . . ."
          ]
         }
        },
@@ -5232,6 +5282,7 @@
        }
       },
     "lautan":{
+       "instr": ["intro", "lead"],
        "src": "tab Ultimate Guitar (Dmaj7–C#7–Bm7) + tutorial capo 2",
        "sound": {"band":{"intro":"soft","verse":"soft","lead":"rock","chorus":"pop","bridge":"pop","outro":"soft"},"gain":0.85,"cap":1,"warm":false},
        "note": "Verse jangly chord 7 let-ring, instrumental break power-chord mengikuti chord jalan tab-nya. Sumber nada vokal persis tidak ditemukan di publik, jadi garis vokalnya disusun dari nada chord yang berjalan (C#7 dengan E#/F natural sebagai nada ketiganya) mengikuti frasa lirik tab — bukan transkripsi vokal. Verse jangly let-ring dengan band lembut, instrumental break power-chord dengan band rock, chorus dibuka, tanpa pad sintesis.",
@@ -5270,34 +5321,34 @@
         },
         "verse": {
          "Dmaj7": [
-          "F#4 . A4 C#5 . B4 A4 .",
-          "A4 . C#5 B4 A4 F#4 . .",
-          "F#4~6 . . A4 C#5 . . ."
+          "F#3 . A3 C#4 . B3 A3 .",
+          "A3 . C#4 B3 A3 F#3 . .",
+          "F#3~6 . . A3 C#4 . . ."
          ],
-         "C#7": [
-          "G#4 . B4 . G#4 F4 . .",
-          "B4 . G#4 F4 G#4 . B4 .",
-          "G#4~6 . . B4 C#5 . . ."
+         "C#6": [
+          "G#3 . B3 . G#3 F3 . .",
+          "B3 . G#3 F3 G#3 . B3 .",
+          "G#3~6 . . B3 C#4 . . ."
          ],
          "Bm7": [
-          "A4 . F#4 A4 D5 . C#5 B4",
-          "D5 . C#5 B4 A4 F#4 . .",
-          "A4~6 . . F#4 D4 . . ."
+          "A3 . F#3 A3 D4 . C#4 B3",
+          "D4 . C#4 B3 A3 F#3 . .",
+          "A3~6 . . F#3 A3 . . ."
          ],
          "F#m": [
-          "C#5 . A4 F#4 A4 . B4 .",
-          "A4 . B4 C#5 B4 A4 . .",
-          "C#5~6 . . A4 F#4 . . ."
+          "C#4 . A3 F#3 A3 . B3 .",
+          "A3 . B3 C#4 B3 A3 . .",
+          "C#4~6 . . A3 F#3 . . ."
          ],
          "D": [
-          "D5 . C#5 B4 A4 . F#4 .",
-          "F#4 . A4 D5 C#5 . B4 .",
-          "D5~6 . . A4 F#4 . . ."
+          "D4 . C#4 B3 A3 . F#3 .",
+          "F#3 . A3 D4 C#4 . B3 .",
+          "D4~6 . . A3 F#3 . . ."
          ],
          "C#": [
-          "G#4 . B4 C#5 . B4 G#4 .",
-          "C#5 . B4 G#4 F4 . G#4 .",
-          "C#5~6 . . B4 G#4 . . ."
+          "G#3 . B3 C#4 . B3 G#3 .",
+          "C#4 . B3 G#3 F3 . G#3 .",
+          "C#4~6 . . B3 G#3 . . ."
          ]
         },
         "lead": {
@@ -5328,85 +5379,85 @@
         },
         "chorus": {
          "A": [
-          "E5 . C#5 B4 A4 . B4 .",
-          "C#5 . B4 A4 B4 C#5 . .",
-          "E5~6 . . C#5 B4 . . ."
+          "E4 . C#4 B3 A3 . B3 .",
+          "C#4 . B3 A3 B3 C#4 . .",
+          "E4~6 . . C#4 B3 . . ."
          ],
          "C#m": [
-          "E5 . C#5 B4 G#4 . B4 .",
-          "G#4 . B4 C#5 E5 . B4 .",
-          "E5~6 . . C#5 G#4 . . ."
+          "E4 . C#4 B3 G#3 . B3 .",
+          "G#3 . B3 C#4 E4 . B3 .",
+          "E4~6 . . C#4 G#3 . . ."
          ],
          "C#": [
-          ". . G#4 B4 C#5~2 . . .",
-          "G#4 . B4 C#5 . B4 G#4 .",
-          "C#5~6 . . B4 G#4 . . ."
+          ". . G#3 B3 C#4~2 . . .",
+          "G#3 . B3 C#4 . B3 G#3 .",
+          "C#4~6 . . B3 G#3 . . ."
          ],
          "F#m": [
-          "C#5 . A4 F#4 A4 . B4 .",
-          "A4 . B4 C#5 B4 A4 . .",
-          "C#5~6 . . A4 F#4 . . ."
+          "C#4 . A3 F#3 A3 . B3 .",
+          "A3 . B3 C#4 B3 A3 . .",
+          "C#4~6 . . A3 F#3 . . ."
          ],
          "D": [
-          "D5 . C#5 B4 A4 . F#4 .",
-          "F#4 . A4 D5 C#5 . B4 .",
-          "D5~6 . . A4 F#4 . . ."
+          "D4 . C#4 B3 A3 . F#3 .",
+          "F#3 . A3 D4 C#4 . B3 .",
+          "D4~6 . . A3 F#3 . . ."
          ],
          "Bm": [
-          "D5 . B4 A4 F#4 . A4 .",
-          "F#4 . A4 D5 C#5 . B4 .",
-          "D5~6 . . B4 F#4 . . ."
+          "D4 . B3 A3 F#3 . A3 .",
+          "F#3 . A3 D4 C#4 . B3 .",
+          "D4~6 . . B3 F#3 . . ."
          ],
          "E": [
-          "B4 . G#4 B4 E5 . D5 B4",
-          "E5 . D5 B4 G#4 . B4 .",
-          "B4~6 . . G#4 E4 . . ."
+          "B3 . G#3 B3 E4 . D4 B3",
+          "E4 . D4 B3 G#3 . B3 .",
+          "B3~6 . . G#3 E3 . . ."
          ]
         },
         "bridge": {
          "F#m": [
-          "C#5 . A4 F#4 A4 . B4 .",
-          "A4 . B4 C#5 B4 A4 . .",
-          "C#5~6 . . A4 F#4 . . ."
+          "C#4 . A3 F#3 A3 . B3 .",
+          "A3 . B3 C#4 B3 A3 . .",
+          "C#4~6 . . A3 F#3 . . ."
          ],
          "D": [
-          "D5 . C#5 B4 A4 . F#4 .",
-          "F#4 . A4 D5 C#5 . B4 .",
-          "D5~6 . . A4 F#4 . . ."
+          "D4 . C#4 B3 A3 . F#3 .",
+          "F#3 . A3 D4 C#4 . B3 .",
+          "D4~6 . . A3 F#3 . . ."
          ],
          "C#m": [
-          "E5 . C#5 B4 G#4 . B4 .",
-          "G#4 . B4 C#5 E5 . B4 .",
-          "E5~6 . . C#5 G#4 . . ."
+          "E4 . C#4 B3 G#3 . B3 .",
+          "G#3 . B3 C#4 E4 . B3 .",
+          "E4~6 . . C#4 G#3 . . ."
          ],
          "Bm7": [
-          "A4 . F#4 A4 D5 . C#5 B4",
-          "D5 . C#5 B4 A4 F#4 . .",
-          "A4~6 . . F#4 D4 . . ."
+          "A3 . F#3 A3 D4 . C#4 B3",
+          "D4 . C#4 B3 A3 F#3 . .",
+          "A3~6 . . F#3 A3 . . ."
          ],
          "E": [
-          "B4 . G#4 B4 E5 . D5 B4",
-          "E5 . D5 B4 G#4 . B4 .",
-          "B4~6 . . G#4 E4 . . ."
+          "B3 . G#3 B3 E4 . D4 B3",
+          "E4 . D4 B3 G#3 . B3 .",
+          "B3~6 . . G#3 E3 . . ."
          ],
          "C#": [
-          "G#4 . B4 C#5 . B4 G#4 .",
-          "C#5 . B4 G#4 F4 . G#4 .",
-          "C#5~6 . . B4 G#4 . . ."
+          "G#3 . B3 C#4 . B3 G#3 .",
+          "C#4 . B3 G#3 F3 . G#3 .",
+          "C#4~6 . . B3 G#3 . . ."
          ]
         },
         "outro": {
          "F#m": [
-          "C#5~6 . . A4 F#4 . . ."
+          "C#4~6 . . A3 F#3 . . ."
          ],
          "E": [
-          "B4~6 . . G#4 E4 . . ."
+          "B3~6 . . G#3 E3 . . ."
          ],
          "D": [
-          "D5~6 . . A4 F#4 . . ."
+          "D4~6 . . A3 F#3 . . ."
          ],
          "C#m": [
-          "E5~8 . . . . . . ."
+          "E4~8 . . . . . . ."
          ]
         }
        },
@@ -5420,6 +5471,7 @@
        }
       },
     "noah-menghapus-jejakmu":{
+       "instr": ["intro", "outro"],
        "src": "not angka pianika/kalimba publik (nada vokal) + tab intro Cadd9 + karakter palm mute verse rekaman",
        "sound": {"band":{"intro":"soft","verse":"pop","chorus":"pop","bridge":"soft","outro":"soft"},"gain":0.85,"cap":1,"warm":true,"arpCap":67},
        "note": "Garis vokal verse/chorus/bridge dari not angka publik lagu ini (1=C, 4/ = F#), ditempatkan per birama di atas progresi Cadd9–D–Bm–Em (chorus sekali belok ke E mayor); intro dan outro dari tab fingerpicking Cadd9 (hammer-on F#–G). Struktur Hero diperpanjang mengikuti frasa vokal not angka itu. Intro fingerpicking Cadd9 dengan band lembut, verse palm mute, chorus dibuka penuh, tanpa pad sintesis.",
@@ -5460,16 +5512,16 @@
        "mel": {
         "intro": ". D4 . G4 . D4 . . F#4 G4 F#4 D4 . . . . B3 . F#4 . B3 . F#4 . E4 . F#4 G4 . . . .",
         "verse": [
-         "B4 . A4 B4 A4 B4 . D5 | G4 . G4 A4 A4~2 . . . | A4 . G4 A4 G4 A4 . F#4 | F#4 . F#4 G4 E4 . E4~2 . | B4 . C5 B4 A4 B4 . G4 | E4 . F#4 A4 F#4 . F#4~2 . | F#4 . F#4 F#4 E4 F#4 . E4 | F#4 . E4 F#4 G4 G4 E4~2 . | B4 . A4 B4 A4 B4 . D5 | G4 . G4 A4 A4~2 . . . | A4 . G4 A4 G4 A4 . F#4 | F#4 . F#4 G4 E4 . E4~2 . | E4 . E4 E4 F#4 G4 . E4 | G4 . A4 A4 F#4~4 . . . | F#4 . F#4 F#4 E4 F#4 . G4 | G4 . E4~6 . . . . .",
-         "B4 . A4 B4 A4 B4 . D5 | G4 . G4 A4 A4~2 . . . | A4 . G4 A4 G4 A4 . F#4 | F#4 . F#4 G4 E4~4 . . . | E4 . E4 E4 A4 G4 . E4 | A4 . A4 F#4~4 . . . . | F#4 . F#4 F#4 E4 F#4 . G4 | G4 . E4~6 . . . . ."
+         "B3 . A3 B3 A3 B3 . D4 | G3 . G3 A3 A3~2 . . . | A3 . G3 A3 G3 A3 . F#3 | F#3 . F#3 G3 E3 . E3~2 . | B3 . C4 B3 A3 B3 . G3 | E3 . F#3 A3 F#3 . F#3~2 . | F#3 . F#3 F#3 E3 F#3 . E3 | F#3 . E3 F#3 G3 G3 E3~2 . | B3 . A3 B3 A3 B3 . D4 | G3 . G3 A3 A3~2 . . . | A3 . G3 A3 G3 A3 . F#3 | F#3 . F#3 G3 E3 . E3~2 . | E3 . E3 E3 F#3 G3 . E3 | G3 . A3 A3 F#3~4 . . . | F#3 . F#3 F#3 E3 F#3 . G3 | G3 . E3~6 . . . . .",
+         "B3 . A3 B3 A3 B3 . D4 | G3 . G3 A3 A3~2 . . . | A3 . G3 A3 G3 A3 . F#3 | F#3 . F#3 G3 E3~4 . . . | E3 . E3 E3 A3 G3 . E3 | A3 . A3 F#3~4 . . . . | F#3 . F#3 F#3 E3 F#3 . G3 | G3 . E3~6 . . . . ."
         ],
         "chorus": [
-         "E4 . F#4 G4 . . . . | D4 . E4 G4 . . . . | G4 . A4~4 . . . . . | A4 . G#4 A4~4 . . . . | F#4 . F#4 E4 F#4 . F#4 . | E4 . F#4 G4 G4 . E4 . | F#4~6 . . E4 . . . . | E4~6 . . . . . . . | E4 . F#4 G4 . . . . | D5 . E5 D5 B4 . A4 . | A4 . F#4~4 . . . . . | F#4 . E4~6 . . . . . | F#4 . F#4 E4 F#4 . F#4 . | E4 . F#4 G4 G4 . E4 . | F#4~6 . . E4 . . . . | E4~6 . . . . . . .",
-         "E4 . F#4 G4 . . . . | D4 . E4 G4 . . . . | G4 . A4~4 . . . . . | A4 . G#4 A4~4 . . . . | F#4 . F#4 E4 F#4 . F#4 . | E4 . F#4 G4 G4 . E4 . | F#4~6 . . E4 . . . . | E4~6 . . . . . . . | E4 . F#4 G4 . . . . | D5 . E5 D5 B4 . A4 . | A4 . F#4~4 . . . . . | F#4 . E4~6 . . . . . | F#4 . F#4 E4 F#4 . F#4 . | E4 . F#4 G4 G4 . E4 . | F#4~6 . . E4 . . . . | E4~6 . . . . . . .",
-         "E4 . F#4 G4 . . . . | D4 . E4 G4 . . . . | G4 . A4~4 . . . . . | A4 . G#4 A4~4 . . . . | F#4 . F#4 E4 F#4 . F#4 . | E4 . F#4 G4 G4 . E4 . | F#4~6 . . E4 . . . . | E4~6 . . . . . . . | E4 . F#4 G4 . . . . | D5 . E5 D5 B4 . A4 . | A4 . F#4~4 . . . . . | F#4 . E4~6 . . . . . | F#4 . F#4 E4 F#4 . F#4 . | E4 . F#4 G4 G4 . E4 . | F#4~6 . . E4 . . . . | E4~8 . . . . . . ."
+         "E3 . F#3 G3 . . . . | D3 . E3 G3 . . . . | G3 . A3~4 . . . . . | A3 . G#3 A3~4 . . . . | F#3 . F#3 E3 F#3 . F#3 . | E3 . F#3 G3 G3 . E3 . | F#3~6 . . E3 . . . . | E3~6 . . . . . . . | E3 . F#3 G3 . . . . | D4 . E4 D4 B3 . A3 . | A3 . F#3~4 . . . . . | F#3 . E3~6 . . . . . | F#3 . F#3 E3 F#3 . F#3 . | E3 . F#3 G3 G3 . E3 . | F#3~6 . . E3 . . . . | E3~6 . . . . . . .",
+         "E3 . F#3 G3 . . . . | D3 . E3 G3 . . . . | G3 . A3~4 . . . . . | A3 . G#3 A3~4 . . . . | F#3 . F#3 E3 F#3 . F#3 . | E3 . F#3 G3 G3 . E3 . | F#3~6 . . E3 . . . . | E3~6 . . . . . . . | E3 . F#3 G3 . . . . | D4 . E4 D4 B3 . A3 . | A3 . F#3~4 . . . . . | F#3 . E3~6 . . . . . | F#3 . F#3 E3 F#3 . F#3 . | E3 . F#3 G3 G3 . E3 . | F#3~6 . . E3 . . . . | E3~6 . . . . . . .",
+         "E3 . F#3 G3 . . . . | D3 . E3 G3 . . . . | G3 . A3~4 . . . . . | A3 . G#3 A3~4 . . . . | F#3 . F#3 E3 F#3 . F#3 . | E3 . F#3 G3 G3 . E3 . | F#3~6 . . E3 . . . . | E3~6 . . . . . . . | E3 . F#3 G3 . . . . | D4 . E4 D4 B3 . A3 . | A3 . F#3~4 . . . . . | F#3 . E3~6 . . . . . | F#3 . F#3 E3 F#3 . F#3 . | E3 . F#3 G3 G3 . E3 . | F#3~6 . . E3 . . . . | E3~8 . . . . . . ."
         ],
         "bridge": [
-         "G4 . G4 G4 G4 . E4 . | G4 . F#4~4 . . . . . | F#4 . F#4 F#4 F#4 . E4 . | F#4 . E4~6 . . . . . | G4 . G4 G4 G4 . E4 . | G4 . F#4~4 . . . . . | F#4 . F#4 F#4 F#4 . E4 . | E4~8 . . . . . . ."
+         "G3 . G3 G3 G3 . E3 . | G3 . F#3~4 . . . . . | F#3 . F#3 F#3 F#3 . E3 . | F#3 . E3~6 . . . . . | G3 . G3 G3 G3 . E3 . | G3 . F#3~4 . . . . . | F#3 . F#3 F#3 F#3 . E3 . | E3~8 . . . . . . ."
         ],
         "outro": [
          ". D4 . G4 . D4 . . | F#4 G4 F#4 D4 . . . . | B3 . F#4 . B3 . F#4 . | E4 . F#4 G4 . . . . | . D4 . G4 . D4 . . | F#4 G4 F#4 D4 . . . . | B3 . F#4 . E4~4 . . . | E4~8 . . . . . . ."
@@ -5484,6 +5536,7 @@
        }
       },
     "oasis-wonderwall":{
+       "instr": ["intro"],
        "src": "letter-notes vokal publik (pianokeyboardnotes) + tab Ultimate Guitar capo 2",
        "sound": {"band":{"intro":"none","verse":"pop","pre":"pop","chorus":"pop","outro":"soft"},"gain":0.78,"cap":0.95,"warm":true,"arpCap":66},
        "note": "Garis vokal dari letter-notes publiknya: verse C#–B–A berulang, pre-chorus G#–A naik ke C#, chorus C# lalu A panjang ditahan (nada panjangnya jadi ekor hold). Genjrengan sinkop senar atas let-ring dari tab UG capo 2. Intro gitar saja tanpa drum seperti rekamannya, verse/chorus band pop ditahan, outro diturunkan pelan, tanpa pad sintesis.",
@@ -5492,17 +5545,17 @@
          "F#4 . A4 B4 . A4 F#4 . | E4 . F#4 A4 . B4 A4 . | B4 . A4 . B4 A4 . . | A4~6 . . F#4 . . . . | F#4 . A4 B4 . A4 F#4 . | E4 . F#4 A4 . B4 A4 . | B4 . A4 . B4 A4 . . | A4~6 . . F#4 . . . . | F#4 . A4 B4 . A4 F#4 . | E4 . F#4 A4 . B4 A4 . | B4 . A4 . B4 A4 . . | A4~6 . . F#4 . . . . | F#4 . A4 B4 . A4 F#4 . | E4 . F#4 A4 . B4 A4 . | B4 . A4 . B4 A4 . . | A4~6 . . F#4 . . . ."
         ],
         "verse": [
-         "C#5 . B4 A4 B4 A4 B4 . | B4 . A4 B4 A4 B4 C#5 . | B4 . A4 . B4 A4 . . | B4 A4 . B4 A4 B4 C#5 A4~2 | C#5 . B4 A4 B4 A4 B4 . | B4 . A4 B4 A4 B4 C#5 . | B4 . A4 . B4 A4 . . | B4 A4 . B4 A4~4 . . . | C#5 . B4 A4 B4 A4 B4 . | B4 . A4 B4 A4 B4 C#5 . | B4 . A4 . B4 A4 . . | B4 A4 B4 C#5 A4~4 . . . | C#5 E5 C#5 E5 . F#5~2 . . | E5 . B4~4 . A4~2 . . . | B4 . B4 C#5 A4~4 . . ."
+         "C#4 . B3 A3 B3 A3 B3 . | B3 . A3 B3 A3 B3 C#4 . | B3 . A3 . B3 A3 . . | B3 A3 . B3 A3 B3 C#4 A3~2 | C#4 . B3 A3 B3 A3 B3 . | B3 . A3 B3 A3 B3 C#4 . | B3 . A3 . B3 A3 . . | B3 A3 . B3 A3~4 . . . | C#4 . B3 A3 B3 A3 B3 . | B3 . A3 B3 A3 B3 C#4 . | B3 . A3 . B3 A3 . . | B3 A3 B3 C#4 A3~4 . . . | C#4 E4 C#4 E4 . F#4~2 . . | E4 . B3~4 . A3~2 . . . | B3 . B3 C#4 A3~4 . . ."
         ],
         "pre": [
-         "A4 . B4 C#5 . B4 A4 . | B4 . F#4~6 . . . . . | G#4 A4~6 . . . . . . | A4 . B4 C#5 D5 . C#5 B4 | A4~4 . B4 F#4~2 . . . . | C#5 . B4 A4~4 . . . . | B4 . G#4~6 . . . . . | C#5 . B4 A4 . F#4 . . | B4 . A4 B4 . E5 . . | F#4~4 . A4~4 . . . . ."
+         "A3 . B3 C#4 . B3 A3 . | B3 . F#3~6 . . . . . | G#3 A3~6 . . . . . . | A3 . B3 C#4 D4 . C#4 B3 | A3~4 . B3 F#3~2 . . . . | C#4 . B3 A3~4 . . . . | B3 . G#3~6 . . . . . | C#4 . B3 A3 . F#3 . . | B3 . A3 B3 . E4 . . | F#3~4 . A3~4 . . . . ."
         ],
         "chorus": [
-         "C#5 . C#5~4 . . . . . | A4~8 . . . . . . . | F#4 A4~2 . F#4 A4 A4 . . | C#5 . A4~6 . . . . . | C#5 . D5 E5~4 . . . . | A4~8 . . . . . . . | C#5 . D5 C#5~2 . B4 . . | A4~8 . . . . . . .",
-         "C#5 . C#5~4 . . . . . | A4~8 . . . . . . . | F#4 A4~2 . F#4 A4 A4 . . | C#5 . A4~6 . . . . . | C#5 . D5 E5~4 . . . . | A4~8 . . . . . . . | C#5 . D5 C#5~2 . B4 . . | A4~8 . . . . . . . | C#5 . C#5~4 . . . . . | A4~8 . . . . . . . | C#5 . D5 C#5~2 . B4 . . | A4~8 . . . . . . ."
+         "C#4 . C#4~4 . . . . . | A3~8 . . . . . . . | F#3 A3~2 . F#3 A3 A3 . . | C#4 . A3~6 . . . . . | C#4 . D4 E4~4 . . . . | A3~8 . . . . . . . | C#4 . D4 C#4~2 . B3 . . | A3~8 . . . . . . .",
+         "C#4 . C#4~4 . . . . . | A3~8 . . . . . . . | F#3 A3~2 . F#3 A3 A3 . . | C#4 . A3~6 . . . . . | C#4 . D4 E4~4 . . . . | A3~8 . . . . . . . | C#4 . D4 C#4~2 . B3 . . | A3~8 . . . . . . . | C#4 . C#4~4 . . . . . | A3~8 . . . . . . . | C#4 . D4 C#4~2 . B3 . . | A3~8 . . . . . . ."
         ],
         "outro": [
-         "A4~6 . . F#4 . . . . | F#4 . A4 C#5 . B4 A4 . | F#4~6 . . . . . . . | E4 . A4 C#5 . B4 A4 . | A4~6 . . F#4 . . . . | F#4 . A4 C#5 . B4 A4 . | F#4~6 . . . . . . . | E4 . A4 C#5 . B4 A4~2 . | A4~8 . . . . . . ."
+         "A3~6 . . F#3 . . . . | F#3 . A3 C#4 . B3 A3 . | F#3~6 . . . . . . . | E3 . A3 C#4 . B3 A3 . | A3~6 . . F#3 . . . . | F#3 . A3 C#4 . B3 A3 . | F#3~6 . . . . . . . | E3 . A3 C#4 . B3 A3~2 . | A3~8 . . . . . . ."
         ]
        },
        "rhy": {
@@ -5517,7 +5570,7 @@
        "bpm": 77,
        "sound": {"band":{"intro":"none","*":"lullaby"},"gain":0.55,"cap":0.62,"warm":true,"bell":["intro","bridge","outro"]},
        "src": "tab gitar publik bentuk D capo 3 (bunyi F) + letter-notes glockenspiel + analisis vokal kunci F",
-       "note": "Kunci bunyi F mayor, tempo ±77 BPM. Di gitar bentuknya D dengan capo fret 3 (tab-nya: senar e fret 2, B fret 3, G fret 2 bergantian — nada bunyi A–F–C, ujung birama turun ke Db–Bb buat Bbm); tanpa capo posisi yang sama di fret 5–6 (e5 B6 G5, Bbm-nya e1/B2/G3), dan garis lead tinggi Ed O'Brien dimainkan di sekitar fret 14–17. Part Ritme memainkan arpeggio eighth-note lurus persis bentuk tab itu di register tengah hangat (F: A4–F4–C4, Bbm: F4–Db4–Bb3, Dm7/Gm7/C mengikuti bentuk capo-nya), bukan petikan rapat terang di register tinggi. Progresinya intro F–Bbm, verse F–Dm7–Gm7–C lalu F–Bbm, chorus Gm7–C berulang lalu F–Bbm, interlude C–Bbm dan Gm7–Bbm, outro F–Bbm ditutup satu genjrengan F. Part Melodi: vokal Thom yang datar dan rendah di verse/chorus berbunyi lead gitar clean dipick (transien pick jelas, decay senar alami, vibrato tipis di nada panjang), glockenspiel hanya warna sangat tipis di belakangnya pada intro, interlude, dan outro. Band-nya sangat pelan seperti rekamannya (kick/snare brush tipis, bass panjang, tanpa pad), intro tanpa drum.",
+       "note": "Kunci bunyi F mayor, tempo ±77 BPM. Di gitar bentuknya D dengan capo fret 3 (tab-nya: senar e fret 2, B fret 3, G fret 2 bergantian — nada bunyi A–F–C, ujung birama turun ke Db–Bb buat Bbm); tanpa capo posisi yang sama di fret 5–6 (e5 B6 G5, Bbm-nya e1/B2/G3), dan garis lead tinggi Ed O'Brien dimainkan di sekitar fret 14–17. Part Ritme memainkan arpeggio eighth-note lurus persis bentuk tab itu di register tengah hangat (F: A4–F4–C4, Bbm: F4–Db4–Bb3, Dm7/Gm7/C mengikuti bentuk capo-nya), bukan petikan rapat terang di register tinggi. Progresinya intro F–Bbm, verse F–Dm7–Gm7–C lalu F–Bbm, chorus Gm7–C berulang lalu F–Bbm, interlude C–Bbm dan Gm7–Bbm, outro F–Bbm ditutup satu genjrengan F. Part Melodi: vokal Thom yang datar dan rendah di verse/chorus (A3–Bb3, puncak D4) dinyanyikan vokal sintesis pria rendah — atau lead gitar clean dipick di register yang sama bila Bunyi melodi kamu pindah ke Gitar. Glockenspiel intro, interlude, dan outro tetap bunyi bell di register aslinya, bukan dinyanyikan. Band-nya sangat pelan seperti rekamannya (kick/snare brush tipis, bass panjang, tanpa pad), intro tanpa drum.",
        "patternSteps": ["p",null,"p",null,"p",null,"p",null],
        "patternName": "Arpeggio eighth-note lullaby — bentuk D capo 3, bunyi F (A–F–C, ujungnya Db–Bb)",
        "arpNotes": {
@@ -5540,13 +5593,13 @@
        "mel": {
         "intro": "A4 . C5 . F5 . C5 . A4 . C5 . Bb4 . Db5 . F5 . G5 . F5 . C5 . A4 . C5 . Bb4 . Db5 .",
         "verse": [
-         "A4 . A4 G4 F4 . A4 . | A4 . G4 F4 . Bb4 . . | F4 . G4 A4 . G4 F4 . | A4 . G4 F4 . E4 . . | Bb4 . A4 G4 . F4 . . | E4 . G4 A4 G4 E4~2 . . | A4 . A4 G4 F4 . A4 . | A4 . G4 F4 . Bb4 . . | A4 . C5 . A4 G4 F4 . | A4 . G4 F4 . Bb4 . . | F4 . G4 A4 . G4 F4 . | A4 . G4 F4 . E4 . . | Bb4 . A4 G4 . F4 . . | E4 . F4 G4 A4 . G4 . | A4 . C5 . A4 G4 F4~2 .",
-         "A4 . A4 G4 F4 . A4 . | A4 . G4 F4 . Bb4 . . | F4 . G4 A4 . G4 F4 . | A4 . G4 F4 . E4 . . | Bb4 . A4 G4 . F4 . . | E4 . G4 A4 G4 E4~2 . . | F4 . G4 A4 . G4 F4 . | A4 . G4 F4 . Bb4 . . | A4 . C5 . A4 G4 F4 . | Bb4~6 . . Ab4 . . . .",
-         "A4 . A4 G4 F4 . A4 . | A4 . G4 F4 . Bb4 . . | A4 . A4 G4 F4 . A4 . | A4 . G4 F4 . Bb4 . . | Bb4 . A4 G4 . F4 . . | E4 . F4 G4 A4 . G4 . | A4 . G4 F4~4 . . . ."
+         "A3 . A3 G3 F3 . A3 . | A3 . G3 F3 . Bb3 . . | F3 . G3 A3 . G3 F3 . | A3 . G3 F3 . E3 . . | Bb3 . A3 G3 . F3 . . | E3 . G3 A3 G3 E3~2 . . | A3 . A3 G3 F3 . A3 . | A3 . G3 F3 . Bb3 . . | A3 . C4 . A3 G3 F3 . | A3 . G3 F3 . Bb3 . . | F3 . G3 A3 . G3 F3 . | A3 . G3 F3 . E3 . . | Bb3 . A3 G3 . F3 . . | E3 . F3 G3 A3 . G3 . | A3 . C4 . A3 G3 F3~2 .",
+         "A3 . A3 G3 F3 . A3 . | A3 . G3 F3 . Bb3 . . | F3 . G3 A3 . G3 F3 . | A3 . G3 F3 . E3 . . | Bb3 . A3 G3 . F3 . . | E3 . G3 A3 G3 E3~2 . . | F3 . G3 A3 . G3 F3 . | A3 . G3 F3 . Bb3 . . | A3 . C4 . A3 G3 F3 . | Bb3~6 . . Ab3 . . . .",
+         "A3 . A3 G3 F3 . A3 . | A3 . G3 F3 . Bb3 . . | A3 . A3 G3 F3 . A3 . | A3 . G3 F3 . Bb3 . . | Bb3 . A3 G3 . F3 . . | E3 . F3 G3 A3 . G3 . | A3 . G3 F3~4 . . . ."
         ],
         "chorus": [
-         "Bb4 . A4 G4 . F4 . . | E4 . G4 A4 G4 E4~2 . . | Bb4 . A4 G4 . F4 . . | E4 . F4 G4 A4 . G4 . | D5 . Bb4 A4 G4 . F4 . | E4 . G4 A4 G4 E4~2 . . | A4 . A4 G4 F4 . A4 . | A4 . G4 F4 . Bb4~2 . . | Bb4 . A4 G4 . F4 . . | E4 . G4 A4 G4 E4~2 . . | Bb4 . A4 G4 . F4 . . | E4 . F4 G4 A4 . G4 . | A4 . A4 G4 F4 . A4 . | A4 . G4 F4 . Bb4~2 . .",
-         "Bb4 . A4 G4 . F4 . . | E4 . G4 A4 G4 E4~2 . . | A4 . A4 G4 F4 . A4 . | A4 . G4 F4 . Bb4 . . | A4 . A4 G4 F4 . A4 . | A4 . G4 F4 . Bb4~2 . ."
+         "Bb3 . A3 G3 . F3 . . | E3 . G3 A3 G3 E3~2 . . | Bb3 . A3 G3 . F3 . . | E3 . F3 G3 A3 . G3 . | D4 . Bb3 A3 G3 . F3 . | E3 . G3 A3 G3 E3~2 . . | A3 . A3 G3 F3 . A3 . | A3 . G3 F3 . Bb3~2 . . | Bb3 . A3 G3 . F3 . . | E3 . G3 A3 G3 E3~2 . . | Bb3 . A3 G3 . F3 . . | E3 . F3 G3 A3 . G3 . | A3 . A3 G3 F3 . A3 . | A3 . G3 F3 . Bb3~2 . .",
+         "Bb3 . A3 G3 . F3 . . | E3 . G3 A3 G3 E3~2 . . | A3 . A3 G3 F3 . A3 . | A3 . G3 F3 . Bb3 . . | A3 . A3 G3 F3 . A3 . | A3 . G3 F3 . Bb3~2 . ."
         ],
         "bridge": [
          "E4 . G4 C5 . G4 . . | Db5 . Bb4 Ab4 Bb4 . F4 . | E4 . G4 C5 . G4 . . | Bb4~6 . . Ab4 . . . . | D5 . Bb4 A4 G4 Bb4 . . | Bb4~8 . . . . . . ."
@@ -5564,9 +5617,10 @@
        }
       },
     "radiohead-creep":{
+       "instr": ["intro"],
       src:"tab Ultimate Guitar (barre G–B–C–Cm) + tab arpeggio publik",
        sound:{band:{intro:"soft",verse:"soft",chorus:"pop",bridge:"pop",outro:"soft"},gain:0.9,cap:1,warm:true,arpCap:67},
-      note:"Verse arpeggio bass–senar atas (garis kromatik D–D#–E–Eb di atasnya), hentakan senar mati sebelum chorus, chorus digenjreng keras dengan vokal falsetto naik. Nada chart-nya tidak diubah; band verse pelan, chorus penuh, tanpa pad sintesis.",
+      note:"Verse arpeggio bass–senar atas (garis kromatik D–D#–E–Eb di atasnya), hentakan senar mati sebelum chorus, chorus digenjreng keras dengan vokal falsetto naik ke wilayah G4–B4. Garis vokalnya di register Thom aslinya (verse B3–G3), dinyanyikan vokal sintesis pria; intro arpeggio kromatiknya tetap gitar. band verse pelan, chorus penuh, tanpa pad sintesis.",
       mel:{
         intro:"D5 . . . D#5 . . . E5 . . . Eb5 . . . D5 . . . D#5 . . . E5 . . . Eb5 . . .",
         verse:"2 . 1 0 . 1 2 . 3 . 2 1 . 0 . . 2 . 1 0 . 1 2 3 . 4 . 3 2 1 0 . .",
@@ -5581,6 +5635,7 @@
         outro:"B 4 3 4 5 4 3 4 D . . . . . . ."},
       endHits:{verse:[{step:-4,tok:"x"},{step:-1,tok:"x"}]}},
     "radiohead-let-down":{
+       "instr": ["intro", "lead", "outro"],
        "src": "kalimba tab publik (nada chorus/bridge) + analisis vokal MusicRadar + tab arpeggio UG",
        "sound": {"band":"soft","gain":0.55,"cap":0.86,"warm":true,"arpCap":64},
        "note": "Motif arpeggio intro/outro 5 nada (C#–D–C#–D–A, varian G#) berputar melawan 4/4 seperti aslinya; verse vokal turun tangga nada A mayor A ke E sesuai analisis publiknya; chorus D–C#–B–C# dan bridge dari kalimba tab publik lagu ini. Motif arpeggio-nya di register tengah hangat dan band-nya lembut sepanjang lagu, tanpa pad sintesis — bukan petikan terang di register tinggi.",
@@ -5588,13 +5643,13 @@
         "intro": "C#5 D5 C#5 D5 A5 C#5 D5 C#5 D5 G#5",
         "lead": "C#5 D5 C#5 D5 A5 C#5 D5 C#5 D5 G#5",
         "verse": [
-         "A4 . G#4 F#4 E4 . . . | E4 . F#4 G#4 B4 . . . | A4 . G#4 F#4 E4 . D4 . | E4~6 . . . D4 E4 . . | A4 . G#4 F#4 E4 . . . | B4 . G#4 F#4 E4 . . . | F#4 . A4 G#4 F#4 E4 . . | E4~8 . . . . . . ."
+         "A3 . G#3 F#3 E3 . . . | E3 . F#3 G#3 B3 . . . | A3 . G#3 F#3 E3 . D3 . | E3~6 . . . D3 E3 . . | A3 . G#3 F#3 E3 . . . | B3 . G#3 F#3 E3 . . . | F#3 . A3 G#3 F#3 E3 . . | E3~8 . . . . . . ."
         ],
         "chorus": [
-         "D5 . C#5 B4 C#5~2 . . . | C#5 . B4 A4~4 . . . . | A4 . B4 C#5 D5 . C#5 . | B4 . A4~6 . . . . . | D5 . C#5 B4 A4 . B4 . | C#5~4 . B4 A4 . . . . | C#5 . B4 A4 B4 C#5 . . | A4~8 . . . . . . . | D5 . C#5 B4 C#5~2 . . . | C#5 . B4 A4~4 . . . . | A4 . B4 C#5 D5 . C#5 . | B4 . A4~6 . . . . . | B4 . G#4~4 . . . . . | A4~8 . . . . . . ."
+         "D4 . C#4 B3 C#4~2 . . . | C#4 . B3 A3~4 . . . . | A3 . B3 C#4 D4 . C#4 . | B3 . A3~6 . . . . . | D4 . C#4 B3 A3 . B3 . | C#4~4 . B3 A3 . . . . | C#4 . B3 A3 B3 C#4 . . | A3~8 . . . . . . . | D4 . C#4 B3 C#4~2 . . . | C#4 . B3 A3~4 . . . . | A3 . B3 C#4 D4 . C#4 . | B3 . A3~6 . . . . . | B3 . G#3~4 . . . . . | A3~8 . . . . . . ."
         ],
         "bridge": [
-         "A4 A4 A4 A4 C#5 D5 C#5 B4 | A4 . A4 D5 C#5 B4 A4~2 . | A4 A4 A4 A4 C#5 D5 C#5 B4 | D5 . C#5 B4 A4~4 . . ."
+         "A3 A3 A3 A3 C#4 D4 C#4 B3 | A3 . A3 D4 C#4 B3 A3~2 . | A3 A3 A3 A3 C#4 D4 C#4 B3 | D4 . C#4 B3 A3~4 . . ."
         ],
         "outro": "C#5 D5 C#5 D5 A5 C#5 D5 C#5 D5 G#5"
        },
@@ -5612,7 +5667,7 @@
        "piano": true,
        "sound": {"band":"none"},
        "src": "tab Ultimate Guitar ver. 3 (arpeggio piano) + letter-notes vokal publik (Mint Music/NoobNotes)",
-       "note": "Arpeggio piano 1–3–5–3 (A–C#–E–C#, bass turun A–G#–F#–D) dari tab UG ver. 3, chord per bagian dari chart kunci A-nya: verse A–C#m/G#–F#m–D, pre-chorus Eadd9–F#m7–D–E/D, chorus A–E–F#m–D dua chord per birama, bridge E/B–F#m/C#–D–Bm–A/C#–D–E, chorus akhir E/G#. Garis vokal dari letter-notes publik: verse E–C#–B–A rendah, chorus A–G#–F# ditahan, puncak C#–E di 'don't forget me' jadi nada panjang hold. Penempatan ritme frasanya mengikuti birama chart, bukan transkripsi vokal nada-per-nada persis rekaman. Semua nadanya diatonik A mayor (A B C# D E F# G#), bukan pentatonik; di Hero bunyinya piano lembut di register tengah-rendah aslinya (bass A2–G#2–F#2–D3, arpeggio puncak sekitar E4–F#4) dengan sustain pedal panjang dan tanpa drum, meniru balada piano rekamannya — bukan petikan senar tinggi.",
+       "note": "Arpeggio piano 1–3–5–3 (A–C#–E–C#, bass turun A–G#–F#–D) dari tab UG ver. 3, chord per bagian dari chart kunci A-nya: verse A–C#m/G#–F#m–D, pre-chorus Eadd9–F#m7–D–E/D, chorus A–E–F#m–D dua chord per birama, bridge E/B–F#m/C#–D–Bm–A/C#–D–E, chorus akhir E/G#. Garis vokal dari letter-notes publik: verse E–C#–B–A rendah, chorus A–G#–F# ditahan, puncak C#–E di 'don't forget me' jadi nada panjang hold. Penempatan ritme frasanya mengikuti birama chart, bukan transkripsi vokal nada-per-nada persis rekaman. Semua nadanya diatonik A mayor (A B C# D E F# G#), bukan pentatonik; di Hero pengiringnya piano lembut di register tengah-rendah aslinya (bass A2–G#2–F#2–D3, arpeggio puncak sekitar E4–F#4) dengan sustain pedal panjang dan tanpa drum, meniru balada piano rekamannya — bukan petikan senar tinggi. Garis vokal verse/chorus-nya dinyanyikan vokal sintesis perempuan hangat di atas piano itu (intro/outro arpeggio tetap piano), karena rekaman aslinya memang piano + vokal Adele; pilihan Gitar memainkan garis yang sama sebagai lead gitar di atas piano pengiringnya.",
        "sections": [
         ["Intro — arpeggio piano", "A:16 C#m/G#:16 F#m:16 D:16"],
         ["Verse 1", "A:16 C#m/G#:16 F#m:16 D:16 A:16 C#m/G#:16 F#m:16 D:16 A:16 C#m/G#:16 F#m:16 D:16"],
@@ -6005,6 +6060,10 @@
         notes.push({t:(sec.startStep+ms)*eighth, lane:2, midi:midi2,
           string:midi2>=64?5:midi2>=59?4:midi2>=55?3:midi2>=50?2:midi2>=45?1:0,
           bell:!!(snd.bell && snd.bell.indexOf(sec.kind)>=0),
+          /* Bagian motif instrumen lagu ini (demo.instr: intro
+             riff, lead, outro fingerpicking/motif) tetap bunyi
+             gitar; sisanya garis vokal. */
+          instr:!!(demo.instr && demo.instr.indexOf(sec.kind)>=0),
           chord:ev2.chord, section:sec.label, kind:sec.kind,
           barInSection:Math.floor(ms/8), perc:false, melody:true,
           durSteps:parsed.durSteps||0,
@@ -6315,6 +6374,19 @@
     } else {
       tail+="Part Ritme/Chord — nada mengikuti pola genjreng/petikan chord-nya. "+
         "("+heroMelodyLabel(song)+" bila kamu pindah ke part Melodi.) ";
+    }
+    if(hero.part==="melodi"){
+      tail+= heroLeadSoundChoice==="vokal"
+        ? "Bunyi melodi: vokal sintesis ("+
+          (heroVocalType(song)==="female"?"perempuan hangat":"pria rendah")+
+          ", aaah/ooh formant) mengikuti melodi asli di register vokal "+
+          "lagunya — ini vokal sintesis, bukan rekaman vokal artis; "+
+          "rekaman asli hanya lewat mode File laguku. Bagian intro riff/lead"+
+          (demo && demo.piano ? " dan arpeggio piano intro/outro" : "")+
+          " tetap bunyi instrumennya. "
+        : "Bunyi melodi: lead gitar memainkan garis melodi yang sama di "+
+          "register vokal aslinya — pindah ke Vokal buat mendengar vokal "+
+          "sintesisnya menyanyikan garis itu. ";
     }
     if(hero.mode==="file"){
       tail+= hero.fileUrl
@@ -6769,6 +6841,17 @@
       }catch(e){}
       heroLeadVoice=null;
     }
+    /* Vokal sintesis yang masih bunyi (baru ganti bunyi melodi
+       ke Gitar di tengah lagu) diredam juga. */
+    if(typeof heroVocalVoice!=="undefined" && heroVocalVoice){
+      try{
+        var vv=heroVocalVoice;
+        vv.gain.gain.cancelScheduledValues(t);
+        vv.gain.gain.setTargetAtTime(0,t,0.03);
+        vv.oscs.forEach(function(o){ try{ o.stop(t+0.22); }catch(e){} });
+      }catch(e){}
+      heroVocalVoice=null;
+    }
     /* Rantai: harmonik -> grit tipis -> lowpass menyapu turun
        -> resonansi body/presence -> envelope decay -> master. */
     var bus=actx.createGain(); bus.gain.value=0.9;
@@ -6889,6 +6972,175 @@
     }
     heroLeadVoice={gain:g, oscs:oscs};
   }
+  /* ============================================================
+     VOKAL SINTESIS part Melodi Senara Hero (bunyi bawaan).
+     Bukan rekaman vokal artis — suara "aaah/ooh" hasil sintesis
+     formant yang menyanyikan garis melodi lagu di register
+     vokal aslinya. Rekaman asli hanya lewat mode File laguku.
+     Modelnya source-filter seperti suara manusia:
+     - Sumber glottal: PeriodicWave harmonik meluruh 1/k^1,4
+       (spektrum pita suara, lebih lembut dari sawtooth mentah)
+       + sine fundamental pelan buat badan dada pria.
+     - Filter formant paralel F1/F2/F3/F4 (bandpass) dengan
+       frekuensi vokal manusia: mulai dari "ooh" lalu membuka
+       ke "aaah" selama ~0,15–0,3 dtk seperti orang mulai
+       bernyanyi, nada panjang menetap ke arah "oh". Formant
+       pria dan perempuan beda (saluran vokal perempuan lebih
+       pendek, formantnya lebih tinggi).
+     - Serangan lembut 55–70 ms (bukan pick 4 ms, bukan tiupan
+       konstan), pitch menyapu naik ~38 cents ke nada tujuan,
+       sustain sedikit menurun seperti napas, lepas 120–180 ms.
+     - Vibrato alami 5,3–5,6 Hz yang baru masuk setelah
+       ~0,35 dtk di nada panjang, membesar pelan sampai
+       ±26–32 cents — bukan vibrato konstan dari awal.
+     - Napas sangat tipis: noise bandpass 1,9–2,4 kHz di
+       level ~1% puncak, paling terasa di serangan.
+     - Monofonik legato: nada baru menyambung nada lama dengan
+       crossfade ~70 ms, seperti frasa dinyanyikan, bukan
+       dipetik satu-satu. Masuk bandBus (bukan jalur amp/body
+       gitar) + kiriman reverb ruangan kecil yang sama.
+     ============================================================ */
+  var heroVocalVoice=null, heroGlottalWave=null;
+  function heroStopLeadVoices(){
+    if(!actx){ heroLeadVoice=null; heroVocalVoice=null; return; }
+    var t=actx.currentTime;
+    [heroLeadVoice, heroVocalVoice].forEach(function(pv){
+      if(!pv) return;
+      try{
+        pv.gain.gain.cancelScheduledValues(t);
+        pv.gain.gain.setTargetAtTime(0,t,0.035);
+        pv.oscs.forEach(function(o){ try{ o.stop(t+0.3); }catch(e){} });
+      }catch(e){}
+    });
+    heroLeadVoice=null; heroVocalVoice=null;
+  }
+  function heroVocalNote(midi, vel, when, durSec, type){
+    if(!actx) return;
+    var t=when||actx.currentTime+0.005;
+    var freq=440*Math.pow(2,(midi+transpose-69)/12);
+    var dur=Math.max(0.22, durSec||0.6);
+    var female=type==="female";
+    var v=Math.min(1.15, Math.max(0.3, vel||0.9));
+    /* Legato: nada vokal sebelumnya dilepas cepat tapi tidak
+       dipotong mati; lead gitar yang masih bunyi juga diredam
+       supaya ganti bunyi di tengah lagu bersih. */
+    var legato=!!heroVocalVoice;
+    [heroVocalVoice, heroLeadVoice].forEach(function(pv){
+      if(!pv) return;
+      try{
+        pv.gain.gain.cancelScheduledValues(t);
+        pv.gain.gain.setTargetAtTime(0,t,0.03);
+        pv.oscs.forEach(function(o){ try{ o.stop(t+0.28); }catch(e){} });
+      }catch(e){}
+    });
+    heroVocalVoice=null; heroLeadVoice=null;
+    if(!heroGlottalWave && actx.createPeriodicWave){
+      var real=new Float32Array(25), imag=new Float32Array(25);
+      for(var k=1;k<25;k++) imag[k]=1/Math.pow(k,1.4);
+      heroGlottalWave=actx.createPeriodicWave(real,imag);
+    }
+    var F=female
+      ? {ooh:[370,950,2670,3400], aah:[850,1220,2810,3500],
+         gains:[1.05,0.52,0.2,0.09], lp:5400, breathHz:2400,
+         sub:0.06, peak:0.21, vibHz:5.6, vibCents:32}
+      : {ooh:[300,870,2240,3200], aah:[730,1090,2440,3300],
+         gains:[1.1,0.6,0.26,0.1], lp:4300, breathHz:1900,
+         sub:0.12, peak:0.23, vibHz:5.3, vibCents:26};
+    var qs=[4,6,8,10];
+    var g=actx.createGain();
+    var peak=F.peak*v;
+    var attack=legato ? 0.035 : (female?0.055:0.07);
+    if(dur<0.4) attack=Math.min(attack,dur*0.3);
+    var releaseAt=t+Math.max(attack+0.06,dur-0.14);
+    g.gain.setValueAtTime(0,t);
+    g.gain.linearRampToValueAtTime(peak,t+attack);
+    g.gain.setTargetAtTime(peak*0.84,t+attack,0.14);
+    g.gain.setTargetAtTime(0,releaseAt,0.055);
+    g.connect(bandBus||master);
+    if(convolver){
+      var send=actx.createGain(); send.gain.value=0.15;
+      g.connect(send); send.connect(convolver);
+    }
+    /* Sumber glottal -> lowpass penjinak -> formant paralel. */
+    var src=actx.createOscillator();
+    if(heroGlottalWave) src.setPeriodicWave(heroGlottalWave);
+    else src.type="sawtooth";
+    src.frequency.value=freq;
+    /* Sapuan pitch masuk: mulai ~38 cents di bawah lalu menetap,
+       seperti pita suara yang baru mencapai nada tujuan. */
+    src.detune.setValueAtTime(legato?-16:-38,t);
+    src.detune.setTargetAtTime(0,t,attack*0.7);
+    var srcLp=actx.createBiquadFilter();
+    srcLp.type="lowpass"; srcLp.frequency.value=F.lp; srcLp.Q.value=0.4;
+    var pre=actx.createGain(); pre.gain.value=0.85;
+    src.connect(srcLp); srcLp.connect(pre);
+    var morph=legato ? Math.min(0.16,Math.max(0.08,dur*0.25))
+      : Math.min(0.3,Math.max(0.13,dur*0.35));
+    F.ooh.forEach(function(f1,i){
+      var bp=actx.createBiquadFilter();
+      bp.type="bandpass"; bp.Q.value=qs[i];
+      /* Nada sambungan frasa yang sama tidak mengulang "ooh"
+         dari nol — vokalnya sudah terbuka, mulai dekat aaah. */
+      bp.frequency.setValueAtTime(
+        legato ? f1+(F.aah[i]-f1)*0.65 : f1,t);
+      /* Vokal membuka ooh -> aaah, lalu nada panjang menetap
+         ke arah oh di tengahnya. */
+      bp.frequency.exponentialRampToValueAtTime(F.aah[i],t+morph);
+      if(dur>1.1)
+        bp.frequency.setTargetAtTime((F.ooh[i]+F.aah[i])/2,
+          t+morph,Math.max(0.3,dur*0.35));
+      var fg=actx.createGain(); fg.gain.value=F.gains[i];
+      pre.connect(bp); bp.connect(fg); fg.connect(g);
+    });
+    /* Jalur langsung rendah: fundamental + harmonik bawah apa
+       adanya, supaya nadanya berbadan dan tidak kopong seperti
+       bunyi filter saja. */
+    var directLp=actx.createBiquadFilter();
+    directLp.type="lowpass";
+    directLp.frequency.value=female?1150:900; directLp.Q.value=0.4;
+    var directG=actx.createGain(); directG.gain.value=0.18;
+    pre.connect(directLp); directLp.connect(directG); directG.connect(g);
+    /* Sine fundamental: badan dada pria, tipis saja di perempuan. */
+    var sub=actx.createOscillator(), subG=actx.createGain();
+    sub.type="sine"; sub.frequency.value=freq;
+    sub.detune.setValueAtTime(legato?-16:-38,t);
+    sub.detune.setTargetAtTime(0,t,attack*0.7);
+    subG.gain.value=F.sub;
+    sub.connect(subG); subG.connect(g);
+    var oscs=[src,sub];
+    src.start(t); src.stop(t+dur+0.5);
+    sub.start(t); sub.stop(t+dur+0.5);
+    /* Napas: desis sangat tipis, menonjol sesaat di serangan. */
+    if(drumNoise){
+      var ns=actx.createBufferSource();
+      ns.buffer=drumNoise; ns.loop=true;
+      ns.playbackRate.value=0.9+Math.random()*0.15;
+      var nbp=actx.createBiquadFilter();
+      nbp.type="bandpass"; nbp.frequency.value=F.breathHz; nbp.Q.value=0.7;
+      var ng=actx.createGain();
+      ng.gain.setValueAtTime(0,t);
+      ng.gain.linearRampToValueAtTime(0.03*v,t+attack);
+      ng.gain.setTargetAtTime(0.009*v,t+attack,0.25);
+      ng.gain.setTargetAtTime(0,releaseAt,0.05);
+      ns.connect(nbp); nbp.connect(ng); ng.connect(g);
+      ns.start(t,Math.random()*0.8); ns.stop(t+dur+0.4);
+      oscs.push(ns);
+    }
+    /* Vibrato alami: masuk belakangan, membesar pelan. */
+    if(dur>0.65){
+      var lfo=actx.createOscillator(), lg=actx.createGain();
+      lfo.type="sine"; lfo.frequency.value=F.vibHz;
+      lg.gain.setValueAtTime(0,t);
+      lg.gain.setValueAtTime(0,t+0.34);
+      lg.gain.linearRampToValueAtTime(F.vibCents,
+        t+Math.min(dur,1.15));
+      lfo.connect(lg);
+      lg.connect(src.detune); lg.connect(sub.detune);
+      lfo.start(t); lfo.stop(t+dur+0.5);
+      oscs.push(lfo);
+    }
+    heroVocalVoice={gain:g, oscs:oscs};
+  }
   /* Badan hangat di bawah lead piano Adele: triangle lembut
      se-nada (BUKAN oktaf di atasnya — lapisan oktaf petik yang
      lama membuat chorus Adele E5 berbunyi E6 dipetik, persis
@@ -6955,12 +7207,19 @@
   function heroHitSound(note, perfect){
     ensureAudio(); if(!actx) return;
     if(note.melody){
-      /* Lead melodi di register vokal/lead aslinya, menonjol di
-         atas backing band/file, berbunyi lead gitar clean yang
-         dipick (heroLeadNote): transien pick, harmonik senar
-         meluruh, decay alami — bukan suling sustain konstan,
-         bukan kalimba terang, bukan bell, bukan piano.
-         Lagu piano (Adele) lead-nya tetap piano lembut khusus. */
+      /* Garis melodi di register vokal aslinya. Bunyinya ikut
+         pilihan "Bunyi melodi":
+         - Vokal (bawaan): vokal sintesis formant menyanyikan
+           garis vokalnya (pria rendah / perempuan hangat).
+         - Gitar: lead gitar clean dipick memainkan garis yang
+           sama, buat membandingkan.
+         Bagian motif instrumen (intro riff, lead, outro
+         fingerpicking) tetap gitar di kedua pilihan, glockenspiel
+         No Surprises tetap bell, dan Someone Like You pengiringnya
+         tetap piano — yang dinyanyikan vokal perempuan adalah
+         garis vokal verse/chorus-nya, intro/outro arpeggio
+         pianonya tetap piano. Itu yang paling mirip rekamannya:
+         piano + vokal, bukan piano menggantikan vokal. */
       var leadVel=(hero.mode==="file" ? 0.92 : 1.08)*(perfect?1:0.92);
       /* Durasi bunyi nada ini: nada berekor mengikuti ekornya;
          nada pendek sustain sampai nada melodi berikutnya
@@ -6975,20 +7234,31 @@
           var nn=hero.notes[ni];
           if(nn.melody && nn.t>note.t+0.02){ gap=nn.t-note.t; break; }
         }
-        leadDur=gap ? Math.max(0.32,Math.min(1.15,gap*0.95)) : 0.9;
+        leadDur=gap ? Math.max(0.32,Math.min(1.4,gap*0.98)) : 0.9;
       }
-      if(heroSongIsPiano()){
-        heroPianoNote(note.midi, leadVel, actx.currentTime+0.005,
-          Math.max(leadDur,1.6));
-        heroWarmLeadBody(note.midi, leadVel*0.8,
-          actx.currentTime+0.005, leadDur);
-      } else {
-        heroLeadNote(note.midi, leadVel, actx.currentTime+0.005, leadDur);
+      var nowT=actx.currentTime+0.005;
+      var vocal=heroLeadSoundChoice==="vokal";
+      if(heroSongIsPiano() && (note.kind==="intro"||note.kind==="outro")){
+        /* Arpeggio piano intro/outro Someone Like You. */
+        heroPianoNote(note.midi, leadVel, nowT, Math.max(leadDur,1.6));
+        heroWarmLeadBody(note.midi, leadVel*0.8, nowT, leadDur);
+      } else if(note.bell && vocal){
+        /* Glockenspiel No Surprises: bell-nya yang bunyi (lebih
+           maju dari warna tipis kemarin) + badan hangat pelan,
+           tanpa vokal — bagian ini memang instrumen di aslinya. */
+        heroBellNote(note.midi, leadVel*1.6, nowT,
+          Math.max(leadDur,1.2));
+        heroWarmLeadBody(note.midi, leadVel*0.7, nowT, leadDur);
+      } else if(note.instr || !vocal){
+        heroLeadNote(note.midi, leadVel, nowT, leadDur);
         /* Glockenspiel No Surprises hanya warna sangat tipis di
-           belakang garis vokalnya pada intro/interlude/outro. */
+           belakang lead gitarnya pada intro/interlude/outro. */
         if(note.bell)
-          heroBellNote(note.midi, leadVel*0.6,
-            actx.currentTime+0.005, Math.max(leadDur,1.2));
+          heroBellNote(note.midi, leadVel*0.6, nowT,
+            Math.max(leadDur,1.2));
+      } else {
+        heroVocalNote(note.midi, leadVel, nowT, leadDur,
+          heroVocalType(SONGS[hero.songIdx]));
       }
       return;
     }
@@ -7641,7 +7911,11 @@
     $("heroSong").disabled=playing;
     Array.prototype.forEach.call(
       document.querySelectorAll(".hero-diff button"),
-      function(b){ b.disabled=playing; });
+      function(b){
+        /* Bunyi melodi (Vokal/Gitar) boleh diganti selagi main
+           buat membandingkan; berlaku nada berikutnya. */
+        b.disabled=playing && !b.hasAttribute("data-leadsound");
+      });
     $("heroPauseBtn").hidden=!playing;
     $("heroRestartBtn").hidden=!playing;
     $("heroStopBtn").hidden=!playing;
@@ -7658,6 +7932,7 @@
     }
     stopPattern();
     heroStopPreview();
+    heroStopLeadVoices();
     var song=SONGS[hero.songIdx];
     var chart=heroBuildChart(song, hero.diff, hero.part);
     hero.notes=chart.notes; hero.backing=chart.backing; hero.band=chart.band;
@@ -7729,6 +8004,10 @@
   function heroPause(){
     if(hero.state!=="playing" || hero.paused || !actx) return;
     hero.paused=true;
+    /* Di mode file jam audio tidak dibekukan, jadi suara lead
+       yang sedang bunyi diredam manual; di mode band actx
+       dibekukan di bawah. */
+    if(hero.mode==="file") heroStopLeadVoices();
     if(hero.mode==="file"){
       /* File user ikut berhenti; jam chart-nya posisi file itu. */
       if(hero.fileWait){
@@ -7789,6 +8068,7 @@
   function heroStop(){
     if(hero.state!=="playing") return;
     hero.state="idle"; hero.paused=false;
+    heroStopLeadVoices();
     heroResetLanes();
     if(hero.fileWait){ clearTimeout(hero.fileWait.timer); hero.fileWait=null; }
     hero.fileFrozenSong=null;
@@ -7807,6 +8087,7 @@
   }
   function heroFinish(){
     hero.state="done";
+    heroStopLeadVoices();
     heroResetLanes();
     if(hero.fileWait){ clearTimeout(hero.fileWait.timer); hero.fileWait=null; }
     hero.fileFrozenSong=null;
@@ -7899,6 +8180,24 @@
           elLive.textContent="Part "+(hero.part==="melodi"
             ? "Melodi: "+heroMelodyLabel(SONGS[hero.songIdx])+", jalur rendah di kiri, tinggi di kanan."
             : "Ritme/Chord: nada mengikuti pola genjreng/petikan chord-nya.");
+        });
+      });
+    /* Bunyi melodi: vokal sintesis (bawaan) atau lead gitar.
+       Boleh diganti selagi main; nada berikutnya yang berubah. */
+    Array.prototype.forEach.call(
+      document.querySelectorAll(".hero-diff button[data-leadsound]"), function(btn){
+        btn.addEventListener("click", function(){
+          heroLeadSoundChoice=btn.dataset.leadsound;
+          Array.prototype.forEach.call(
+            document.querySelectorAll(".hero-diff button[data-leadsound]"), function(b2){
+              b2.setAttribute("aria-pressed",
+                b2.dataset.leadsound===heroLeadSoundChoice ? "true" : "false");
+            });
+          refreshModelUI();
+          if(hero.state!=="playing") heroRefreshInfo();
+          elLive.textContent=heroLeadSoundChoice==="vokal"
+            ? "Bunyi melodi: vokal sintesis mengikuti melodi asli, bukan rekaman vokal artis."
+            : "Bunyi melodi: lead gitar memainkan garis melodi yang sama.";
         });
       });
     /* Sumber musik: band Senara atau file lagu user */
