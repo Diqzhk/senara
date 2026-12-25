@@ -825,6 +825,76 @@
   .hero-click-toggle[aria-pressed="true"]{background:var(--accent);
     color:var(--accent-ink); border-color:var(--accent)}
 
+  /* ---------- Poles demo: coba cepat, lipatan, arena penuh ---------- */
+  .quick-try{margin:0 0 20px}
+  .btn-quick-try{background:var(--accent); color:var(--accent-ink); border:none;
+    border-radius:16px; font-family:"Bricolage Grotesque",sans-serif; font-weight:800;
+    font-size:1.22rem; padding:16px 28px; min-height:60px; line-height:1.15;
+    box-shadow:0 16px 30px -14px rgba(188,63,22,.9)}
+  .btn-quick-try:hover{background:var(--accent-hover)}
+  .quick-try p{margin:9px 2px 0; color:var(--muted); font-size:.92rem; line-height:1.55}
+  .quick-try p b{color:var(--ink)}
+  @media(max-width:640px){
+    .hero-controls .btn-hero-start{flex:1 1 100%}
+    .btn-quick-try{width:100%; font-size:1.16rem}
+    .quick-try{margin-bottom:16px}
+  }
+  .hero-more{margin:0 0 12px; border:1.5px solid var(--line); border-radius:16px;
+    background:var(--surface2); padding:0 16px}
+  .hero-more summary{cursor:pointer; font-weight:800; min-height:52px;
+    display:flex; align-items:center; gap:8px; flex-wrap:wrap; color:var(--ink)}
+  .hero-more summary span{color:var(--muted); font-weight:600; font-size:.86rem}
+  .hero-more[open]{padding-bottom:16px}
+  .hero-more-grid{display:flex; flex-wrap:wrap; gap:12px; align-items:flex-end;
+    margin:2px 0 12px}
+  .hero-cal-link{background:none; border:none; padding:8px 2px; min-height:44px;
+    color:var(--accent); font-weight:800; font-size:.95rem; text-align:left;
+    text-decoration:underline; text-underline-offset:3px}
+  .hero-cal-panel{margin-top:10px}
+  .hero-info-row{display:flex; align-items:center; gap:10px; flex-wrap:wrap;
+    margin:0 0 6px}
+  .hero-info-row .hero-info{margin:0; flex:1; min-width:200px; font-size:.94rem}
+  .hero-info-btn{flex:none; background:var(--surface); color:var(--ink);
+    border:1.5px solid var(--line-strong); border-radius:999px; padding:8px 14px;
+    font-weight:800; min-height:44px; font-size:.9rem}
+  .hero-info-btn:hover{border-color:var(--ink)}
+  .hero-info-detail{color:var(--muted); font-size:.9rem; line-height:1.6;
+    margin:0 0 12px; max-width:52rem}
+  .hero-info-detail[hidden]{display:none}
+  .hero-record-line{margin:0 0 12px; color:var(--muted); font-size:.92rem;
+    line-height:1.55}
+  .hero-record-line b{color:var(--ink)}
+  .hero-challenge{margin:0 0 12px; padding:12px 15px; border-radius:14px;
+    background:var(--accent-soft); border:1.5px solid var(--accent);
+    color:var(--ink); font-size:.96rem; line-height:1.55}
+  .hero-challenge[hidden]{display:none}
+  .hero-grade-sub{font-family:"Bricolage Grotesque",sans-serif; font-weight:800;
+    font-size:1.15rem; color:#ff8a76; margin-top:-8px}
+  .hero-grade-sub[hidden]{display:none}
+  #heroRecordResult{color:#ffd76a; font-weight:800}
+  #heroChallengeResult{color:var(--cream); font-weight:700}
+  #heroChallengeUrl{word-break:break-all; font-size:.82rem; user-select:all}
+  .hero-overlay{overflow-y:auto}
+  #heroResults{gap:9px; padding:18px 20px; justify-content:flex-start}
+  #heroResults .hero-grade{font-size:3.4rem}
+  /* Arena menutup layar saat main: fullscreen API bila diizinkan,
+     kelas fixed ini fallback-nya (dan yang jalan di iPhone/iframe). */
+  body.hero-playing .hero-stage,
+  .hero-stage:fullscreen{
+    position:fixed; inset:0; width:100dvw; height:100dvh; max-width:none;
+    margin:0; border:none; border-radius:0; z-index:90}
+  body.hero-playing{overflow:hidden}
+  body.hero-playing .hero-hud,
+  .hero-stage:fullscreen .hero-hud{
+    padding-top:max(12px, env(safe-area-inset-top, 0px))}
+  .hero-fs-pause{display:none; position:absolute; z-index:5;
+    top:calc(max(12px, env(safe-area-inset-top, 0px)) + 64px); right:14px;
+    width:52px; height:52px; min-height:52px; border-radius:50%;
+    border:1.5px solid rgba(245,234,211,.55); background:rgba(18,10,4,.72);
+    color:var(--cream); font-size:1.05rem; font-weight:800; line-height:1}
+  body.hero-playing .hero-fs-pause:not([hidden]),
+  .hero-stage:fullscreen .hero-fs-pause:not([hidden]){display:block}
+
   /* ---------- Dua mode: Main Gitar / Senara Hero ---------- */
   body[data-view="awal"] .view-gitar,
   body[data-view="awal"] .view-hero,
@@ -998,6 +1068,10 @@
     <div>
       <p class="eyebrow">Gitar virtual · Chord kunci asli</p>
       <h1 id="heroTitle">Genjreng lagu favoritmu, <span class="hl">langsung dari browser.</span></h1>
+      <div class="quick-try">
+        <button type="button" class="btn-quick-try" id="quickTry">▶ Coba main 40 detik</button>
+        <p>Langsung chorus <b>Menghapus Jejakmu</b> · tingkat Santai · part Melodi — ketuk jalur pas nada kena garis pukul. Tanpa atur apa-apa dulu.</p>
+      </div>
       <p class="lede">Katalog <b>54 lagu dari 13 artis</b> — Dongker, Noah, Dewa 19, Bernadya, Hindia, .Feast, Jason Ranti, Banda Neira, Efek Rumah Kaca, Rex Orange County, Radiohead, Oasis, dan Adele — semuanya di <b>kunci asli rekamannya</b>. Mau main yang mana?</p>
       <p class="hero-note"><span>Tanpa instalasi</span><span>Berjalan di HP dan desktop</span><span>Steman standar A440</span></p>
     </div>
@@ -1311,7 +1385,7 @@
     <div class="section-head">
       <div class="titles">
         <h2 id="heroGameTitle">Senara Hero</h2>
-        <p class="note">Game ritme lima jalur dari katalog yang sama. Pilih part <b>Melodi</b> (garis vokal lagu — rendah di kiri, tinggi di kanan, dinyanyikan <b>vokal sintesis</b> atau dimainkan lead gitar) atau <b>Ritme/Chord</b> (pola genjreng/petikan chord-nya), lalu tekan <b>Mulai main</b>. Musiknya band pengiring Senara atau file lagu dari perangkatmu, dengan preset bunyi tiap lagu mengikuti rekaman aslinya.</p>
+        <p class="note">Game ritme lima jalur dari katalog yang sama. Pilih lagu dan kesulitan, lalu <b>Mulai main</b> — part, musik, dan kalibrasi ada di <b>Pengaturan lain</b>.</p>
       </div>
       <span class="count-badge">54 lagu · 2 part · 3 kesulitan</span>
     </div>
@@ -1319,6 +1393,18 @@
       <label class="hero-field hero-song-field"><span>Lagu</span>
         <select id="heroSong" aria-label="Pilih lagu untuk Senara Hero"></select>
       </label>
+      <div class="hero-field"><span>Tingkat kesulitan</span>
+        <div class="hero-diff" role="group" aria-label="Tingkat kesulitan">
+          <button type="button" data-diff="santai" aria-pressed="false">Santai</button>
+          <button type="button" data-diff="normal" aria-pressed="true">Normal</button>
+          <button type="button" data-diff="ngebut" aria-pressed="false">Ngebut</button>
+        </div>
+      </div>
+      <button type="button" class="btn-hero-start" id="heroStart">▶ Mulai main</button>
+    </div>
+    <details class="hero-more" id="heroMore">
+      <summary>Pengaturan lain <span>part · bunyi · musik · gitar · file &amp; kalibrasi</span></summary>
+      <div class="hero-more-grid">
       <div class="hero-field"><span>Part</span>
         <div class="hero-diff" role="group" aria-label="Part yang dimainkan">
           <button type="button" data-part="melodi" aria-pressed="true">Melodi</button>
@@ -1329,13 +1415,6 @@
         <div class="hero-diff" role="group" aria-label="Bunyi part Melodi">
           <button type="button" data-leadsound="vokal" aria-pressed="true">Vokal</button>
           <button type="button" data-leadsound="gitar" aria-pressed="false">Gitar</button>
-        </div>
-      </div>
-      <div class="hero-field"><span>Tingkat kesulitan</span>
-        <div class="hero-diff" role="group" aria-label="Tingkat kesulitan">
-          <button type="button" data-diff="santai" aria-pressed="false">Santai</button>
-          <button type="button" data-diff="normal" aria-pressed="true">Normal</button>
-          <button type="button" data-diff="ngebut" aria-pressed="false">Ngebut</button>
         </div>
       </div>
       <div class="hero-field"><span>Musik</span>
@@ -1357,11 +1436,10 @@
           <button type="button" data-drive="crunch" aria-pressed="false">Crunch</button>
         </div>
       </div>
-      <button type="button" class="btn-hero-start" id="heroStart">▶ Mulai main</button>
-    </div>
+      </div>
+      <button type="button" class="hero-cal-link" id="heroCalLink">Nada terasa telat? Kalibrasi 10 detik</button>
     <p class="hero-model-note" id="heroModelNote" aria-live="polite"></p>
     <p class="hero-preset-note" id="heroPresetNote"></p>
-    <p class="hero-info" id="heroInfo"></p>
     <div class="hero-file-panel" id="heroFilePanel" hidden>
       <h3>Pakai file lagu sendiri</h3>
       <p>Pilih file MP3/audio lagu yang sama dari HP-mu — chart nada (part Melodi atau Ritme/Chord yang kamu pilih) berjalan sinkron mengikuti tempo dan struktur lagu terpilih di atas. <b>File tersimpan hanya di perangkat ini</b> sebagai perpustakaan lagu (IndexedDB): sekali dipilih, file beserta BPM dan offset kalibrasinya tersimpan, jadi kunjungan berikutnya tinggal pilih dari daftar di bawah tanpa upload ulang. File <b>tidak diunggah ke server</b>, tidak ditanam di web ini, dan tidak ikut terbawa ke perangkat lain.</p>
@@ -1417,6 +1495,8 @@
         <button type="button" class="hero-file-btn hero-click-toggle" id="heroClickToggle" aria-pressed="false">Klik metronom: mati</button>
       </div>
       <p>Nyalakan <b>klik metronom</b> selagi pratinjau atau main buat mengecek grid ketukan: kliknya harus menempel persis di ketukan lagu dari awal sampai menit terakhir. Kalau di akhir lagu kliknya mendahului atau tertinggal, geser BPM halus (±0,1) sampai rapat lagi.</p>
+    </div>
+    <div class="hero-file-panel hero-cal-panel" id="heroCalPanel" hidden>
       <h4>Kalibrasi perangkat (global)</h4>
       <p>Delay keluaran suara perangkat ini — terutama <b>Bluetooth/earphone nirkabel</b> — berlaku buat semua lagu dan tersimpan di perangkat ini. Kalau nada terasa selalu datang terlambat dari bunyinya, naikkan offset global ini; kalau nada datang duluan, turunkan.</p>
       <div class="hero-offset-head"><b>Offset global perangkat</b><span class="hero-offset-val" id="heroGlobalVal">0 ms</span></div>
@@ -1432,6 +1512,14 @@
       <button type="button" class="hero-tap-big" id="heroGlobalCalTap" hidden>Ketuk di sini pas bunyi tik</button>
       <p class="hero-cal-status" id="heroGlobalCalInfo" aria-live="polite"></p>
     </div>
+    </details>
+    <div class="hero-info-row">
+      <p class="hero-info" id="heroInfo"></p>
+      <button type="button" class="hero-info-btn" id="heroInfoBtn" aria-expanded="false" aria-controls="heroInfoDetail">ⓘ Detail lagu</button>
+    </div>
+    <div class="hero-info-detail" id="heroInfoDetail" hidden></div>
+    <p class="hero-record-line" id="heroRecordLine"></p>
+    <p class="hero-challenge" id="heroChallenge" hidden></p>
     <div class="hero-stage" id="heroStage">
       <canvas id="heroCanvas" aria-label="Arena Senara Hero. Lima jalur berwarna; ketuk jalur atau tekan tombol D F G H J saat nada menyentuh garis pukul. Nada berekor panjang ditekan lalu ditahan jalurnya sampai ekornya habis. Di part Melodi, jalur kiri nada rendah dan jalur kanan nada tinggi."></canvas>
       <div class="hero-hud" aria-hidden="true">
@@ -1456,6 +1544,7 @@
       <div class="hero-overlay" id="heroResults" hidden>
         <p id="heroResultSong" style="font-weight:700; color:var(--cream)"></p>
         <div class="hero-grade" id="heroGrade">S</div>
+        <div class="hero-grade-sub" id="heroGradeSub" hidden>Belum lulus</div>
         <div class="hero-result-stats">
           <div><span class="v" id="heroFinalScore">0</span><span class="k">Skor</span></div>
           <div><span class="v" id="heroFinalAcc">0%</span><span class="k">Akurasi</span></div>
@@ -1465,11 +1554,16 @@
           <div><span class="v" id="heroFinalMiss">0</span><span class="k">Meleset</span></div>
         </div>
         <p id="heroResultNote"></p>
+        <p id="heroRecordResult" hidden></p>
+        <p id="heroChallengeResult" hidden></p>
         <div class="row">
           <button type="button" class="btn-hero-start" id="heroAgain">↺ Main lagi</button>
+          <button type="button" class="btn-ghost" id="heroCopyChallenge">Salin tautan tantangan</button>
           <button type="button" class="btn-ghost" id="heroChangeSong">Ganti lagu</button>
         </div>
+        <p id="heroChallengeUrl" hidden></p>
       </div>
+      <button type="button" class="hero-fs-pause" id="heroFsPause" hidden aria-label="Jeda">❚❚</button>
     </div>
     <div class="hero-bar">
       <p class="hero-now" id="heroNow">Pilih lagu, lalu tekan <b>Mulai main</b>.</p>
@@ -1504,7 +1598,7 @@
       <div class="guide-item"><span class="guide-num" aria-hidden="true">6</span><div><h3>Sumber chord &amp; kunci asli</h3><p>Lagu-lagu katalog punya tautan sumbernya di bawah urutan chord — umumnya tab <b>Ultimate Guitar</b> versi original, khusus No Surprises cover tab+chord <b>GuitarZero2Hero</b> dan Let Down tutorial chord mudah <b>Sinta Nz</b> di YouTube — dan progresinya mengikuti sumber tersebut. Bila isi tab tidak terbaca penuh dari luar, progresi dicocokkan dengan aransemen yang sama dari sumber chord publik dan capo disimpulkan dari bentuk chord serta kunci asli rekaman — jadi tidak semua capo terverifikasi langsung dari header tab UG. Pola genjreng/petikan ditandai <b>hasil riset tab/tutorial</b> bila tab-nya memang memuat cara memainkannya (mis. intro Menghapus Jejakmu, Rumah Ke Rumah, Desember, Sebelah Mata, arpeggio Street Spirit, genjrengan DD UUDU Let Down, genjreng Wonderwall, arpeggio piano Someone Like You), dan <b>pendekatan karakter</b> bila Ultimate Guitar tidak mencantumkan pola genjreng — yang terakhir meniru rasa rekamannya, bukan transkripsi persis. Bila tab memakai capo (misalnya Kata Mereka capo 2 bentuk G, Berjalan Lebih Jauh capo 3 bentuk A, Best Friend capo 2 bentuk E, Television capo 5 bentuk C, Hannah Montana capo 3 bentuk D, Wonderwall capo 2 bentuk Em7, No Surprises bentuk D capo 3 dari cover GuitarZero2Hero, Let Down bentuk G capo 2 dari tutorial Sinta Nz), Senara membuka lagu itu <b>dengan capo tersebut terpasang</b>: yang ditampilkan besar adalah bentuk chord tab-nya, sedangkan yang berbunyi tetap nada asli rekaman. Khusus <b>Lautan Bunga Warna Terang</b>: chord-nya dari tab Ultimate Guitar tanpa capo (kunci asli F#m), dan capo fret 2 bentuk Cmaj7–B7–Am7 yang terpasang saat lagu dibuka berasal dari tutorial akustiknya, bukan dari tab UG. Seluruh katalog juga dicek silang dengan <b>riset AI per lagu</b> (24 Des 2026): yang cocok dicatat di info lagu, yang berbeda hanya diterapkan bila terverifikasi sumber publik — hasil riset AI yang bertentangan dengan tab/sumber publik tidak dipakai, dan itu dikatakan apa adanya di info tiap lagu. Tempo bertanda <b>± / estimasi</b> berarti sumber publiknya berbeda-beda — geser slider-nya hingga nyaman di suaramu.</p></div></div>
       <div class="guide-item"><span class="guide-num" aria-hidden="true">7</span><div><h3>Bagian Naif di Kisah Sedih Kontemporer</h3><p>Chorus lagu ini menyisipkan interpolasi <b>“Air dan Api”</b> dari Naif. Perhatikan chord intro/verse-nya: <b>G–B7–Am7–D7</b>, bukan B–Am–D polos — di situlah letak fals-nya bila tertukar. Genjrengannya rapat eighth-note beraksen tiap ketukan dengan sinkop di akhir birama.</p></div></div>
       <div class="guide-item"><span class="guide-num" aria-hidden="true">8</span><div><h3>Capo: bentuk vs bunyi</h3><p>Kontrol <b>Capo</b> di panel gitar (fret 0–7, slider atau tombol −/+) bekerja seperti capo beneran. Lagu tetap berbunyi di kunci aslinya, tetapi <b>bentuk chord yang ditampilkan turun sesuai fret capo</b> — contohnya No Surprises berbunyi F, dengan capo 3 bentuknya D, Bbm menjadi Gm, Gm menjadi Em, C menjadi A, Bb menjadi G. Panel gitar, chip urutan chord, bar lirik, dan pad chord semuanya menampilkan <b>Bentuk · Bunyi</b>, dan garis hitam di senar menunjukkan posisi caponya. Setiap lagu membuka dengan <b>capo rekomendasi tab-nya</b> (Wonderwall 2, Television 5, Hannah Montana 3, lagu tanpa capo di tab-nya membuka di 0); tombol <b>Capo asli lagu</b> mengembalikan ke rekomendasi itu, <b>Reset</b> melepas capo. Bentuk yang paling enak dipencet biasanya yang chord-nya terbuka (C, G, D, A, E, Am, Em) — coba geser caponya sampai bentuknya ramah di jari, bunyinya tidak akan fals.</p></div></div>
-      <div class="guide-item"><span class="guide-num" aria-hidden="true">9</span><div><h3>Senara Hero — part Melodi &amp; Ritme/Chord</h3><p>Di bagian <b>Senara Hero</b>, semua 54 lagu katalog bisa dimainkan sebagai game lima jalur lengkap dengan musiknya, dalam dua part. <b>Part Melodi</b>: nada yang jatuh mengikuti garis vokal/lead lagu — kontur dan ritme frasanya berubah per bagian (intro, verse, chorus, bridge, outro) — dan jalurnya dipetakan dari tinggi nada, rendah di kiri dan tinggi di kanan; pukulan yang kena membunyikan nada melodi itu di atas backing — dinyanyikan vokal sintesis aaah/ooh (formant, vibrato alami masuk belakangan, napas tipis) di register vokal asli lagunya sebagai bunyi bawaan, atau dimainkan lead gitar clean dipick bila Bunyi melodi kamu pindah ke Gitar; bisa diganti selagi main buat membandingkan. Vokal sintesis ini mengikuti melodi aslinya, bukan rekaman vokal artis — rekaman asli hanya lewat File laguku. Intro riff/lead tetap gitar, glockenspiel No Surprises tetap bell, Someone Like You tetap piano pengiring dengan vokal perempuan menyanyikan garis vokalnya. Sebelas lagu andalan (lima Dongker, Menghapus Jejakmu, Wonderwall, No Surprises, Creep, Let Down, Someone Like You) chart-nya diriset sampai level tab dan ditandai <b>Chart: riset tab</b> di atas arena: chord per bagian persis tab-nya, pola ritme khasnya (genjrengan sinkop Wonderwall, arpeggio Creep + hentakan senar mati sebelum chorus, genjrengan DD UUDU bentuk G–D–Em–C capo 2 Let Down dengan motif arpeggio 5 nada intro/outro yang berputar melawan 4/4, arpeggio eighth-note bentuk D capo 3 No Surprises dari cover GuitarZero2Hero, D-D-U-U-D-U Disarankan di Bandung, power-chord break Lautan, arpeggio piano A–C#m/G#–F#m–D Someone Like You), dan garis melodi per bagian dari tab/letter-notes/not angka publik — untuk Dongker, yang sumber nada vokal persisnya tidak ditemukan di publik, garis vokalnya disusun dari nada chord yang berjalan mengikuti frasa liriknya di register vokal pria rendah dan ditandai apa adanya — kecuali Kisah Sedih Kontemporer, yang register dan kontur frasanya dicek dari analisis pitch rekaman aslinya. Lagu lain ditandai <b>Melodi: pendekatan chord</b> (nada chord + tangga nada kunci). Semuanya bukan transkripsi persis rekaman. <b>Part Ritme/Chord</b> memainkan pola genjreng/petikan chord-nya. Register melodi sebelas lagu andalan diaudit ke vokal artisnya — Dongker dan vokal Indonesia lain pria rendah (Kisah Sedih Kontemporer mayoritas F#3–B3, puncak D4–E4 dari analisis pitch rekaman aslinya, frasa verse bergerak F#3–G3–A3–B3 dan naik C#4/D4/E4 di ujung frasa, chorus Naif di wilayah yang sama), Thom Yorke rendah, Liam Gallagher tengah, Adele perempuan — tidak ada lagi melodi seoktaf terlalu tinggi yang terdengar seperti tukang es krim. Preset bunyi tiap lagu (model gitar, drive verse/chorus, EQ bass-mid-treble-presence, reverb, delay, chorus/tremolo, level bass/drum/pad/vokal, lebar stereo, dinamika verse ke chorus, dan master yang dinormalisasi antar lagu) aktif otomatis di mode chord maupun Hero; ganti model/drive manual kapan pun — pilihan manual menang sampai lagu diganti. Sebelas lagu andalan diperlakukan per lagu seperti rekamannya: register melodi/arpeggio di wilayah aslinya, timbre hangat sustain, pola ritme khas tiap lagu (verse palm mute Bertaruh Pada Api dan Menghapus Jejakmu, verse sparse Selepas Hujan, genjreng D-D-U-U-D-U Disarankan di Bandung), dan band-nya menyesuaikan — balada/folk drum pelan, intro Wonderwall gitar saja tanpa drum, No Surprises arpeggio eighth-note bentuk D capo 3 bunyi F (tanpa capo fret 5–6, lead tinggi fret 14–17) dengan drum lullaby sangat pelan dan warna glockenspiel sangat tipis hanya di intro/interlude/outro; garis vokalnya dinyanyikan vokal sintesis pria rendah, Someone Like You piano lembut di register aslinya tanpa drum dengan vokal perempuan di atasnya. Musiknya <b>Band Senara</b> (drum, bass, gitar pengiring sintesis mengikuti karakter tiap lagu) atau <b>File laguku</b> (file audio dari HP-mu, diputar lokal dan tersimpan hanya di perangkat ini sebagai <b>perpustakaan lagu</b> — kunjungan berikutnya tinggal pilih dari daftar tanpa upload ulang, tidak diunggah, tidak ikut ke perangkat lain, bisa dihapus per lagu; kalibrasi <b>offset + BPM tersimpan otomatis per file</b> lewat ketuk titik awal, Tap Tempo, gelombang + grid ketukan, dan klik metronom buat mengecek drift sampai akhir lagu, plus <b>offset global perangkat</b> buat delay Bluetooth dengan kalibrasi ketuk metronom; lagu bertanda terselaraskan offset-nya otomatis, jeda/ulang ikut mengendalikan file-nya) — keduanya jalan di kedua part. Ketuk jalur di HP atau tekan <b>D F G H J</b> (atau 1–5) di desktop tepat saat nada menyentuh garis pukul; <b>nada panjang berekor</b> (nada vokal/lead yang ditahan, chord let-ring/ring-out) ditekan lalu <b>ditahan jalurnya</b> sampai ekornya habis buat skor tick + bonus tahan penuh — melepas di tengah menurunkan penilaian tanpa langsung memutus combo, dan bisa disambung lagi sebentar sesudahnya. <b>Santai</b> nadanya jarang, jatuhnya pelan, dan ekornya paling toleran; <b>Ngebut</b> rapat dan cepat — di chart riset tab kerapatannya dari pola aslinya sendiri, bukan nada tambahan. Skor, combo, dan akurasi berjalan langsung, dan di akhir outro kamu dapat grade <b>S/A/B/C</b>.</p></div></div>
+      <div class="guide-item"><span class="guide-num" aria-hidden="true">9</span><div><h3>Senara Hero — part Melodi &amp; Ritme/Chord</h3><p>Di bagian <b>Senara Hero</b>, semua 54 lagu katalog bisa dimainkan sebagai game lima jalur lengkap dengan musiknya, dalam dua part. <b>Part Melodi</b>: nada yang jatuh mengikuti garis vokal/lead lagu — kontur dan ritme frasanya berubah per bagian (intro, verse, chorus, bridge, outro) — dan jalurnya dipetakan dari tinggi nada, rendah di kiri dan tinggi di kanan; pukulan yang kena membunyikan nada melodi itu di atas backing — dinyanyikan vokal sintesis aaah/ooh (formant, vibrato alami masuk belakangan, napas tipis) di register vokal asli lagunya sebagai bunyi bawaan, atau dimainkan lead gitar clean dipick bila Bunyi melodi kamu pindah ke Gitar; bisa diganti selagi main buat membandingkan. Vokal sintesis ini mengikuti melodi aslinya, bukan rekaman vokal artis — rekaman asli hanya lewat File laguku. Intro riff/lead tetap gitar, glockenspiel No Surprises tetap bell, Someone Like You tetap piano pengiring dengan vokal perempuan menyanyikan garis vokalnya. Sebelas lagu andalan (lima Dongker, Menghapus Jejakmu, Wonderwall, No Surprises, Creep, Let Down, Someone Like You) chart-nya diriset sampai level tab dan ditandai <b>Chart: riset tab</b> di atas arena: chord per bagian persis tab-nya, pola ritme khasnya (genjrengan sinkop Wonderwall, arpeggio Creep + hentakan senar mati sebelum chorus, genjrengan DD UUDU bentuk G–D–Em–C capo 2 Let Down dengan motif arpeggio 5 nada intro/outro yang berputar melawan 4/4, arpeggio eighth-note bentuk D capo 3 No Surprises dari cover GuitarZero2Hero, D-D-U-U-D-U Disarankan di Bandung, power-chord break Lautan, arpeggio piano A–C#m/G#–F#m–D Someone Like You), dan garis melodi per bagian dari tab/letter-notes/not angka publik — untuk Dongker, yang sumber nada vokal persisnya tidak ditemukan di publik, garis vokalnya disusun dari nada chord yang berjalan mengikuti frasa liriknya di register vokal pria rendah dan ditandai apa adanya — kecuali Kisah Sedih Kontemporer, yang register dan kontur frasanya dicek dari analisis pitch rekaman aslinya. Lagu lain ditandai <b>Melodi: pendekatan chord</b> (nada chord + tangga nada kunci). Semuanya bukan transkripsi persis rekaman. <b>Part Ritme/Chord</b> memainkan pola genjreng/petikan chord-nya. Register melodi sebelas lagu andalan diaudit ke vokal artisnya — Dongker dan vokal Indonesia lain pria rendah (Kisah Sedih Kontemporer mayoritas F#3–B3, puncak D4–E4 dari analisis pitch rekaman aslinya, frasa verse bergerak F#3–G3–A3–B3 dan naik C#4/D4/E4 di ujung frasa, chorus Naif di wilayah yang sama), Thom Yorke rendah, Liam Gallagher tengah, Adele perempuan — tidak ada lagi melodi seoktaf terlalu tinggi yang terdengar seperti tukang es krim. Preset bunyi tiap lagu (model gitar, drive verse/chorus, EQ bass-mid-treble-presence, reverb, delay, chorus/tremolo, level bass/drum/pad/vokal, lebar stereo, dinamika verse ke chorus, dan master yang dinormalisasi antar lagu) aktif otomatis di mode chord maupun Hero; ganti model/drive manual kapan pun — pilihan manual menang sampai lagu diganti. Sebelas lagu andalan diperlakukan per lagu seperti rekamannya: register melodi/arpeggio di wilayah aslinya, timbre hangat sustain, pola ritme khas tiap lagu (verse palm mute Bertaruh Pada Api dan Menghapus Jejakmu, verse sparse Selepas Hujan, genjreng D-D-U-U-D-U Disarankan di Bandung), dan band-nya menyesuaikan — balada/folk drum pelan, intro Wonderwall gitar saja tanpa drum, No Surprises arpeggio eighth-note bentuk D capo 3 bunyi F (tanpa capo fret 5–6, lead tinggi fret 14–17) dengan drum lullaby sangat pelan dan warna glockenspiel sangat tipis hanya di intro/interlude/outro; garis vokalnya dinyanyikan vokal sintesis pria rendah, Someone Like You piano lembut di register aslinya tanpa drum dengan vokal perempuan di atasnya. Musiknya <b>Band Senara</b> (drum, bass, gitar pengiring sintesis mengikuti karakter tiap lagu) atau <b>File laguku</b> (file audio dari HP-mu, diputar lokal dan tersimpan hanya di perangkat ini sebagai <b>perpustakaan lagu</b> — kunjungan berikutnya tinggal pilih dari daftar tanpa upload ulang, tidak diunggah, tidak ikut ke perangkat lain, bisa dihapus per lagu; kalibrasi <b>offset + BPM tersimpan otomatis per file</b> lewat ketuk titik awal, Tap Tempo, gelombang + grid ketukan, dan klik metronom buat mengecek drift sampai akhir lagu, plus <b>offset global perangkat</b> buat delay Bluetooth dengan kalibrasi ketuk metronom; lagu bertanda terselaraskan offset-nya otomatis, jeda/ulang ikut mengendalikan file-nya) — keduanya jalan di kedua part. Ketuk jalur di HP atau tekan <b>D F G H J</b> (atau 1–5) di desktop tepat saat nada menyentuh garis pukul; <b>nada panjang berekor</b> (nada vokal/lead yang ditahan, chord let-ring/ring-out) ditekan lalu <b>ditahan jalurnya</b> sampai ekornya habis buat skor tick + bonus tahan penuh — melepas di tengah menurunkan penilaian tanpa langsung memutus combo, dan bisa disambung lagi sebentar sesudahnya. <b>Santai</b> nadanya jarang, jatuhnya pelan, dan ekornya paling toleran; <b>Ngebut</b> rapat dan cepat — di chart riset tab kerapatannya dari pola aslinya sendiri, bukan nada tambahan. Skor, combo, dan akurasi berjalan langsung, dan di akhir outro kamu dapat grade <b>S/A/B/C/D</b> (di bawah 50% akurasi = D, belum lulus). Rekor terbaikmu per lagu, part, dan kesulitan tersimpan di browser ini dan grade terbaiknya tampil di daftar lagu; dari layar hasil kamu bisa menyalin tautan tantangan buat temanmu. Pemain baru dapat 4 nada latihan pertama tanpa penalti.</p></div></div>
       <div class="guide-item"><span class="guide-num" aria-hidden="true">10</span><div><h3>Audio &amp; volume</h3><p>Gunakan <b>earphone atau speaker</b> agar bunyi senar terasa penuh; speaker HP saja cenderung tipis. Bila bunyi pecah saat genjreng keras, turunkan slider <b>Volume</b> di panel Semua chord — speaker kecil mudah jebol pada nada bass.</p></div></div>
       <div class="guide-item"><span class="guide-num" aria-hidden="true">11</span><div><h3>Gitar 3D</h3><p>Panel gitar membuka dengan gitar 3D dan tiga pilihan model: <b>Akustik</b> (bodi kayu + soundhole), <b>Strat</b> (bodi solid double-cutaway, tiga single-coil, tremolo), dan <b>Tele</b> (single-cutaway, bridge plate, dua pickup) — tiap lagu membuka dengan preset bunyi rekaman aslinya (model, drive, tone, reverb/delay, mixing band) dan pilihan manualmu menang sampai lagu diganti; bunyinya ikut model: akustik renyah beresonansi bodi (serangan pick tegas, sustain meluruh hangat), Strat clean bright, Tele lebih tajam, plus toggle <b>Clean/Crunch</b> untuk drive ringan gitar listriknya (limiter tetap menjaga tidak clipping). Semua model sama interaktifnya: <b>seret</b> untuk memutar (sudutnya dibatasi supaya tidak terbalik membingungkan), <b>cubit atau scroll</b> untuk zoom, tombol <b>− / +</b> dan <b>Reset sudut</b> di atasnya, dan <b>ketuk senar</b> di modelnya untuk memetik senar itu. Label senar <b>E–A–D–G–B–e</b> dan nomor fret tetap terbaca selagi diputar. <b>Titik oranye</b> di fretboard adalah posisi jari bentuk chord yang sedang berjalan — senar kosong ditandai cincin emas, senar yang tidak dipetik tanda × merah, dan chord barre digambar sebagai palang — sedangkan <b>capo</b> terlihat menempel melintang di fretnya dan ikut berpindah saat kamu menggeser kontrol capo. Senar yang berbunyi, termasuk saat lagu dimainkan otomatis, <b>bergetar dan menyala emas</b> sesuai senarnya. Kalau HP-mu terasa berat, ganti ke <b>Senar 2D</b> — tampilan senar lama tetap ada dan semua fitur berjalan sama.</p></div></div>
     </div>
@@ -6467,7 +6561,7 @@ three/build/three.module.js:
       id:"selepas", artist:"Dongker",
       title:"Lagu Selepas Hujan",
       tab:"Ultimate Guitar · kunci asli E (capo 4)",
-      note:"Dari album <b>Melankolia Radikal</b>. Tab <b>Ultimate Guitar</b>-nya ditulis <b>C–F–Dm–Em–G</b> tanpa keterangan capo — kalau dimainkan apa adanya, bunyinya 4 nada di bawah rekaman (itu fals-nya kemarin). Di sini bentuk chord UG itu <b>dinaikkan 4 nada, setara capo fret 4</b>, jadi yang bunyi kunci aslinya: <b>E–A–F#m–G#m–B</b>. Urutan per bagiannya persis tab UG.",
+      note:"Dari album <b>Melankolia Radikal</b>. Tab <b>Ultimate Guitar</b>-nya ditulis <b>C–F–Dm–Em–G</b> tanpa keterangan capo — kalau dimainkan apa adanya, bunyinya 4 fret (4 setengah nada) di bawah rekaman (itu fals-nya kemarin). Di sini bentuk chord UG itu <b>dinaikkan 4 fret/setengah nada, setara capo fret 4</b>, jadi yang bunyi kunci aslinya: <b>E–A–F#m–G#m–B</b>. Urutan per bagiannya persis tab UG.",
       source:{label:"Ultimate Guitar — Lagu Selepas Hujan (chords, ver. 1)", url:"https://tabs.ultimate-guitar.com/tab/dongker/lagu-selepas-hujan-chords-6547472"},
       pattern:{bpm:115,
         desc:"Balada kalem selepas hujan. Verse-nya jarang-jarang \u2014 petik bass, petikan treble, genjreng ringan, banyak ruang napas \u2014 chorus-nya baru lebih penuh, tetap lembut.",
@@ -6857,7 +6951,7 @@ three/build/three.module.js:
        ["Verse 2","“semoga ada yang menerangi…”","Cmaj7 Bm7 Em D Cmaj7 Bm7 Em D"],
        ["Chorus akhir","“sehabis hujan di bulan Desember…”","Fmaj7 C Fmaj7 Em Fmaj7 Cmaj7 Fmaj7 Cmaj7"]]),
     mkSong("erk-sebelah-mata","Efek Rumah Kaca","Sebelah Mata","kunci asli C#m (bentuk Am +4)",
-      "Bentuk gampangnya <b>F–Em–D/A–Am</b>, versi originalnya naik 4 nada: <b>A–G#m–F#/C#–C#m</b>. Di sini yang bunyi versi originalnya.",
+      "Bentuk gampangnya <b>F–Em–D/A–Am</b>, versi originalnya naik 4 fret/setengah nada (capo fret 4): <b>A–G#m–F#/C#–C#m</b>. Di sini yang bunyi versi originalnya.",
       "Chord.Portal — Sebelah Mata (Efek Rumah Kaca)","https://chord.portal.id/chord-band-indie/efek-rumah-kaca-sebelah-mata",
       124,true,"Indie rock ±124 BPM (estimasi). Verse palm mute, chorus dibuka.",
       PAT.rock,PAT.popFull,
@@ -10209,7 +10303,7 @@ three/build/three.module.js:
     function bold(t){ var b=document.createElement("b"); b.textContent=t; return b; }
     if(capo){
       info.appendChild(document.createTextNode(
-        "Bentuk yang dipencet turun "+capo+" nada dari bunyinya. Chord sekarang: bentuk "));
+        "Bentuk yang dipencet "+capo+" fret ("+capo+" setengah nada) di bawah bunyinya. Chord sekarang: bentuk "));
       info.appendChild(bold(shapeName(currentChord)));
       info.appendChild(document.createTextNode(" → bunyi "));
       info.appendChild(bold(soundingName(currentChord)));
@@ -10496,7 +10590,13 @@ three/build/three.module.js:
     clickOn:false, clickNextBeat:null,
     tapTempoTimes:[], globalCal:null, saveMetaTimer:0,
     fileGraphReady:false,
-    lastProgress:-1, frameN:0, frameSlow:0, frameLast:0, prewarmToken:0
+    lastProgress:-1, frameN:0, frameSlow:0, frameLast:0, prewarmToken:0,
+    /* Poles demo: coba cepat 40 detik, nada latihan pemain baru,
+       tantangan dari tautan hash, arena layar penuh + Wake Lock +
+       penjaga tombol Back, rekor terbaik di localStorage. */
+    quickRun:false, practiceLeft:0, challenge:null, lastResult:null,
+    calPanelOpen:false, historyGuard:false, historySuppress:false,
+    wakeLock:null, touchSeen:false
   };
   var heroCanvas=$("heroCanvas"), heroCtx=heroCanvas.getContext("2d");
   var heroW=0, heroH=0;
@@ -12855,6 +12955,214 @@ three/build/three.module.js:
     if(s===60){ m++; s=0; }
     return m+":"+(s<10?"0":"")+s;
   }
+  /* Grade akhir: di bawah 50% akurasi = D / belum lulus, jadi
+     main tanpa menekan apa pun tidak pernah dapat C. */
+  function heroGradeFor(acc){
+    return acc>=95?"S":acc>=85?"A":acc>=70?"B":acc>=50?"C":"D";
+  }
+  /* Rekor terbaik per lagu+part+kesulitan di localStorage
+     perangkat ini. Coba cepat 40 detik rekornya terpisah
+     (akhiran |cepat) supaya tidak mencemari rekor lagu penuh. */
+  function heroRecords(){
+    try{
+      var raw=localStorage.getItem("senara-hero-records-v1");
+      var obj=raw?JSON.parse(raw):{};
+      return (obj && typeof obj==="object") ? obj : {};
+    }catch(e){ return {}; }
+  }
+  function heroRecordKey(song, part, diff, quick){
+    return song.id+"|"+part+"|"+diff+(quick?"|cepat":"");
+  }
+  function heroRecordFor(song, part, diff, quick){
+    return heroRecords()[heroRecordKey(song,part,diff,quick)]||null;
+  }
+  /* Grade terbaik tampil di daftar lagu, mengikuti part +
+     kesulitan yang sedang dipilih. */
+  function heroRefreshRecordLabels(){
+    var sel=$("heroSong");
+    if(!sel || !sel.options.length) return;
+    var recs=heroRecords();
+    Array.prototype.forEach.call(sel.options, function(opt){
+      var song=SONGS[parseInt(opt.value,10)||0];
+      if(!song) return;
+      var base=opt.dataset.title||song.title;
+      var rec=recs[heroRecordKey(song,hero.part,hero.diff,false)];
+      opt.textContent=base+(rec ? " — terbaik "+rec.grade : "");
+    });
+    var line=$("heroRecordLine");
+    if(line){
+      var song=SONGS[hero.songIdx];
+      var rec=heroRecordFor(song,hero.part,hero.diff,false);
+      line.innerHTML="";
+      if(rec){
+        var b=document.createElement("b");
+        b.textContent="Rekor terbaikmu: grade "+rec.grade+" · skor "+
+          Number(rec.score).toLocaleString("id-ID");
+        line.appendChild(b);
+        line.appendChild(document.createTextNode(
+          " ("+(hero.part==="melodi"?"Melodi":"Ritme/Chord")+" · "+
+          HERO_DIFF[hero.diff].label+"). Kalahkan rekor itu."));
+        var qrec=heroRecordFor(song,hero.part,hero.diff,true);
+        if(qrec) line.appendChild(document.createTextNode(
+          " Coba 40 detik terbaik: grade "+qrec.grade+" · skor "+
+          Number(qrec.score).toLocaleString("id-ID")+"."));
+      } else {
+        line.textContent="Belum ada rekor buat lagu ini di part "+
+          (hero.part==="melodi"?"Melodi":"Ritme/Chord")+" · "+
+          HERO_DIFF[hero.diff].label+
+          " — selesaikan lagunya buat pasang rekor pertamamu.";
+        var qrec2=heroRecordFor(song,hero.part,hero.diff,true);
+        if(qrec2) line.textContent+=" Coba 40 detik terbaik: grade "+
+          qrec2.grade+" · skor "+
+          Number(qrec2.score).toLocaleString("id-ID")+".";
+      }
+    }
+    heroChallengeUi();
+  }
+  function heroChallengeUi(){
+    var el=$("heroChallenge");
+    if(!el) return;
+    var ch=hero.challenge;
+    if(!ch){ el.hidden=true; return; }
+    var song=null;
+    SONGS.forEach(function(sg){ if(sg.id===ch.songId) song=sg; });
+    if(!song){ el.hidden=true; return; }
+    el.hidden=false;
+    el.innerHTML="";
+    var b=document.createElement("b");
+    b.textContent="Tantangan: kalahkan skor "+
+      Number(ch.score).toLocaleString("id-ID");
+    el.appendChild(b);
+    el.appendChild(document.createTextNode(" di "+song.artist+" — "+
+      song.title+". Tekan Mulai main; hasilmu dibandingkan di akhir lagu."));
+  }
+  /* Potong chart ke satu bagian (chorus buat coba cepat):
+     isi nada/backing/band persis chart aslinya, hanya digeser
+     waktunya ke nol. Chart, preset, dan bunyi tidak berubah. */
+  function heroSliceChart(chart, start, end){
+    function slice(arr){
+      return arr.filter(function(ev){ return ev.t>=start-0.001 && ev.t<end-0.001; })
+        .map(function(ev){
+          var copy={}; for(var k in ev) copy[k]=ev[k];
+          copy.t=ev.t-start;
+          if(copy.dur && copy.t+copy.dur>end-start)
+            copy.dur=Math.max(0.05,end-start-copy.t);
+          return copy;
+        });
+    }
+    return {notes:slice(chart.notes), backing:slice(chart.backing),
+      band:slice(chart.band), bars:slice(chart.bars),
+      duration:end-start, bpm:chart.bpm, part:chart.part};
+  }
+  function heroQuickChart(song, chart){
+    var start=null, end=null;
+    for(var i=0;i<chart.bars.length;i++){
+      var kind=heroSectionKind(chart.bars[i].section);
+      if(start===null && kind==="chorus") start=chart.bars[i].t;
+      else if(start!==null && kind!=="chorus"){ end=chart.bars[i].t; break; }
+    }
+    if(start===null) return chart;
+    if(end===null) end=chart.duration;
+    return heroSliceChart(chart,start,end);
+  }
+  function heroSetChoice(attr, value){
+    if(attr==="part") hero.part=value;
+    else if(attr==="diff") hero.diff=value;
+    else if(attr==="mode") hero.mode=value;
+    Array.prototype.forEach.call(
+      document.querySelectorAll(".hero-diff button[data-"+attr+"]"),
+      function(b){
+        b.setAttribute("aria-pressed",
+          b.getAttribute("data-"+attr)===value ? "true" : "false");
+      });
+  }
+  /* Satu ketukan dari layar awal: chorus Menghapus Jejakmu,
+     Santai, part Melodi, band Senara — langsung main. */
+  function heroQuickStart(){
+    if(hero.state==="playing") return;
+    var idx=0;
+    SONGS.forEach(function(sg,i){
+      if(sg.id==="noah-menghapus-jejakmu") idx=i;
+    });
+    setView("hero");
+    selectSong(idx,false,false);
+    heroSetChoice("part","melodi");
+    heroSetChoice("diff","santai");
+    heroSetChoice("mode","band");
+    $("heroFilePanel").hidden=true;
+    heroStopPreview();
+    heroRefreshInfo();
+    heroStart(true);
+  }
+  /* Arena layar penuh saat main: fullscreen API bila diizinkan,
+     kelas CSS fixed sebagai fallback (iPhone/iframe). Wake Lock
+     supaya layar tidak tidur di tengah lagu, bila didukung. */
+  function heroWakeLockOn(){
+    if(!navigator.wakeLock || !navigator.wakeLock.request) return;
+    try{
+      navigator.wakeLock.request("screen").then(function(w){
+        hero.wakeLock=w;
+      }).catch(function(){});
+    }catch(e){}
+  }
+  function heroWakeLockOff(){
+    if(hero.wakeLock){
+      try{ hero.wakeLock.release(); }catch(e){}
+      hero.wakeLock=null;
+    }
+  }
+  function heroEnterStage(){
+    document.body.classList.add("hero-playing");
+    $("heroFsPause").hidden=hero.paused;
+    var stage=$("heroStage");
+    try{
+      if(!document.fullscreenElement && stage.requestFullscreen){
+        var pr=null;
+        try{ pr=stage.requestFullscreen({navigationUI:"hide"}); }
+        catch(e){ pr=stage.requestFullscreen(); }
+        if(pr && pr.catch) pr.catch(function(){});
+      } else if(!document.fullscreenElement &&
+                stage.webkitRequestFullscreen){
+        stage.webkitRequestFullscreen();
+      }
+    }catch(e){}
+    heroWakeLockOn();
+    heroResize();
+    requestAnimationFrame(heroResize);
+  }
+  function heroExitStage(){
+    document.body.classList.remove("hero-playing");
+    $("heroFsPause").hidden=true;
+    try{
+      if(document.fullscreenElement && document.exitFullscreen){
+        var pr=document.exitFullscreen();
+        if(pr && pr.catch) pr.catch(function(){});
+      } else if(document.webkitFullscreenElement &&
+                document.webkitExitFullscreen){
+        document.webkitExitFullscreen();
+      }
+    }catch(e){}
+    heroWakeLockOff();
+    requestAnimationFrame(heroResize);
+  }
+  /* Penjaga tombol Back Android: satu entri riwayat ditanam
+     saat main mulai. Back pertama = jeda (entri baru ditanam),
+     Back kedua = berhenti ke pilihan lagu. Tidak keluar situs. */
+  function heroHistoryPush(){
+    try{
+      if("scrollRestoration" in history)
+        history.scrollRestoration="manual";
+      history.pushState({senaraHero:"playing"},"");
+      hero.historyGuard=true;
+    }catch(e){}
+  }
+  function heroHistoryCleanup(){
+    if(!hero.historyGuard) return;
+    hero.historyGuard=false;
+    hero.historySuppress=true;
+    try{ history.back(); }
+    catch(e){ hero.historySuppress=false; }
+  }
   function heroRefreshInfo(){
     var song=SONGS[hero.songIdx];
     var chart=heroBuildChart(song, hero.diff, hero.part);
@@ -12952,7 +13260,19 @@ three/build/three.module.js:
     if(perfLite) tail+="Mode hemat aktif di perangkat ini: "+
       "reverb, efek visual, dan lapisan sintesis diringankan "+
       "supaya Hero stabil; chart dan bunyi intinya tetap sama. ";
-    info.appendChild(document.createTextNode(tail));
+    /* Di atas arena cukup satu baris: BPM · durasi · label
+       melodi (riset/pendekatan, tetap jujur). Sumber dan
+       metodologi lengkapnya di tombol ⓘ Detail lagu. */
+    var label=hero.part==="melodi" ? heroMelodyLabel(song)
+      : "Ritme/Chord: pola genjreng/petikan";
+    info.appendChild(document.createTextNode(
+      " · "+(song.pattern.estimate?"±":"")+heroCatalogBpm(song)+
+      " BPM · "+(song.sync?"":"±")+heroFmtDur(chart.duration)+
+      " · "+label));
+    var detail=$("heroInfoDetail");
+    if(detail) detail.textContent=
+      song.artist+" — "+song.title+tail;
+    heroRefreshRecordLabels();
     if(hero.state!=="playing")
       $("heroStart").disabled = hero.mode==="file" && !hero.fileBuffer;
   }
@@ -13211,10 +13531,17 @@ three/build/three.module.js:
       ctx.beginPath(); ctx.arc(rp.x,g.hitY,rr*0.45,0,Math.PI*2);
       ctx.fillStyle=hot ? "rgba(255,250,238,.95)" : "rgba(245,234,211,.25)";
       ctx.fill();
-      ctx.fillStyle="rgba(245,234,211,.75)";
-      ctx.font="600 "+Math.max(12,heroW*0.032)+"px 'IBM Plex Mono',monospace";
-      ctx.textAlign="center";
-      ctx.fillText(HERO_LANE_KEYS[lane], rp.x, Math.min(heroH-12, g.hitY+rr+24));
+      /* Label tombol D F G H J hanya buat desktop; di layar
+         sentuh jari mengetuk jalurnya langsung. */
+      var coarse=hero.touchSeen ||
+        (window.matchMedia &&
+         window.matchMedia("(pointer: coarse)").matches);
+      if(!coarse){
+        ctx.fillStyle="rgba(245,234,211,.75)";
+        ctx.font="600 "+Math.max(12,heroW*0.032)+"px 'IBM Plex Mono',monospace";
+        ctx.textAlign="center";
+        ctx.fillText(HERO_LANE_KEYS[lane], rp.x, Math.min(heroH-12, g.hitY+rr+24));
+      }
     }
 
     /* Percikan saat nada kena */
@@ -15263,6 +15590,7 @@ three/build/three.module.js:
       }
       return; /* pukul kosong: cuma kilat, tanpa hukuman */
     }
+    if(hero.practiceLeft>0) hero.practiceLeft--;
     hero.judged++;
     hero.combo++;
     if(hero.combo>hero.maxCombo) hero.maxCombo=hero.combo;
@@ -15516,11 +15844,18 @@ three/build/three.module.js:
       var n=hero.notes[hero.missIdx++];
       if(n.state==="pending"){
         n.state="miss";
-        hero.judged++; hero.counts.miss++; hero.combo=0;
-        hero.flashes[n.lane]=actx.currentTime;
-        heroMissSound(n);
-        heroJudge("Meleset","miss");
-        heroRefreshHud();
+        if(hero.practiceLeft>0){
+          /* Nada latihan pemain baru: meleset tidak dihitung,
+             combo tidak putus, tidak ada penalti. */
+          hero.practiceLeft--;
+          heroJudge("Latihan — nggak dihitung","good");
+        } else {
+          hero.judged++; hero.counts.miss++; hero.combo=0;
+          hero.flashes[n.lane]=actx.currentTime;
+          heroMissSound(n);
+          heroJudge("Meleset","miss");
+          heroRefreshHud();
+        }
       }
     }
     /* Label bagian + chord yang sedang jalan */
@@ -15575,14 +15910,14 @@ three/build/three.module.js:
     heroFileUiRefresh();
   }
 
-  function heroStart(){
+  function heroStart(quick){
     ensureAudio(); if(!actx) return;
     if(actx.resume) actx.resume();
     if(hero.mode==="file" && !hero.fileBuffer){
       if(hero.fileId){
         elLive.textContent="Memuat file terpilih dari perpustakaan…";
         heroEnsureDecoded().then(function(ok){
-          if(ok && hero.state!=="playing") heroStart();
+          if(ok && hero.state!=="playing") heroStart(quick);
         });
       } else {
         elLive.textContent="Pilih file dari perpustakaan, atau tambah file lagu dari perangkatmu dulu.";
@@ -15604,7 +15939,10 @@ three/build/three.module.js:
     if(SONGS[songIdx]!==song) applyPreset(song);
     presetSectionKind="verse";
     applyPresetAudio(false);
+    var wasPlaying=hero.state==="playing";
+    hero.quickRun=!!quick;
     var chart=heroBuildChart(song, hero.diff, hero.part);
+    if(hero.quickRun) chart=heroQuickChart(song,chart);
     hero.notes=chart.notes; hero.backing=chart.backing; hero.band=chart.band;
     hero.bars=chart.bars; hero.duration=chart.duration; hero.bpm=chart.bpm;
     hero.score=0; hero.combo=0; hero.maxCombo=0; hero.judged=0;
@@ -15615,6 +15953,14 @@ three/build/three.module.js:
     hero.lastProgress=-1; hero.frameN=0; hero.frameSlow=0;
     hero.frameLast=0;
     heroResetLanes(); hero.lastSongTime=-99;
+    /* Pemain baru (belum pernah main): 4 nada pertama latihan,
+       melesetnya tidak dihitung. */
+    var firstPlay=false;
+    try{
+      firstPlay=localStorage.getItem("senara-hero-played-v1")!=="1";
+      if(firstPlay) localStorage.setItem("senara-hero-played-v1","1");
+    }catch(e){ firstPlay=true; }
+    hero.practiceLeft=firstPlay ? 4 : 0;
     hero.state="playing";
     $("heroResults").hidden=true;
     $("heroPauseOverlay").hidden=true;
@@ -15627,9 +15973,13 @@ three/build/three.module.js:
     $("heroNow").appendChild(bEl);
     var span=document.createElement("span");
     span.textContent=" · part "+(hero.part==="melodi"?"Melodi":"Ritme/Chord")+
+      (hero.quickRun ? " · coba 40 detik (chorus)" : "")+
       (hero.mode==="file"
         ? ", file lagumu, siap-siap…"
-        : ", band Senara, siap-siap, intro mulai…");
+        : ", band Senara, siap-siap, mulai…")+
+      (hero.practiceLeft
+        ? " 4 nada pertama latihan — meleset nggak dihitung."
+        : "");
     $("heroNow").appendChild(span);
     heroSetPlayingUI(true);
     var approach=HERO_DIFF[hero.diff].approach;
@@ -15655,10 +16005,10 @@ three/build/three.module.js:
       ", part "+(hero.part==="melodi"?"Melodi":"Ritme/Chord")+
       ", tingkat "+HERO_DIFF[hero.diff].label+", "+hero.notes.length+" nada"+
       (hero.mode==="file" ? ", musik dari file lagumu." : ", musik band Senara.");
-    var stage=$("heroStage");
-    if(stage.scrollIntoView)
-      stage.scrollIntoView({behavior:perfLite?"auto":"smooth",
-        block:"center"});
+    /* Arena menutup layar + penjaga Back, sekali per permainan
+       (ulang dari jeda tidak menanam entri riwayat baru). */
+    heroEnterStage();
+    if(!wasPlaying) heroHistoryPush();
     heroPrewarmBuffers();
     cancelAnimationFrame(hero.raf);
     heroLoop();
@@ -15685,6 +16035,7 @@ three/build/three.module.js:
     } else if(actx.suspend) actx.suspend();
     $("heroPauseOverlay").hidden=false;
     $("heroPauseBtn").textContent="▶ Lanjut";
+    $("heroFsPause").hidden=true;
   }
   function heroResume(){
     if(hero.state!=="playing" || !hero.paused) return;
@@ -15705,6 +16056,8 @@ three/build/three.module.js:
     hero.pausedBufferPos=null;
     $("heroPauseOverlay").hidden=true;
     $("heroPauseBtn").textContent="❚❚ Jeda";
+    $("heroFsPause").hidden=false;
+    heroWakeLockOn();
     /* Ekor yang sedang ditahan tidak dihukum karena jeda:
        masa tenggang menyambungnya mulai lagi dari sekarang. */
     hero.lastSongTime=heroSongTime();
@@ -15726,6 +16079,8 @@ three/build/three.module.js:
   function heroStop(){
     if(hero.state!=="playing") return;
     hero.state="idle"; hero.paused=false;
+    heroExitStage();
+    heroHistoryCleanup();
     hero.prewarmToken++;
     presetSectionKind="verse";
     if(actx) applyAmp(false);
@@ -15750,6 +16105,8 @@ three/build/three.module.js:
   }
   function heroFinish(){
     hero.state="done";
+    heroExitStage();
+    heroHistoryCleanup();
     hero.prewarmToken++;
     presetSectionKind="verse";
     if(actx) applyAmp(false);
@@ -15765,12 +16122,14 @@ three/build/three.module.js:
     heroSetPlayingUI(false);
     heroRefreshInfo();
     var acc=heroAccuracy();
-    var grade=acc>=95?"S":acc>=85?"A":acc>=70?"B":"C";
+    var grade=heroGradeFor(acc);
     var song=SONGS[hero.songIdx];
     $("heroResultSong").textContent=song.artist+" — "+song.title+
       " · part "+(hero.part==="melodi"?"Melodi":"Ritme/Chord")+
-      " · "+HERO_DIFF[hero.diff].label;
+      " · "+HERO_DIFF[hero.diff].label+
+      (hero.quickRun ? " · coba 40 detik" : "");
     $("heroGrade").textContent=grade;
+    $("heroGradeSub").hidden=grade!=="D";
     $("heroFinalScore").textContent=hero.score.toLocaleString("id-ID");
     $("heroFinalAcc").textContent=(Math.round(acc*10)/10).toString().replace(".",",")+"%";
     $("heroFinalCombo").textContent=hero.maxCombo;
@@ -15781,7 +16140,54 @@ three/build/three.module.js:
       grade==="S" ? "Nyaris tanpa cela. Rekaman aslinya pun bakal iri." :
       grade==="A" ? "Rapat banget. Sedikit lagi sempurna." :
       grade==="B" ? "Udah enak didengar. Naikkan combo-nya, grade ikut naik." :
-      "Outro-nya tetap kamu selesaikan. Coba lagi, atau turunkan ke Santai dulu.";
+      grade==="C" ? "Selesai. Ketuk lebih pas di garis pukul, grade ikut naik." :
+      "Belum lulus — akurasi di bawah 50%. Coba lagi di Santai, ketuk pas nada menyentuh garis pukul.";
+    /* Rekor terbaik: simpan bila skor terpecahkan. */
+    var recKey=heroRecordKey(song,hero.part,hero.diff,hero.quickRun);
+    var recs=heroRecords(), prevRec=recs[recKey]||null;
+    var recordEl=$("heroRecordResult");
+    if(hero.score>0 && (!prevRec || hero.score>prevRec.score)){
+      recs[recKey]={score:hero.score, acc:Math.round(acc*10)/10,
+        grade:grade, combo:hero.maxCombo, at:Date.now()};
+      try{
+        localStorage.setItem("senara-hero-records-v1",
+          JSON.stringify(recs));
+      }catch(e){}
+      recordEl.textContent=prevRec
+        ? "Rekor baru +"+(hero.score-prevRec.score).toLocaleString("id-ID")+
+          " dari rekor sebelumnya ("+
+          Number(prevRec.score).toLocaleString("id-ID")+")."
+        : "Rekor pertamamu di lagu ini terpasang. Kalahkan di permainan berikutnya.";
+    } else if(hero.score<=0 && !prevRec) {
+      recordEl.textContent="Belum ada skor — ketuk jalurnya pas nada "+
+        "kena garis pukul buat pasang rekor pertamamu.";
+    } else {
+      recordEl.textContent="Rekor terbaikmu tetap "+
+        Number(prevRec.score).toLocaleString("id-ID")+" (grade "+
+        prevRec.grade+"). Kurang "+
+        (prevRec.score-hero.score).toLocaleString("id-ID")+" lagi.";
+    }
+    recordEl.hidden=false;
+    /* Tantangan dari tautan: bandingkan skor akhir lagu penuh. */
+    var chEl=$("heroChallengeResult");
+    if(hero.challenge && hero.challenge.songId===song.id &&
+       !hero.quickRun){
+      var target=hero.challenge.score;
+      chEl.textContent=hero.score>target
+        ? "Tantangan terkalahkan! Penantang "+
+          Number(target).toLocaleString("id-ID")+", kamu "+
+          hero.score.toLocaleString("id-ID")+" (+"+
+          (hero.score-target).toLocaleString("id-ID")+")."
+        : "Tantangan belum kalah: penantang "+
+          Number(target).toLocaleString("id-ID")+", kamu "+
+          hero.score.toLocaleString("id-ID")+", kurang "+
+          (target-hero.score+1).toLocaleString("id-ID")+". Main lagi?";
+      chEl.hidden=false;
+    } else chEl.hidden=true;
+    hero.lastResult={songId:song.id, score:hero.score};
+    $("heroCopyChallenge").textContent="Salin tautan tantangan";
+    $("heroChallengeUrl").hidden=true;
+    heroRefreshRecordLabels();
     $("heroResults").hidden=false;
     $("heroNow").innerHTML="";
     var bEl=document.createElement("b");
@@ -15794,6 +16200,13 @@ three/build/three.module.js:
     elLive.textContent="Senara Hero selesai. Grade "+grade+", skor "+
       hero.score+", akurasi "+Math.round(acc)+" persen.";
     heroDraw(hero.duration+1);
+    /* Arena baru keluar dari layar penuh: bawa layar hasil ke
+       tengah pandangan, jangan tinggalkan pemain di kontrol. */
+    var stageEl=$("heroStage");
+    if(stageEl.scrollIntoView)
+      setTimeout(function(){
+        stageEl.scrollIntoView({behavior:"auto",block:"center"});
+      },90);
   }
 
   function initHero(){
@@ -15805,6 +16218,7 @@ three/build/three.module.js:
         if(song.artist!==artist) return;
         var opt=document.createElement("option");
         opt.value=i; opt.textContent=song.title;
+        opt.dataset.title=song.title;
         group.appendChild(opt);
       });
       sel.appendChild(group);
@@ -15880,6 +16294,8 @@ three/build/three.module.js:
                 b2.dataset.mode===hero.mode ? "true" : "false");
             });
           $("heroFilePanel").hidden=hero.mode!=="file";
+          $("heroCalPanel").hidden=
+            !(hero.mode==="file" || hero.calPanelOpen);
           if(hero.mode!=="file") heroStopPreview();
           else {
             heroLoadLibrary();
@@ -16051,16 +16467,79 @@ three/build/three.module.js:
     });
     $("heroGlobalCalStart").addEventListener("click", heroGlobalCalStart);
     $("heroGlobalCalTap").addEventListener("click", heroGlobalCalTap);
-    $("heroStart").addEventListener("click", heroStart);
-    $("heroAgain").addEventListener("click", heroStart);
+    $("heroStart").addEventListener("click", function(){ heroStart(false); });
+    $("heroAgain").addEventListener("click", function(){
+      heroStart(hero.quickRun);
+    });
     $("heroRestartBtn").addEventListener("click", function(){
       if(actx && actx.resume) actx.resume();
-      heroStart();
+      heroStart(hero.quickRun);
     });
     $("heroRestart2").addEventListener("click", function(){
       if(actx && actx.resume) actx.resume();
-      heroStart();
+      heroStart(hero.quickRun);
     });
+    /* Coba cepat dari layar awal + jeda arena layar penuh. */
+    var quickBtn=$("quickTry");
+    if(quickBtn) quickBtn.addEventListener("click", heroQuickStart);
+    $("heroFsPause").addEventListener("click", function(){
+      if(hero.paused) heroResume(); else heroPause();
+    });
+    /* Detail lagu (sumber/metodologi) di balik tombol ⓘ. */
+    $("heroInfoBtn").addEventListener("click", function(){
+      var d=$("heroInfoDetail");
+      d.hidden=!d.hidden;
+      this.setAttribute("aria-expanded", d.hidden?"false":"true");
+    });
+    /* Kalibrasi delay mode Band: tautan membuka panel kalibrasi
+       ketuk global yang sama dengan mode File laguku. */
+    $("heroCalLink").addEventListener("click", function(){
+      hero.calPanelOpen=true;
+      $("heroCalPanel").hidden=false;
+      $("heroCalPanel").scrollIntoView({behavior:"smooth",block:"center"});
+      if(!hero.globalCal) heroGlobalCalStart();
+    });
+    /* Salin tautan tantangan: hash #main=<id>&skor=<n> di alamat
+       publik Senara, tanpa server. */
+    $("heroCopyChallenge").addEventListener("click", function(){
+      var r=hero.lastResult;
+      if(!r) return;
+      var url="https://diqzhk.github.io/senara/#main="+r.songId+
+        "&skor="+r.score;
+      var btn=this;
+      function done(){
+        btn.textContent="Tautan tantangan tersalin";
+        elLive.textContent="Tautan tantangan tersalin: "+url;
+      }
+      function fallback(){
+        var u=$("heroChallengeUrl");
+        u.textContent=url; u.hidden=false;
+        btn.textContent="Salin tautan di bawah ini";
+      }
+      if(navigator.clipboard && navigator.clipboard.writeText){
+        navigator.clipboard.writeText(url).then(done).catch(fallback);
+      } else fallback();
+    });
+    /* Tombol Back: pertama jeda, kedua ke pilihan lagu. */
+    window.addEventListener("popstate", function(){
+      if(hero.historySuppress){
+        hero.historySuppress=false; hero.historyGuard=false; return;
+      }
+      if(hero.state!=="playing"){ hero.historyGuard=false; return; }
+      if(!hero.paused){
+        heroPause();
+        try{
+          history.pushState({senaraHero:"paused"},"");
+          hero.historyGuard=true;
+        }catch(e){ hero.historyGuard=false; }
+        elLive.textContent="Jeda. Tekan Back sekali lagi buat "+
+          "kembali ke pilihan lagu, atau Lanjut buat main terus.";
+      } else {
+        hero.historyGuard=false;
+        heroStop();
+      }
+    });
+    document.addEventListener("fullscreenchange", heroResize);
     $("heroPauseBtn").addEventListener("click", function(){
       if(hero.paused) heroResume(); else heroPause();
     });
@@ -16087,6 +16566,7 @@ three/build/three.module.js:
     }
     heroCanvas.addEventListener("pointerdown", function(e){
       e.preventDefault();
+      if(e.pointerType==="touch") hero.touchSeen=true;
       var lane=heroPointerLane(e);
       hero.pointerLanes[e.pointerId]=lane;
       if(heroCanvas.setPointerCapture){
@@ -16158,6 +16638,7 @@ three/build/three.module.js:
 
     document.addEventListener("visibilitychange", function(){
       if(document.hidden) heroPause();
+      else if(hero.state==="playing" && !hero.paused) heroWakeLockOn();
     });
     if(window.ResizeObserver){
       new ResizeObserver(heroResize).observe($("heroStage"));
@@ -17377,6 +17858,30 @@ three/build/three.module.js:
     var awalSong=$("awalSong");
     if(awalSong) awalSong.textContent=
       SONGS[songIdx].artist+" — "+SONGS[songIdx].title;
+    /* Tautan tantangan: #main=<id lagu>&skor=<n> membuka Hero
+       lagu itu dan menampilkan skor penantang buat dikalahkan. */
+    function parseChallengeHash(){
+      var m=/^#main=([a-z0-9-]+)&skor=(\d+)$/.exec(location.hash||"");
+      if(!m) return false;
+      var idx=-1;
+      SONGS.forEach(function(sg,i){ if(sg.id===m[1]) idx=i; });
+      if(idx<0) return false;
+      hero.challenge={songId:m[1], score:parseInt(m[2],10)||0};
+      setView("hero");
+      selectSong(idx,false,false);
+      /* setView menulis ulang hash; kembalikan hash tantangan. */
+      try{
+        history.replaceState(null,"",
+          "#main="+m[1]+"&skor="+hero.challenge.score);
+      }catch(e){}
+      heroRefreshInfo();
+      elLive.textContent="Tantangan Senara Hero: kalahkan skor "+
+        hero.challenge.score+" di "+SONGS[idx].artist+" — "+
+        SONGS[idx].title+". Tekan Mulai main.";
+      return true;
+    }
+    window.addEventListener("hashchange", parseChallengeHash);
+    if(parseChallengeHash()) return;
     /* Tautan lama tetap jalan: #senara-hero langsung ke game, dst. */
     var hash=(location.hash||"").replace("#","");
     if(hash==="senara-hero") setView("hero");
