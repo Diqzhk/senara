@@ -1036,7 +1036,7 @@
           <li><b>Lirik lengkap tidak dimuat.</b> Yang tampil hanya penggalan pendek penanda bagian; lirik utuh kamu tempel sendiri dan tersimpan hanya di browser ini.</li>
           <li><b>Vokal di Hero adalah vokal sintesis</b> yang mengikuti garis melodi asli — bukan rekaman suara artisnya. Rekaman asli hanya terdengar lewat mode file lagumu.</li>
           <li><b>Sebagian pola adalah pendekatan.</b> Pola dan chart yang diriset dari tab ditandai sebagai hasil riset; sisanya meniru karakter rekaman dan diberi label pendekatan, bukan transkripsi persis.</li>
-          <li><b>Bunyi gitar disintesis di perangkatmu</b> — preset tiap lagu mengikuti karakter rekamannya, tetapi tetap bukan rekaman studio aslinya.</li>
+          <li><b>Bunyi gitar disintesis di perangkatmu</b> — preset tiap lagu mengikuti karakter rekamannya, tetapi tetap bukan rekaman studio aslinya. Supaya tidak terasa seperti mesin, timing dan dinamika band-nya dihumanisasi: swing mengikuti lagu, pukulan drum/bass/gitar tidak serempak persis, ada ghost note, gesekan senar, dan napas ruangan kecil.</li>
         </ul>
       </div>
     </div>
@@ -7555,49 +7555,49 @@ three/build/three.module.js:
     bright:1,body:1,rev:0.085,revSize:1.7,delay:0,chorus:0,trem:0,tremHz:5,
     lofi:0,master:1,gtr:1,bass:1,bassTone:720,drum:1,drumSize:1,snareHz:1900,
     hatHz:7600,pad:1,padTone:1300,vocal:1,lead:1,width:1,pan:0,
-    dynV:0.94,dynC:1.05,glue:0.45,label:""};
+    dynV:0.94,dynC:1.05,glue:0.45,swing:0.05,label:""};
   var PRESET_ARTIST={
     "Dongker":{model:"strat",drive:0.38,eq:[1,-1,2],pres:2,bright:1.12,
       rev:0.07,revSize:1.4,master:0.98,bass:1.05,bassTone:800,drum:1.05,
-      pad:0.5,vocal:1.05,width:1.15,dynV:0.92,dynC:1.08,glue:0.4,gtr:1.05},
+      pad:0.5,vocal:1.05,width:1.15,dynV:0.92,dynC:1.08,glue:0.4,gtr:1.05,swing:0.04},
     "Noah":{model:"strat",drive:0.3,eq:[1.5,0.5,1],pres:1,bright:1,
       rev:0.13,revSize:2.6,master:0.96,bass:1,drum:1,drumSize:1.15,
-      pad:1.2,padTone:1600,vocal:1.1,width:1.2,dynV:0.88,dynC:1.1,glue:0.75},
+      pad:1.2,padTone:1600,vocal:1.1,width:1.2,dynV:0.88,dynC:1.1,glue:0.75,swing:0.03},
     "Dewa 19":{model:"strat",drive:0.35,eq:[1,1,1],pres:0.5,bright:0.98,
       rev:0.15,revSize:3,master:0.96,bass:1.05,drum:1.05,drumSize:1.2,
-      pad:1.4,padTone:1500,vocal:1.1,width:1.25,dynV:0.87,dynC:1.12,glue:0.8},
+      pad:1.4,padTone:1500,vocal:1.1,width:1.25,dynV:0.87,dynC:1.12,glue:0.8,swing:0.04},
     "Bernadya":{model:"akustik",eq:[0.5,0,1.5],pres:1.5,bright:1.08,body:1.25,
       rev:0.045,revSize:0.9,master:1.04,bass:0.7,drum:0.55,drumSize:0.8,
-      pad:0.35,vocal:1.25,width:0.8,dynV:0.95,dynC:1.03,glue:0.3,gtr:1.1},
+      pad:0.35,vocal:1.25,width:0.8,dynV:0.95,dynC:1.03,glue:0.3,gtr:1.1,swing:0.1},
     "Hindia":{model:"strat",drive:0.5,eq:[2,0.5,-0.5],pres:0,bright:0.88,
       rev:0.08,revSize:1.6,master:0.97,bass:1.15,bassTone:650,drum:1.1,
-      drumSize:1.1,pad:0.6,vocal:1,width:1.1,dynV:0.9,dynC:1.1,glue:0.55},
+      drumSize:1.1,pad:0.6,vocal:1,width:1.1,dynV:0.9,dynC:1.1,glue:0.55,swing:0.035},
     ".Feast":{model:"strat",drive:0.65,eq:[2,1.5,-1],pres:0,bright:0.85,
       rev:0.06,revSize:1.3,master:0.95,bass:1.2,bassTone:620,drum:1.15,
-      drumSize:1.15,pad:0.4,vocal:1,width:1.15,dynV:0.88,dynC:1.12,glue:0.6},
+      drumSize:1.15,pad:0.4,vocal:1,width:1.15,dynV:0.88,dynC:1.12,glue:0.6,swing:0.025},
     "Jason Ranti":{model:"akustik",eq:[0,0.5,0.5],pres:0.5,bright:1.02,body:1.15,
       rev:0.035,revSize:0.8,master:1.03,bass:0.65,drum:0.45,drumSize:0.75,
-      pad:0.2,vocal:1.2,width:0.75,dynV:0.96,dynC:1.02,glue:0.2,gtr:1.08},
+      pad:0.2,vocal:1.2,width:0.75,dynV:0.96,dynC:1.02,glue:0.2,gtr:1.08,swing:0.11},
     "Banda Neira":{model:"akustik",eq:[0.5,0,0.5],pres:0.5,bright:1,body:1.2,
       rev:0.06,revSize:1.4,master:1.02,bass:0.75,drum:0.55,drumSize:0.85,
-      pad:0.5,vocal:1.18,width:0.9,dynV:0.93,dynC:1.05,glue:0.3,gtr:1.05},
+      pad:0.5,vocal:1.18,width:0.9,dynV:0.93,dynC:1.05,glue:0.3,gtr:1.05,swing:0.1},
     "Efek Rumah Kaca":{model:"tele",drive:0.3,eq:[0,-1.5,2.5],pres:2.5,
       bright:1.22,chorus:0.12,rev:0.07,revSize:1.5,master:0.98,bass:0.95,
-      drum:1,pad:0.4,vocal:1,width:1.2,dynV:0.92,dynC:1.08,glue:0.45},
+      drum:1,pad:0.4,vocal:1,width:1.2,dynV:0.92,dynC:1.08,glue:0.45,swing:0.05},
     "Rex Orange County":{model:"akustik",eq:[1.5,1,-2],pres:-1,bright:0.9,
       body:1.1,rev:0.06,revSize:1.2,lofi:0.35,master:1,bass:1.05,bassTone:600,
       drum:0.8,drumSize:0.85,snareHz:1500,hatHz:6500,pad:0.8,padTone:1100,
-      vocal:1.1,width:0.95,dynV:0.94,dynC:1.04,glue:0.5},
+      vocal:1.1,width:0.95,dynV:0.94,dynC:1.04,glue:0.5,swing:0.15},
     "Radiohead":{model:"strat",drive:0.3,eq:[1,0,1],pres:0.5,bright:1,
       rev:0.1,revSize:2.2,master:0.97,bass:1.05,drum:1,pad:0.7,vocal:1.05,
-      width:1.2,dynV:0.9,dynC:1.08,glue:0.55},
+      width:1.2,dynV:0.9,dynC:1.08,glue:0.55,swing:0.045},
     "Oasis":{model:"strat",drive:0.7,eq:[1.5,1,2],pres:2,bright:1.1,
       chorus:0.08,rev:0.09,revSize:1.8,master:0.94,bass:1.1,drum:1.2,
       drumSize:1.3,snareHz:1700,pad:0.5,vocal:1.05,width:1.4,
-      dynV:0.92,dynC:1.08,glue:0.7,gtr:1.15},
+      dynV:0.92,dynC:1.08,glue:0.7,gtr:1.15,swing:0.025},
     "Adele":{model:"piano",eq:[1,0,0.5],pres:0.5,bright:0.95,
       rev:0.12,revSize:2.8,master:1.02,bass:0,drum:0,pad:0,vocal:1.25,
-      width:1,dynV:0.88,dynC:1.1,glue:0.5}
+      width:1,dynV:0.88,dynC:1.1,glue:0.5,swing:0.07}
   };
   var PRESET_SONG={
     /* Dongker — indie rock Bandung, elektrik clean-crunch terang */
@@ -7700,9 +7700,9 @@ three/build/three.module.js:
       label:"Tele jangly terang, chorus menjulang"},
     /* Rex Orange County — bedroom pop hangat lo-fi ringan */
     "rex-sunflower":{model:"strat",drive:0.15,bright:0.95,eq:[1,0.5,-1],
-      chorus:0.2,lofi:0.3,pad:0.9,
+      chorus:0.2,lofi:0.3,pad:0.9,swing:0.14,
       label:"Strat clean jazzy berchorus, lo-fi hangat, keys mengisi"},
-    "rex-loving-is-easy":{model:"nylon",bright:0.88,lofi:0.25,pad:1,drum:0.75,
+    "rex-loving-is-easy":{model:"nylon",bright:0.88,lofi:0.25,pad:1,drum:0.75,swing:0.18,
       label:"Nylon lembut + piano, bedroom pop hangat"},
     "rex-pluto-projector":{bright:0.95,rev:0.09,revSize:2,drum:0.5,pad:1.1,
       padTone:1400,vocal:1.15,dynV:0.85,dynC:1.12,lofi:0.2,
@@ -7712,7 +7712,7 @@ three/build/three.module.js:
     "rex-corduroy-dreams":{model:"nylon",bright:0.85,lofi:0.45,rev:0.07,drum:0.6,
       label:"Nylon paling lo-fi, gelap dan mengantuk"},
     "rex-best-friend":{model:"strat",drive:0.2,bright:0.98,eq:[1,0.5,-1],
-      chorus:0.15,lofi:0.3,drum:0.85,
+      chorus:0.15,lofi:0.3,drum:0.85,swing:0.13,
       label:"Strat clean berchorus, lo-fi ringan, drum santai"},
     "rex-hannah-montana":{bright:0.95,lofi:0.35,drum:0.8,
       label:"Akustik lo-fi cerah, bass bulat bedroom"},
@@ -7726,7 +7726,7 @@ three/build/three.module.js:
     "radiohead-no-surprises":{model:"akustik",bright:0.92,body:1.05,
       eq:[0.5,0,-0.5],pres:0,rev:0.04,revSize:1,drum:0.5,drumSize:0.8,
       bass:0.8,pad:0.6,padTone:1800,vocal:1.15,master:1.03,
-      dynV:0.95,dynC:1,glue:0.3,width:0.9,
+      dynV:0.95,dynC:1,glue:0.3,width:0.9,swing:0.1,
       label:"Akustik kering lullaby, glockenspiel tipis, drum nyaris berbisik"},
     "radiohead-fake-plastic-trees":{model:"akustik",bright:0.98,body:1.15,
       rev:0.11,revSize:2.4,drum:0.75,pad:0.8,dynV:0.82,dynC:1.14,width:1.1,
@@ -7734,7 +7734,7 @@ three/build/three.module.js:
     "radiohead-high-and-dry":{drive:0.22,driveC:0.35,chorus:0.18,rev:0.1,drum:0.95,
       label:"Strat clean berchorus khas Britpop-awal Radiohead"},
     "radiohead-street-spirit":{drive:0.3,eq:[1.5,0,-1],bright:0.88,
-      rev:0.16,revSize:3.2,delay:{div:0.5,mix:0.16,fb:0.3},pad:0.6,
+      rev:0.16,revSize:3.2,delay:{div:0.5,mix:0.16,fb:0.3},pad:0.6,swing:0.015,
       dynV:0.9,dynC:1.06,
       label:"Arpeggio gelap tanpa henti, delay eighth + reverb panjang menghantui"},
     "radiohead-let-down":{drive:0.25,bright:1.05,chorus:0.15,rev:0.14,revSize:2.8,
@@ -7743,7 +7743,7 @@ three/build/three.module.js:
     /* Oasis — britpop wall of guitars */
     "oasis-wonderwall":{model:"akustik",bright:1.1,body:1.05,eq:[1,0,2],pres:2,
       chorus:0,rev:0.07,revSize:1.5,drum:1.05,drumSize:1.2,bass:1.05,
-      master:0.97,width:1.15,dynV:0.9,dynC:1.1,gtr:1.12,
+      master:0.97,width:1.15,dynV:0.9,dynC:1.1,gtr:1.12,swing:0.04,
       label:"Akustik capo terang di depan, drum besar masuk chorus"},
     "oasis-dont-look-back":{model:"akustik",bright:1.02,body:1.1,eq:[1,0.5,1],
       pres:1,chorus:0,rev:0.12,revSize:2.6,pad:1.4,padTone:1550,drum:1.1,
@@ -7807,6 +7807,181 @@ three/build/three.module.js:
     if(d) delayNode.delayTime.setTargetAtTime(
       Math.max(0.05,(60/bpm)*d.div), actx.currentTime, 0.03);
   }
+
+  /* ---------- Humanisasi bunyi: feel manusia, bukan metronom ----------
+     Bunyi sintesis terasa "mesin" terutama karena tiga hal:
+     semua pukulan jatuh persis di grid, kerasnya sama terus,
+     dan tidak ada noise fisiknya. Lapisan ini menggeser timing
+     tiap instrumen secara musikal (kick sedikit maju, snare
+     laid-back, bass mengunci di belakang kick, pad paling
+     santai), memberi swing di eighth-note offbeat sesuai
+     preset lagu (folk/Rex mengayun, Oasis/.Feast lurus),
+     mengayunkan velocity mengikuti aksen ketukan + lengkung
+     frasa 4 birama, dan menambahkan napas tempo bersama yang
+     sangat pelan supaya band-nya bergerak sebagai satu badan.
+     Geserannya ter-seed dari lagu+langkah+instrumen: satu lagu
+     selalu dimainkan dengan "take" yang sama seperti rekaman,
+     bukan acak baru tiap pukulan — dan sebarannya bisa diukur
+     (window.__senaraHum.stats()). Chart, tempo, chord, dan
+     nada yang dipukul pemain tidak berubah sama sekali; yang
+     digeser hanya bunyi pengiringnya, umumnya di bawah ~25 ms. */
+  var humStats={}, humPeak=0, humAnalyser=null, humRoomGain=null;
+  var HUM_BIAS={kick:-0.002,snare:0.006,hat:0.002,hatOpen:0.003,
+    crash:-0.003,bass:0.004,pad:0.012,guitar:-0.003,pick:0.001,
+    lead:-0.001,piano:0.002};
+  var HUM_JIT={kick:0.0035,snare:0.0045,hat:0.005,hatOpen:0.005,
+    crash:0.003,bass:0.005,pad:0.009,guitar:0.006,pick:0.007,
+    lead:0.006,piano:0.006};
+  var HUM_VEL={kick:0.07,snare:0.09,hat:0.16,hatOpen:0.13,
+    crash:0.1,bass:0.08,pad:0.07,guitar:0.11,pick:0.12,
+    lead:0.09,piano:0.1};
+  function humHash(str){
+    var h=2166136261;
+    for(var i=0;i<str.length;i++){
+      h^=str.charCodeAt(i); h=Math.imul(h,16777619);
+    }
+    return h>>>0;
+  }
+  function humRand(seed){
+    var x=(seed>>>0)||1;
+    x^=x<<13; x^=x>>>17; x^=x<<5;
+    return (x>>>0)/4294967296;
+  }
+  /* Sebaran segitiga -1..1: kebanyakan geseran kecil, sesekali
+     lebih jauh — seperti tangan manusia, bukan uniform. */
+  function humGauss(seed){
+    return (humRand(seed)+humRand(seed^0x9e3779b9)+
+      humRand(seed^0x85ebca6b))/1.5-1;
+  }
+  function humSongSeed(){
+    var id=(typeof hero!=="undefined" && hero && hero.state==="playing" &&
+      SONGS[hero.songIdx]) ? SONGS[hero.songIdx].id
+      : (SONGS[songIdx] ? SONGS[songIdx].id : "senara");
+    return humHash(id);
+  }
+  function humSeedFor(stepFloat,type){
+    return (humSongSeed() ^
+      Math.imul(Math.round(stepFloat*2)+1,2654435761) ^
+      Math.imul(humHash(type),97))>>>0;
+  }
+  function humTiming(stepFloat,type,eighth,swingScale){
+    var seed=humSeedFor(stepFloat,type);
+    /* Napas tempo bersama: seluruh band melambat/mempercepat
+       ±3,5 ms dalam gelombang ~11 detik. */
+    var wander=Math.sin(stepFloat*eighth*0.55+
+      (humSongSeed()%628)/100)*0.0035;
+    var swing=0, r=Math.round(stepFloat);
+    if(Math.abs(stepFloat-r)<0.02 && ((r%2)+2)%2===1){
+      var sw=Math.min(0.024,(currentPreset.swing||0.05)*eighth)
+        *(swingScale===undefined?1:swingScale);
+      swing=sw*((type==="kick"||type==="snare") ? 0.45
+        : type==="pad" ? 0.6 : 1);
+    }
+    /* Kick dan bass berbagi sebagian jitter di langkah yang
+       sama: bass-nya mengunci ke kick, bukan jalan sendiri. */
+    var shared=(type==="kick"||type==="bass")
+      ? humGauss(humSeedFor(stepFloat,"lowend"))*0.0028 : 0;
+    return wander+(HUM_BIAS[type]||0)+swing+shared+
+      humGauss(seed)*(HUM_JIT[type]||0.005);
+  }
+  function humVelMul(stepFloat,type){
+    var seed=humSeedFor(stepFloat,type);
+    var bar=Math.floor(stepFloat/8);
+    /* Lengkung frasa 4 birama: birama 2 ditahan, birama 4
+       didorong sedikit — napas musikal, bukan volume datar. */
+    var arc=[1,0.975,1.015,1.045][((bar%4)+4)%4];
+    var inBar=((Math.round(stepFloat)%8)+8)%8;
+    var accent=1;
+    if(type==="hat"||type==="hatOpen")
+      accent=inBar%4===0 ? 1.07 : (inBar%2 ? 0.94 : 1);
+    else if(type==="guitar"||type==="pick"||type==="piano")
+      accent=inBar===0 ? 1.05 : inBar===4 ? 1.02 : (inBar%2 ? 0.97 : 1);
+    else if(type==="snare")
+      accent=inBar===6 ? 1.04 : 1;
+    return arc*accent*
+      (1+humGauss(seed^0x27d4eb2f)*(HUM_VEL[type]||0.09));
+  }
+  function humRecord(type,off,velMul){
+    var st=humStats[type]||(humStats[type]=
+      {n:0,offSum:0,offSq:0,offMin:1,offMax:-1,
+       velSum:0,velSq:0,velMin:9,velMax:0});
+    st.n++; st.offSum+=off; st.offSq+=off*off;
+    if(off<st.offMin)st.offMin=off;
+    if(off>st.offMax)st.offMax=off;
+    st.velSum+=velMul; st.velSq+=velMul*velMul;
+    if(velMul<st.velMin)st.velMin=velMul;
+    if(velMul>st.velMax)st.velMax=velMul;
+  }
+  /* Satu pintu humanisasi event pengiring: kembalikan geseran
+     timing (detik) + pengali velocity, dan catat sebarannya. */
+  function humApply(stepFloat,type,eighth,swingScale){
+    var off=humTiming(stepFloat,type,eighth||0.25,swingScale);
+    var vm=humVelMul(stepFloat,type);
+    humRecord(type,off,vm);
+    return {off:off, velMul:vm};
+  }
+  /* Panner stereo per instrumen (hat agak kanan, snare hampir
+     tengah, crash bergantian sisi, pad melebar): band-nya
+     tidak lagi semua menumpuk persis di tengah. Mode hemat
+     melewatkannya — node lebih sedikit di HP lemah. */
+  function humPan(out,pan){
+    if(perfLite || !pan || !actx || !actx.createStereoPanner)
+      return out;
+    var p=actx.createStereoPanner();
+    p.pan.value=Math.max(-0.85,Math.min(0.85,pan));
+    p.connect(out);
+    return p;
+  }
+  /* Gesekan jari di senar saat pindah chord: desis resonan
+     sangat tipis yang menyapu turun, seperti tangan meluncur
+     di neck. Hanya sesekali dan jauh di bawah bunyi chord. */
+  function humFretNoise(when,vel){
+    if(!actx || !pickNoise || perfLite2) return;
+    if(currentPreset.model==="piano" && !presetModelOverride) return;
+    var t=Math.max(actx.currentTime+0.002, when||actx.currentTime+0.005);
+    var src=actx.createBufferSource();
+    src.buffer=pickNoise; src.loop=true;
+    src.playbackRate.value=0.65+Math.random()*0.2;
+    var bp=actx.createBiquadFilter();
+    bp.type="bandpass"; bp.Q.value=5.5;
+    bp.frequency.setValueAtTime(2600+Math.random()*900,t);
+    bp.frequency.exponentialRampToValueAtTime(
+      1500+Math.random()*500,t+0.1);
+    var g=actx.createGain();
+    var peak=(tone==="nylon" ? 0.0035 : 0.0085)*
+      Math.min(1,vel||0.8)*(perfLite?0.5:1);
+    g.gain.setValueAtTime(0,t);
+    g.gain.linearRampToValueAtTime(peak,t+0.025);
+    g.gain.exponentialRampToValueAtTime(0.0001,t+0.13);
+    src.connect(bp); bp.connect(g); g.connect(master);
+    src.start(t); src.stop(t+0.15);
+  }
+  /* Hook ukur (bukan UI): sebaran timing/velocity yang benar-
+     benar diterapkan + puncak level sebelum limiter, buat
+     verifikasi humanisasi jalan dan tidak ada clipping. */
+  try{
+    window.__senaraHum={
+      timing:humTiming, velMul:humVelMul,
+      stats:function(){
+        var out={};
+        Object.keys(humStats).forEach(function(k){
+          var st=humStats[k], mo=st.offSum/st.n, mv=st.velSum/st.n;
+          out[k]={n:st.n,
+            offMeanMs:+(mo*1000).toFixed(2),
+            offSdMs:+(Math.sqrt(Math.max(0,st.offSq/st.n-mo*mo))*1000).toFixed(2),
+            offMinMs:+(st.offMin*1000).toFixed(2),
+            offMaxMs:+(st.offMax*1000).toFixed(2),
+            velMean:+mv.toFixed(3),
+            velSd:+Math.sqrt(Math.max(0,st.velSq/st.n-mv*mv)).toFixed(3),
+            velMin:+st.velMin.toFixed(3),
+            velMax:+st.velMax.toFixed(3)};
+        });
+        return out;
+      },
+      peak:function(){ return humPeak; },
+      reset:function(){ humStats={}; humPeak=0; }
+    };
+  }catch(e){}
   /* Terapkan preset ke seluruh rantai audio. Dipanggil saat lagu
      dipilih, saat audio pertama dibuat, dan saat bagian lagu
      berganti (drive verse/chorus lewat applyAmp). */
@@ -7919,7 +8094,8 @@ three/build/three.module.js:
         ["Level pad/keys",pct(p.pad)],
         ["Level vokal",pct(p.vocal)],
         ["Lebar stereo",pct(p.width)],
-        ["Dinamika verse → chorus",pct(p.dynV)+" → "+pct(p.dynC)]
+        ["Dinamika verse → chorus",pct(p.dynV)+" → "+pct(p.dynC)],
+        ["Ayunan swing band",pct(p.swing||0.05)]
       ];
       grid.innerHTML="";
       rows.forEach(function(r){
@@ -7934,7 +8110,9 @@ three/build/three.module.js:
     if(hn && song) hn.innerHTML="<b>Preset "+song.artist+" — "+
       song.title+":</b> "+presetModelName(p)+", "+p.label+
       ". Berlaku buat gitar pengiring, drum, bass, pad, dan "+
-      "vokal/lead di band Senara.";
+      "vokal/lead di band Senara. Timing dan dinamikanya "+
+      "dihumanisasi: swing preset lagu, pukulan tidak serempak "+
+      "persis, ghost note, dan noise fisik pick/senar.";
   }
   /* Lagu dipilih = presetnya aktif penuh, override manual lama
      dibuang. Model/drive/tone UI mengikuti preset tanpa bunyi
@@ -8173,9 +8351,30 @@ three/build/three.module.js:
     var limiter = actx.createDynamicsCompressor();
     limiter.threshold.value=-3; limiter.knee.value=0; limiter.ratio.value=20;
     limiter.attack.value=0.001; limiter.release.value=0.12;
-    limiter.connect(actx.destination);
+    /* Analyser pasif sesudah limiter: mencatat puncak output
+       sebenarnya yang ke speaker (verifikasi anti-clipping),
+       tidak mengubah bunyi. Jendela 4096 sampel dibaca
+       berkala di bawah. */
+    humAnalyser = actx.createAnalyser();
+    humAnalyser.fftSize=4096;
+    /* Pengaman terakhir: soft-clip di atas 0,75 dengan langit-
+       langit 0,98. Kompresor limiter saja masih bisa lolos
+       ~1,05 pada transien (attack-nya tidak nol); kurva ini
+       menjamin output tidak pernah clipping, dan hanya
+       menyentuh puncak tertinggi — di bawah 0,75 linear. */
+    var safety=actx.createWaveShaper();
+    var scurve=new Float32Array(1024);
+    for(var si=0;si<1024;si++){
+      var sx=si/512-1, ax=Math.abs(sx);
+      scurve[si]=ax<=0.75 ? sx
+        : (sx<0?-1:1)*(0.75+0.23*Math.tanh((ax-0.75)/0.23));
+    }
+    safety.curve=scurve;
+    safety.oversample=perfLite ? "none" : "2x";
+    limiter.connect(safety); safety.connect(humAnalyser);
+    humAnalyser.connect(actx.destination);
 
-    var makeup = actx.createGain(); makeup.gain.value=1.75;
+    var makeup = actx.createGain(); makeup.gain.value=1.62;
     makeup.connect(limiter);
 
     // Compressor lembut buat ngerapiin dinamika genjrengan, bukan buat
@@ -8360,6 +8559,34 @@ three/build/three.module.js:
     var dd = drumNoise.getChannelData(0);
     for(var di=0; di<dd.length; di++) dd[di] = Math.random()*2-1;
 
+    /* Napas ruangan: noise sangat rendah yang di-lowpass berat
+       jalan terus di bawah musik — ruangan kecil tempat band
+       main, bukan keheningan digital. Levelnya diatur applyAmp
+       (akustik paling pelan, crunch sedikit lebih terasa
+       seperti desis amp; mode hemat separuhnya). */
+    var roomSrc=actx.createBufferSource();
+    roomSrc.buffer=drumNoise; roomSrc.loop=true;
+    roomSrc.playbackRate.value=0.37;
+    var roomLP=actx.createBiquadFilter();
+    roomLP.type="lowpass"; roomLP.frequency.value=340; roomLP.Q.value=0.4;
+    humRoomGain=actx.createGain(); humRoomGain.gain.value=0.0026;
+    roomSrc.connect(roomLP); roomLP.connect(humRoomGain);
+    humRoomGain.connect(bandBus);
+    roomSrc.start();
+
+    /* Pencatat puncak: baca jendela analyser tiap 50 ms
+       (tumpang tindih, transien tidak lolos), simpan yang
+       tertinggi sejak reset. Bebannya nyaris nol. */
+    var peakBuf=new Float32Array(humAnalyser.fftSize);
+    setInterval(function(){
+      if(!humAnalyser || actx.state!=="running") return;
+      humAnalyser.getFloatTimeDomainData(peakBuf);
+      for(var i=0;i<peakBuf.length;i++){
+        var a=Math.abs(peakBuf[i]);
+        if(a>humPeak) humPeak=a;
+      }
+    },50);
+
     /* Seluruh preset lagu yang sedang dipilih langsung terpasang
        di rantai yang baru dibuat ini. */
     applyPresetAudio(true);
@@ -8388,6 +8615,9 @@ three/build/three.module.js:
        meledak (limiter tetap penjaga akhir). */
     var drv = elec ? presetDriveFor(presetSectionKind) : 0;
     var crunch = drv>=0.45;
+    if(humRoomGain) humRoomGain.gain.setTargetAtTime(
+      perfLite ? 0.0013
+        : elec ? (crunch ? 0.0042 : 0.0022) : 0.0026, t, tc);
     ampPre.gain.setTargetAtTime(0.34+Math.pow(drv,1.35)*3.4, t, tc);
     ampOut.gain.setTargetAtTime(0.95/(1+drv*1.5), t, tc);
     if(guitarModel==="tele"){
@@ -8437,6 +8667,20 @@ three/build/three.module.js:
         var seg=(i/envStep)|0, frac=(i-seg*envStep)/envStep;
         d[i]=lp*1.8*(env[seg]+(env[seg+1]-env[seg])*frac);
       }
+      /* Pantulan awal ruangan kecil: ketukan-ketukan diskret
+         11-45 ms pertama (beda tipis antar kanal) sebelum ekor
+         halusnya — ini yang bikin reverb-nya terasa ruangan
+         beneran, bukan kabut noise generik. */
+      var taps=[[0.011,0.5],[0.017,0.38],[0.024,0.3],
+                [0.033,0.22],[0.045,0.15]];
+      taps.forEach(function(tap){
+        var start=Math.floor(rate*(tap[0]+ch*0.0035));
+        var blen=Math.floor(rate*0.003), prev=0;
+        for(var j=0;j<blen && start+j<len;j++){
+          prev+=0.45*((Math.random()*2-1)-prev);
+          d[start+j]+=prev*tap[1]*0.34*(1-j/blen);
+        }
+      });
     }
     return buf;
   }
@@ -8667,7 +8911,8 @@ three/build/three.module.js:
       /* Lebar stereo + pan gitar preset: folk sempit di tengah,
          wall of guitars Oasis melebar ke dua sisi. */
       pan.pan.value = Math.max(-0.85, Math.min(0.85,
-        currentPreset.pan + (stringIdx-2.5)*0.088*currentPreset.width));
+        currentPreset.pan + (stringIdx-2.5)*0.088*currentPreset.width
+        + (Math.random()-0.5)*0.04));
       lp.connect(pan); pan.connect(master);
     } else {
       lp.connect(master);
@@ -8686,15 +8931,33 @@ three/build/three.module.js:
       bp.type="bandpass"; bp.Q.value=0.5;
       bp.frequency.value = (isElectric()
         ? (guitarModel==="tele" ? 5000 : 4200)
-        : (tone==="nylon" ? 1900 : 3500))*Math.sqrt(currentPreset.bright);
+        : (tone==="nylon" ? 1900 : 3500))*Math.sqrt(currentPreset.bright)
+        *(0.92+Math.random()*0.16);
       var pg = actx.createGain();
       pg.gain.setValueAtTime(
         (isElectric() ? 0.065 : (tone==="nylon"?0.05:0.10))*vel
         *(0.7+0.45*currentPreset.bright)
+        *(0.85+Math.random()*0.35)
         * ((opts && opts.warm) ? 0.3 : 1), t);
       pg.gain.exponentialRampToValueAtTime(0.0001, t+0.02);
       ps.connect(bp); bp.connect(pg); pg.connect(master);
       ps.start(t); ps.stop(t+0.05);
+    }
+    /* Fret buzz sangat tipis sesekali pada petikan keras:
+       senar baja yang menyentuh fret berikutnya. Jauh di
+       bawah nada, mati di mode hemat. */
+    if(!perfLite && pickNoise && vel>0.8 && Math.random()<0.22 &&
+       !(opts && opts.mute)){
+      var bs=actx.createBufferSource(); bs.buffer=pickNoise;
+      bs.playbackRate.value=1.1+Math.random()*0.3;
+      var bf=actx.createBiquadFilter();
+      bf.type="bandpass"; bf.Q.value=1.2;
+      bf.frequency.value=3000+Math.random()*1400;
+      var bg2=actx.createGain();
+      bg2.gain.setValueAtTime(0.0075*vel,t+0.008);
+      bg2.gain.exponentialRampToValueAtTime(0.0001,t+0.045);
+      bs.connect(bf); bf.connect(bg2); bg2.connect(master);
+      bs.start(t+0.008); bs.stop(t+0.06);
     }
     vibrate(stringIdx, t, vel, !!(opts && opts.mute));
   }
@@ -8726,29 +8989,42 @@ three/build/three.module.js:
   function strum(direction, velocity, opts){
     ensureAudio(); if(!actx) return;
     var order = direction==="up" ? [5,4,3,2,1,0] : [0,1,2,3,4,5];
+    /* Rake manusia tidak selalu menyapu semua senar: up-strum
+       sesekali tidak sampai senar bass, down-strum sesekali
+       kehilangan senar teratas. Hanya pola otomatis; genjreng
+       manual user selalu penuh. */
+    if(opts && opts.pattern && Math.random()<0.07)
+      order = direction==="up" ? order.slice(0,-1) : order.slice(0,-1);
     // Tangan manusia nggak metronom: jeda antar senar dan kekuatan
     // tiap senar diacak tipis, senar pertama paling tegas lalu
     // meluruh. Genjrengan yang terlalu rata itu bunyi mesin.
     // Rake rapat kayak pick menyapu senar beneran: jeda antar senar
     // pendek bikin genjrengan terasa renyah dan menyatu, bukan
     // arpeggio renggang.
-    var gap = direction==="up" ? 0.019 : 0.024;
-    if(opts && opts.mute) gap = 0.016; // palm mute rapat, tangan nempel
-    var t = actx.currentTime + 0.01;
+    var gap = (direction==="up" ? 0.019 : 0.024)
+      *(0.82+Math.random()*0.5);
+    if(opts && opts.mute) gap = 0.016*(0.85+Math.random()*0.35);
+    /* Profil sapuan berganti-ganti: kadang menyerang lalu
+       melonggar, kadang mengumpul di akhir — tangan yang sama
+       tidak pernah menyapu dengan kurva yang persis sama. */
+    var accel = Math.random()<0.5;
+    var t = (opts && opts.when) || actx.currentTime + 0.01;
     order.forEach(function(s,i){
       if(chordNotes(currentChord)[s]>=0){
-        var vel = Math.min(1, (velocity||0.9)*(1-i*0.06)*(0.92+Math.random()*0.14));
+        var vel = Math.min(1, (velocity||0.9)*(1-i*0.055)
+          *(0.88+Math.random()*0.24));
         pluckString(s, vel, t, opts);
       }
-      t += gap*(0.85+Math.random()*0.3);
+      t += gap*(0.8+Math.random()*0.45)
+        *(accel ? 1-i*0.05 : 1+i*0.04);
     });
   }
   /* Chuck: senar diredam tangan kiri, dipukul jadi bunyi perkusif
      "cek" pengganti snare. Senar yang lagi bunyi ikut dimatikan. */
-  function chuck(velocity){
+  function chuck(velocity, when){
     if(g3dReady) g3dDampAll();
     ensureAudio(); if(!actx || !pickNoise) return;
-    var t = actx.currentTime + 0.01;
+    var t = when || actx.currentTime + 0.01;
     stringVoices.forEach(function(v){
       if(v){ try{
         v.gain.gain.cancelScheduledValues(t);
@@ -8759,31 +9035,35 @@ three/build/three.module.js:
     src.buffer = pickNoise;
     src.playbackRate.value = 0.8+Math.random()*0.2;
     var bp = actx.createBiquadFilter();
-    bp.type="bandpass"; bp.frequency.value=950; bp.Q.value=0.8;
+    bp.type="bandpass";
+    bp.frequency.value=880+Math.random()*180; bp.Q.value=0.8;
     var g = actx.createGain();
-    g.gain.setValueAtTime(0.16*(velocity||0.85), t);
+    g.gain.setValueAtTime(0.16*(velocity||0.85)
+      *(0.88+Math.random()*0.24), t);
     g.gain.exponentialRampToValueAtTime(0.0001, t+0.075);
     src.connect(bp); bp.connect(g); g.connect(master);
     src.start(t); src.stop(t+0.1);
   }
   /* Petik senar bass chord-nya doang (pembuka pola folk/balada) */
-  function bassPick(velocity){
+  function bassPick(velocity, when){
     ensureAudio(); if(!actx) return;
     for(var s=0;s<6;s++){
       if(chordNotes(currentChord)[s]>=0){
-        pluckString(s, Math.min(1,(velocity||0.85)*1.05), actx.currentTime+0.01);
+        pluckString(s, Math.min(1,(velocity||0.85)*1.05
+          *(0.92+Math.random()*0.16)), when||actx.currentTime+0.01);
         return;
       }
     }
   }
   /* Petikan treble melodis: tiga senar atas bergantian */
-  function treblePick(velocity){
+  function treblePick(velocity, when){
     ensureAudio(); if(!actx) return;
-    var t = actx.currentTime + 0.01;
+    var t = when || actx.currentTime + 0.01;
     [3,4,5].forEach(function(s){
       if(chordNotes(currentChord)[s]>=0){
-        pluckString(s, (velocity||0.7)*0.75, t);
-        t += 0.055;
+        pluckString(s, (velocity||0.7)*0.75
+          *(0.88+Math.random()*0.24), t);
+        t += 0.045+Math.random()*0.03;
       }
     });
   }
@@ -9165,6 +9445,7 @@ three/build/three.module.js:
   }
   function goToStep(pos, play){
     if(play) songFinished=false;
+    var prevChord=currentChord;
     stepIdx=((pos%steps.length)+steps.length)%steps.length;
     currentChord=steps[stepIdx].chord;
     /* Bagian lagu berganti = drive preset ikut berganti
@@ -9179,7 +9460,12 @@ three/build/three.module.js:
     elLive.textContent="Chord bentuk "+shapeName(currentChord)+
       (capo ? ", bunyi "+soundingName(currentChord)+", capo fret "+capo : "")+
       ", "+steps[stepIdx].section;
-    if(play) strum("down",0.92);
+    if(play){
+      if(prevChord && prevChord!==currentChord &&
+         Math.random()<0.55 && actx)
+        humFretNoise(actx.currentTime+0.005,0.8);
+      strum("down",0.92);
+    }
   }
   function selectSong(i, play, scroll){
     stopPattern();
@@ -9273,6 +9559,7 @@ three/build/three.module.js:
      slider tempo tetap bisa digeser manual kapan pun. */
   var lastPatternKey="";
   var patternNextAt=0;
+  var patternBar=0, patternPrevChord=null;
   function patternForSection(label){
     var p=SONGS[songIdx].pattern;
     var l=(label||"").toLowerCase();
@@ -9387,33 +9674,49 @@ three/build/three.module.js:
     }
     return played[played.length-1];
   }
-  function executePickToken(tok, scale, idx){
+  function executePickToken(tok, scale, idx, when){
     if(!tok) return;
     ensureAudio(); if(!actx) return;
     var roles=tok.split("+");
-    var t0=actx.currentTime+0.01;
+    var t0=when||actx.currentTime+0.01;
     var downbeat = idx===0 ? 1.07 : 1;
     roles.forEach(function(role,j){
       var s=pickStringFor(role);
       // Jempol paling tegas, senar melodi (a) di bawahnya, i/m pengisi.
       var base=(role==="r"||role==="b") ? 0.95 : (role==="a" ? 0.78 : 0.64);
       if(roles.length>=3) base*=0.72; // cubit 3 senar: per senar lebih pelan biar nggak numpuk
-      var vel=Math.min(1, base*scale*downbeat*(0.93+Math.random()*0.12));
-      // Cubit bareng nggak pernah persis simultan: jari nyusul jempol ~12ms.
-      pluckString(s, vel, t0+(j ? 0.012*j : 0));
+      var vel=Math.min(1, base*scale*downbeat*(0.9+Math.random()*0.18));
+      /* Cubit bareng nggak pernah persis simultan: jari nyusul
+         jempol 8-16 ms, dan jari pengisi selalu sedikit di
+         belakang jempol — urutan tangan manusia. */
+      var lag=j ? 0.008*j+Math.random()*0.008
+        : (role==="r"||role==="b") ? 0 : 0.004+Math.random()*0.006;
+      pluckString(s, vel, t0+lag);
     });
   }
-  function executeToken(tok, scale, idx){
-    if(patternMode==="pick"){ executePickToken(tok, scale, idx); return; }
+  function executeToken(tok, scale, idx, when){
+    if(patternMode==="pick"){
+      executePickToken(tok, scale, idx, when); return;
+    }
     if(!tok) return;
-    var human=0.94+Math.random()*0.1;
-    if(tok==="D") strum("down", Math.min(1,0.98*scale*human));
-    else if(tok==="d") strum("down", 0.78*scale*human);
-    else if(tok==="U") strum("up", Math.min(1,0.88*scale*human));
-    else if(tok==="u") strum("up", 0.62*scale*human);
-    else if(tok==="m") strum("down", 0.74*scale*human, {mute:true});
-    else if(tok==="x") chuck(0.9*scale);
-    else if(tok==="B") bassPick(0.92*scale);
+    var human=0.92+Math.random()*0.16;
+    var o={when:when, pattern:true};
+    /* Sesekali pukulan lemah jadi senar diredam: tangan kanan
+       menyentuh senar di antara aksen, seperti pemain beneran
+       menjaga groove-nya. Hanya token lemah, pola aksen lagu
+       tidak pernah diubah. */
+    if((tok==="u"||tok==="d") && Math.random()<0.1){
+      strum(tok==="u"?"up":"down", 0.6*scale*human,
+        {when:when, pattern:true, mute:true});
+    }
+    else if(tok==="D") strum("down", Math.min(1,0.98*scale*human), o);
+    else if(tok==="d") strum("down", 0.78*scale*human, o);
+    else if(tok==="U") strum("up", Math.min(1,0.88*scale*human), o);
+    else if(tok==="u") strum("up", 0.62*scale*human, o);
+    else if(tok==="m") strum("down", 0.74*scale*human,
+      {when:when, pattern:true, mute:true});
+    else if(tok==="x") chuck(0.9*scale*human, when);
+    else if(tok==="B") bassPick(0.92*scale*human, when);
     else if(/^[0-5]$/.test(tok)){
       /* Petikan arpeggio per senar (Semua Tentang Kita):
          token angka = senar persis yang dipetik, let-ring. */
@@ -9427,7 +9730,7 @@ three/build/three.module.js:
         }, playedP[0]);
       }
       pluckString(siP, Math.min(1,0.82*scale*human),
-        actx.currentTime+0.01);
+        when||actx.currentTime+0.01);
     }
     else if(tok==="p"){
       /* Lagu dengan arpeggio persis tab (No Surprises bentuk D
@@ -9446,10 +9749,10 @@ three/build/three.module.js:
           ensureAudio();
           pluckMidi(parsed.midi>=64?5:parsed.midi>=59?4:parsed.midi>=55?3:2,
             parsed.midi+transpose,
-            0.82*scale*(idx%4===0?1.06:0.94),
-            actx.currentTime+0.01,{warm:true});
-        } else treblePick(0.85*scale);
-      } else treblePick(0.85*scale);
+            0.82*scale*(idx%4===0?1.06:0.94)*human,
+            when||actx.currentTime+0.01,{warm:true});
+        } else treblePick(0.85*scale*human, when);
+      } else treblePick(0.85*scale*human, when);
     }
   }
   function patternTick(){
@@ -9459,7 +9762,13 @@ three/build/three.module.js:
     var cur=currentPattern();
     var len=cur.cfg.steps.length; // 8 nada 1/8, pola petikan 6/8 = 6
     var idx=patternStep%len;
-    highlightPatternStep(idx);
+    /* Bunyi dijadwalkan ~50 ms di depan supaya geseran
+       humanisasi (swing offbeat, jitter tangan) muat tanpa
+       ada yang jatuh ke masa lalu; sorotan langkahnya
+       menyusul supaya tetap seirama dengan bunyinya. */
+    setTimeout(function(){
+      if(patternOn) highlightPatternStep(idx);
+    },42);
     var scale=cur.cfg.vel;
     if(patternMode==="pick"){
       // Petikannya satu pola terus, tapi intensitasnya ngikutin bagian:
@@ -9472,7 +9781,22 @@ three/build/three.module.js:
     scale*=presetDyn(typeof heroSectionKind==="function"
       ? heroSectionKind(steps[stepIdx] ? steps[stepIdx].section : "")
       : "verse");
-    executeToken(cur.cfg.steps[idx], scale, idx);
+    /* Humanisasi pola: swing preset lagu di offbeat + jitter
+       tangan + lengkung frasa, ter-seed per langkah. */
+    var hum=humApply(patternBar*len+idx,
+      patternMode==="pick" ? "pick" : "guitar", stepDur/1000,
+      len===6 ? 0.3 : 1); /* 6/8: ayunannya sudah dari biramanya */
+    scale*=hum.velMul;
+    var when=actx ? actx.currentTime+0.05+hum.off : undefined;
+    /* Pindah chord di awal birama: gesekan jari sesaat sebelum
+       pukulan pertama, sesekali saja. */
+    if(idx===0){
+      if(patternPrevChord && patternPrevChord!==currentChord &&
+         cur.cfg.steps[idx] && Math.random()<0.65 && actx)
+        humFretNoise(when-0.045, Math.min(1,scale));
+      patternPrevChord=currentChord;
+    }
+    executeToken(cur.cfg.steps[idx], scale, idx, when);
     /* Lagu full-band elektrik (preset leadFills, Menghapus
        Jejakmu): gitar kedua mengisi lead di atas genjrengan
        rhythm-nya — motif di intro/bridge/interlude/outro,
@@ -9497,13 +9821,19 @@ three/build/three.module.js:
         if(topsF.length){
           var midiF=topsF[Math.max(0,topsF.length-1-fillIdx)]+12;
           while(midiF>76) midiF-=12;
-          heroLeadNote(midiF, leadKind==="lead" ? 0.92 : 0.78,
-            actx.currentTime+0.01, stepDur/1000*1.9, {fill:true});
+          heroLeadNote(midiF,
+            (leadKind==="lead" ? 0.92 : 0.78)
+              *(0.92+Math.random()*0.16),
+            (when||actx.currentTime+0.01)
+              +(Math.random()-0.5)*0.01,
+            stepDur/1000*1.9,
+            {fill:true, pan:-0.28*currentPreset.width});
         }
       }
     }
     patternStep++;
     if(patternStep%len===0){
+      patternBar++;
       if(stepIdx>=steps.length-1){
         // Birama outro selesai: BERHENTI, jangan muter dari awal,
         // kecuali user menyalakan toggle loop.
@@ -9544,7 +9874,8 @@ three/build/three.module.js:
   function startPattern(){
     ensureAudio();
     if(songFinished || stepIdx>=steps.length-1){ songFinished=false; goToStep(0,false); }
-    patternOn=true; patternStep=0;
+    patternOn=true; patternStep=0; patternBar=0;
+    patternPrevChord=null;
     patternNextAt=performance.now();
     updatePatternButton();
     elLive.textContent="Main lagu penuh "+SONGS[songIdx].title+" dari "+(steps[stepIdx]?steps[stepIdx].section:"intro")+", "+$("tempo").value+" BPM, berhenti di outro"+(loopSong?" (loop menyala)":"");
@@ -11719,26 +12050,56 @@ three/build/three.module.js:
         drum("kick",0,1); drum("kick",4,0.95);
         if(en>0.85){ drum("kick",3,0.6); drum("kick",7,0.65); }
         drum("snare",2,0.95); drum("snare",6,0.95);
-        for(var hr=0;hr<8;hr++) drum(hr===7&&en>0.85?"hatOpen":"hat",hr,hr%2===0?0.55:0.38);
+        for(var hr=0;hr<8;hr++)
+          drum((hr===7&&en>0.85)||(hr===3&&en>0.92&&bi%2===1)
+            ?"hatOpen":"hat",hr,hr%2===0?0.55:0.38);
+        /* Bass rock tidak root datar: aksen ketukan, oktaf
+           sesekali di offbeat, kelima menjelang akhir birama,
+           nada ganjil lebih pendek — groove, bukan mesin. */
+        var rockVel=[0.88,0.68,0.78,0.7,0.85,0.68,0.76,0.72];
         for(var br=0;br<8;br++)
-          bass(br,root,br%2===0?0.85:0.7,0.92);
+          bass(br, br===6 ? fifth
+              : (br===3&&bi%2===1) ? octave : root,
+            rockVel[br], br%2 ? 0.78 : 0.92);
       } else {
         drum("kick",0,0.95); drum("kick",4,0.9);
         if(en>0.85) drum("kick",7,0.6);
         drum("snare",2,0.85); drum("snare",6,0.85);
         for(var hp=0;hp<8;hp++){
           if(hp%2===0) drum("hat",hp,0.5);
-          else if(en>0.62) drum(hp===7&&en>0.9?"hatOpen":"hat",hp,0.3);
+          else if(en>0.62)
+            drum((hp===7&&en>0.9)||(hp===3&&en>0.92&&bi%4===2)
+              ?"hatOpen":"hat",hp,0.3);
         }
         bass(0,root,0.95,1.7); bass(2,root,0.7,1.4);
-        bass(4,fifth,0.85,1.7); bass(6,en>0.8?octave:root,0.75,1.5);
+        bass(4,fifth,0.85,1.7);
+        bass(6,en>0.8 ? (bi%3===2?fifth:octave) : root,0.75,1.5);
       }
-      if(next && next.chord!==chord && en>0.78 && len===8 &&
-         bar.style!=="soft" && bar.style!=="brush" &&
+      /* Nada pendekatan bass sebelum chord berganti: kromatik
+         di bawah root berikutnya, seperti pemain bass beneran
+         berjalan masuk. Balada lembut pun dapat, lebih pelan;
+         lullaby tidak (bass-nya memang ditahan panjang). */
+      if(next && next.chord!==chord && en>0.7 && len===8 &&
          bar.style!=="lullaby")
-        bass(7,heroRootMidi(next.chord)-1,0.62,0.9);
+        bass(7,heroRootMidi(next.chord)-1,
+          (bar.style==="soft"||bar.style==="brush") ? 0.45 : 0.62,0.9);
+      else if(next && next.chord===chord && bi%4===3 && en>0.82 &&
+         len===8 && (bar.style==="pop"||bar.style==="rock"))
+        bass(7,root-1,0.5,0.85);
+      /* Ghost note snare: pukulan bayangan sangat tipis di
+         sela ketukan — tanda tangan drummer manusia. */
+      if(len===8 && en>0.72 &&
+         (bar.style==="pop"||bar.style==="rock"||bar.style==="soft")){
+        drum("snare",5.5,bar.style==="soft" ? 0.1 : 0.16);
+        if(bi%2===1 && en>0.85) drum("snare",1.5,0.11);
+      }
       if(bar.lastOfSection && next && next.energy>en+0.08 && len===8){
         drum("snare",6.5,0.55); drum("snare",7,0.75); drum("snare",7.5,0.95);
+      } else if(bi%4===3 && en>=0.8 && len===8 &&
+         (bar.style==="pop"||bar.style==="rock")){
+        /* Fill sederhana di akhir frasa 4 birama, lebih kecil
+           dari fill naik-bagian di atas. */
+        drum("snare",6.5,0.4); drum("snare",7,0.55); drum("snare",7.5,0.7);
       }
       /* Pad/keys/strings HANYA bila profil lagu ini memang
          memintanya (rekaman aslinya ada keys/pad/strings di
@@ -12785,9 +13146,11 @@ three/build/three.module.js:
     var freq=440*Math.pow(2,(midi+transpose-69)/12);
     var lp=actx.createBiquadFilter();
     lp.type="lowpass"; lp.Q.value=0.4;
-    lp.frequency.value=Math.min(2800, 700+1500*vel+freq*1.6);
+    lp.frequency.value=Math.min(2800, 700+1500*vel+freq*1.6)
+      *(0.94+Math.random()*0.12);
     var g=actx.createGain();
-    var peak=0.17*Math.min(1.15,vel)*currentPreset.lead;
+    var peak=0.17*Math.min(1.15,vel)*currentPreset.lead
+      *(0.95+Math.random()*0.09);
     var hold=Math.max(0.9, durSec||0);
     g.gain.setValueAtTime(0,t);
     g.gain.linearRampToValueAtTime(peak,t+0.005);
@@ -12815,7 +13178,7 @@ three/build/three.module.js:
       var hf=actx.createBiquadFilter();
       hf.type="lowpass"; hf.frequency.value=850;
       var hg=actx.createGain();
-      hg.gain.setValueAtTime(0.012*vel,t);
+      hg.gain.setValueAtTime(0.012*vel*(0.8+Math.random()*0.4),t);
       hg.gain.exponentialRampToValueAtTime(0.0001,t+0.045);
       hs.connect(hf); hf.connect(hg); hg.connect(bandBus||master);
       hs.start(t); hs.stop(t+0.07);
@@ -12922,7 +13285,8 @@ three/build/three.module.js:
       : {decay:1.15, hi:5600, lo:2600, pickHz:2400, pickGain:0.05,
          grit:0.55, saw:0.05, bodyHz:220, bodyDb:2.0,
          harm:[1,0.48,0.30,0.18,0.10,0.05], tau:0.72};
-    var v=Math.min(1.15, Math.max(0.3, vel||0.9));
+    var v=Math.min(1.15, Math.max(0.3, vel||0.9))
+      *(0.95+Math.random()*0.09);
     /* Nada baru di senar yang sama: yang lama diredam cepat
        (tau 30 ms) tapi tidak dipotong mati — sedikit tumpang
        tindih seperti legato gitar, bukan dengung kalimba. */
@@ -12992,7 +13356,9 @@ three/build/three.module.js:
     bus.connect(gritIn); gritIn.connect(shaper);
     shaper.connect(gritOut); gritOut.connect(lp);
     lp.connect(body); body.connect(g);
-    g.connect(master||bandBus);
+    /* Fill gitar kedua duduk di sisi berlawanan rhythm-nya;
+       lead pemain tetap di tengah depan. */
+    g.connect(humPan(master||bandBus, opts && opts.pan));
     if(convolver){
       var send=actx.createGain(); send.gain.value=presetRevSend(0.10);
       g.connect(send); send.connect(convolver);
@@ -13014,7 +13380,7 @@ three/build/three.module.js:
       osc.type="sine"; osc.frequency.value=freq*(k+1);
       /* Tegangan pick: nada mulai ~7 cents tajam lalu menetap
          dalam 50 ms, seperti senar yang baru dipick keras. */
-      osc.detune.setValueAtTime(7,t);
+      osc.detune.setValueAtTime(5+Math.random()*5,t);
       osc.detune.setTargetAtTime(0,t,0.05);
       var a0=amp/harmSum*1.55;
       og.gain.setValueAtTime(a0,t);
@@ -13027,7 +13393,7 @@ three/build/three.module.js:
        aditif, meluruh lebih cepat dari fundamentalnya. */
     var saw=actx.createOscillator(), sawG=actx.createGain();
     saw.type="sawtooth"; saw.frequency.value=freq;
-    saw.detune.setValueAtTime(7,t);
+    saw.detune.setValueAtTime(5+Math.random()*5,t);
     saw.detune.setTargetAtTime(0,t,0.05);
     sawG.gain.setValueAtTime(M.saw,t);
     sawG.gain.setTargetAtTime(M.saw*0.22,t+0.01,0.3*M.tau);
@@ -13044,7 +13410,7 @@ three/build/three.module.js:
       bp.type="bandpass"; bp.Q.value=0.8;
       bp.frequency.value=M.pickHz*(0.9+0.25*v);
       var pg=actx.createGain();
-      pg.gain.setValueAtTime(M.pickGain*v,t);
+      pg.gain.setValueAtTime(M.pickGain*v*(0.85+Math.random()*0.35),t);
       pg.gain.exponentialRampToValueAtTime(0.0001,t+0.028);
       ps.connect(bp); bp.connect(pg); pg.connect(master||bandBus);
       ps.start(t); ps.stop(t+0.05);
@@ -13065,10 +13431,12 @@ three/build/three.module.js:
        senar yang sedang meluruh, bukan tiupan konstan. */
     if(dur>0.65){
       var lfo=actx.createOscillator(), lg=actx.createGain();
-      lfo.type="sine"; lfo.frequency.value=5.4;
+      lfo.type="sine";
+      lfo.frequency.value=5.0+Math.random()*0.9;
       lg.gain.setValueAtTime(0,t);
-      lg.gain.setValueAtTime(0,t+0.32);
-      lg.gain.linearRampToValueAtTime(10,t+Math.min(dur,1.05));
+      lg.gain.setValueAtTime(0,t+0.26+Math.random()*0.18);
+      lg.gain.linearRampToValueAtTime(7+Math.random()*6,
+        t+Math.min(dur,1.05));
       lfo.connect(lg);
       oscs.forEach(function(o){ lg.connect(o.detune); });
       lfo.start(t); lfo.stop(releaseT+0.5);
@@ -13129,11 +13497,13 @@ three/build/three.module.js:
        dipotong mati; lead gitar yang masih bunyi juga diredam
        supaya ganti bunyi di tengah lagu bersih. */
     var legato=!!heroVocalVoice;
+    /* Crossfade legato tidak selalu sama cepatnya. */
+    var legatoTau=0.024+Math.random()*0.02;
     [heroVocalVoice, heroLeadVoice].forEach(function(pv){
       if(!pv) return;
       try{
         pv.gain.gain.cancelScheduledValues(t);
-        pv.gain.gain.setTargetAtTime(0,t,0.03);
+        pv.gain.gain.setTargetAtTime(0,t,legatoTau);
         pv.oscs.forEach(function(o){ try{ o.stop(t+0.28); }catch(e){} });
       }catch(e){}
     });
@@ -13152,14 +13522,18 @@ three/build/three.module.js:
          sub:0.12, peak:0.23, vibHz:5.3, vibCents:26};
     var qs=[4,6,8,10];
     var g=actx.createGain();
-    var peak=F.peak*v*currentPreset.vocal;
-    var attack=legato ? 0.035 : (female?0.055:0.07);
+    var peak=F.peak*v*currentPreset.vocal*(0.95+Math.random()*0.09);
+    /* Serangan vokal tidak pernah sama persis: napas dan
+       pita suara tiap nada beda sedikit. */
+    var attack=(legato ? 0.035 : (female?0.055:0.07))
+      *(0.85+Math.random()*0.4);
     if(dur<0.4) attack=Math.min(attack,dur*0.3);
     var releaseAt=t+Math.max(attack+0.06,dur-0.14);
     g.gain.setValueAtTime(0,t);
     g.gain.linearRampToValueAtTime(peak,t+attack);
-    g.gain.setTargetAtTime(peak*0.84,t+attack,0.14);
-    g.gain.setTargetAtTime(0,releaseAt,0.055);
+    g.gain.setTargetAtTime(peak*(0.8+Math.random()*0.08),
+      t+attack,0.14);
+    g.gain.setTargetAtTime(0,releaseAt,0.045+Math.random()*0.03);
     g.connect(bandBus||master);
     if(convolver){
       var send=actx.createGain(); send.gain.value=presetRevSend(0.15);
@@ -13178,8 +13552,15 @@ three/build/three.module.js:
     src.frequency.value=freq;
     /* Sapuan pitch masuk: mulai ~38 cents di bawah lalu menetap,
        seperti pita suara yang baru mencapai nada tujuan. */
-    src.detune.setValueAtTime(legato?-16:-38,t);
+    var scoop=legato ? -(8+Math.random()*14)
+      : -(24+Math.random()*26);
+    src.detune.setValueAtTime(scoop,t);
     src.detune.setTargetAtTime(0,t,attack*0.7);
+    /* Drift pitch sangat tipis selama nada ditahan: penyanyi
+       tidak pernah mengunci nada seperti osilator. */
+    if(dur>0.7)
+      src.detune.setTargetAtTime((Math.random()-0.5)*9,
+        t+attack+0.2,Math.max(0.3,dur*0.4));
     var srcLp=actx.createBiquadFilter();
     srcLp.type="lowpass"; srcLp.frequency.value=F.lp; srcLp.Q.value=0.4;
     var pre=actx.createGain(); pre.gain.value=0.85;
@@ -13192,13 +13573,16 @@ three/build/three.module.js:
       bp.type="bandpass"; bp.Q.value=qs[i];
       /* Nada sambungan frasa yang sama tidak mengulang "ooh"
          dari nol — vokalnya sudah terbuka, mulai dekat aaah. */
+      /* Warna vokal bergeser ±1,5% tiap nada: mulut yang
+         sama tidak pernah membentuk vokal yang persis sama. */
+      var shade=0.985+Math.random()*0.03;
       bp.frequency.setValueAtTime(
-        legato ? f1+(F.aah[i]-f1)*0.65 : f1,t);
+        (legato ? f1+(F.aah[i]-f1)*0.65 : f1)*shade,t);
       /* Vokal membuka ooh -> aaah, lalu nada panjang menetap
          ke arah oh di tengahnya. */
-      bp.frequency.exponentialRampToValueAtTime(F.aah[i],t+morph);
+      bp.frequency.exponentialRampToValueAtTime(F.aah[i]*shade,t+morph);
       if(dur>1.1)
-        bp.frequency.setTargetAtTime((F.ooh[i]+F.aah[i])/2,
+        bp.frequency.setTargetAtTime((F.ooh[i]+F.aah[i])/2*shade,
           t+morph,Math.max(0.3,dur*0.35));
       var fg=actx.createGain(); fg.gain.value=F.gains[i];
       pre.connect(bp); bp.connect(fg); fg.connect(g);
@@ -13214,7 +13598,7 @@ three/build/three.module.js:
     /* Sine fundamental: badan dada pria, tipis saja di perempuan. */
     var sub=actx.createOscillator(), subG=actx.createGain();
     sub.type="sine"; sub.frequency.value=freq;
-    sub.detune.setValueAtTime(legato?-16:-38,t);
+    sub.detune.setValueAtTime(scoop,t);
     sub.detune.setTargetAtTime(0,t,attack*0.7);
     subG.gain.value=F.sub;
     sub.connect(subG); subG.connect(g);
@@ -13230,8 +13614,9 @@ three/build/three.module.js:
       nbp.type="bandpass"; nbp.frequency.value=F.breathHz; nbp.Q.value=0.7;
       var ng=actx.createGain();
       ng.gain.setValueAtTime(0,t);
-      ng.gain.linearRampToValueAtTime(0.03*v,t+attack);
-      ng.gain.setTargetAtTime(0.009*v,t+attack,0.25);
+      var breathMul=0.7+Math.random()*0.7;
+      ng.gain.linearRampToValueAtTime(0.03*v*breathMul,t+attack);
+      ng.gain.setTargetAtTime(0.009*v*breathMul,t+attack,0.25);
       ng.gain.setTargetAtTime(0,releaseAt,0.05);
       ns.connect(nbp); nbp.connect(ng); ng.connect(g);
       ns.start(t,Math.random()*0.8); ns.stop(t+dur+0.4);
@@ -13240,10 +13625,12 @@ three/build/three.module.js:
     /* Vibrato alami: masuk belakangan, membesar pelan. */
     if(dur>0.65){
       var lfo=actx.createOscillator(), lg=actx.createGain();
-      lfo.type="sine"; lfo.frequency.value=F.vibHz;
+      lfo.type="sine";
+      lfo.frequency.value=F.vibHz*(0.94+Math.random()*0.12);
       lg.gain.setValueAtTime(0,t);
-      lg.gain.setValueAtTime(0,t+0.34);
-      lg.gain.linearRampToValueAtTime(F.vibCents,
+      lg.gain.setValueAtTime(0,t+0.26+Math.random()*0.22);
+      lg.gain.linearRampToValueAtTime(
+        F.vibCents*(0.8+Math.random()*0.45),
         t+Math.min(dur,1.15));
       lfo.connect(lg);
       lg.connect(src.detune); lg.connect(sub.detune);
@@ -13331,7 +13718,8 @@ three/build/three.module.js:
          garis vokal verse/chorus-nya, intro/outro arpeggio
          pianonya tetap piano. Itu yang paling mirip rekamannya:
          piano + vokal, bukan piano menggantikan vokal. */
-      var leadVel=(hero.mode==="file" ? 0.92 : 1.08)*(perfect?1:0.92);
+      var leadVel=(hero.mode==="file" ? 0.92 : 1.08)*(perfect?1:0.92)
+        *(0.96+Math.random()*0.07);
       /* Durasi bunyi nada ini: nada berekor mengikuti ekornya;
          nada pendek sustain sampai nada melodi berikutnya
          (legato monofonik), dibatasi supaya frasa yang renggang
@@ -13416,7 +13804,8 @@ three/build/three.module.js:
       return;
     }
     pluckMidi(note.string, note.midi+transpose,
-      (note.accent?1:(perfect?0.95:0.86))*leadScale, actx.currentTime+0.005);
+      (note.accent?1:(perfect?0.95:0.86))*leadScale
+        *(0.94+Math.random()*0.11), actx.currentTime+0.005);
     if(note.accent){
       var arr=chordNotes(note.chord);
       for(var s=0;s<6;s++){
@@ -13436,16 +13825,29 @@ three/build/three.module.js:
   /* Gitar pengiring: pola genjreng/petikan lagu ini, dimainkan
      penuh sebagai bagian band — bukan lagi penanda ritme pelan.
      Jalur suara terpisah supaya tidak memotong lead pemain. */
+  var heroBackingPrevChord=null;
   function heroBackingSound(ev, when){
     if(!ev.tok || !actx) return;
     var t0=when||actx.currentTime+0.005;
+    /* Humanisasi pengiring: geseran timing + velocity per
+       event dari grid chart-nya (swing preset lagu, jitter
+       tangan, lengkung frasa). Nada chart pemain tidak
+       digeser — hanya band-nya yang bernapas. */
+    var eighthB=hero.bpm ? 30/hero.bpm : 0.25;
+    var humType=ev.tok==="lead" ? "lead"
+      : heroSongIsPiano() ? "piano"
+      : (ev.tok==="D"||ev.tok==="U"||ev.tok==="d"||
+         ev.tok==="u"||ev.tok==="m"||ev.tok==="x") ? "guitar" : "pick";
+    var hum=humApply(ev.t/eighthB,humType,eighthB,
+      (hero.bars&&hero.bars[0]&&hero.bars[0].len===6)?0.3:1);
+    t0=Math.max(actx.currentTime+0.002,t0+hum.off);
     if(heroSongIsPiano()){
       /* Pengiring balada piano: arpeggio 1-3-5-3 piano lembut
          register tengah-rendah, nada-nadanya berdengung tumpang
          tindih ala pedal — bukan petikan senar atas berulang. */
       var pvel=(ev.vel||0.85)*(0.72+0.48*(ev.energy||0.75))
         *(hero.part==="melodi"?0.85:1)*(0.94+Math.random()*0.12)
-        *presetDyn(ev.kind);
+        *presetDyn(ev.kind)*hum.velMul;
       if(ev.tok==="D"||ev.tok==="U"||ev.tok==="d"||ev.tok==="u"){
         heroPianoNote(heroPianoArpMidi(ev.chord,"4"),0.6*pvel,t0,2.2);
         heroPianoNote(heroPianoArpMidi(ev.chord,"5"),0.66*pvel,t0+0.03,2.2);
@@ -13458,9 +13860,15 @@ three/build/three.module.js:
     }
     var arr=chordNotes(ev.chord), played=[], s;
     for(s=0;s<6;s++) if(arr[s]>=0) played.push(s);
-    var t=when||actx.currentTime+0.005;
+    var t=t0;
     var vel=(ev.vel||0.85)*(0.72+0.48*(ev.energy||0.75))*(hero.part==="melodi"?0.8:1)
-      *presetDyn(ev.kind);
+      *presetDyn(ev.kind)*hum.velMul;
+    /* Gesekan jari saat chord pengiring berganti, sesekali,
+       sesaat sebelum pukulan pertamanya. */
+    if(heroBackingPrevChord && ev.chord!==heroBackingPrevChord &&
+       ev.tok!=="lead" && Math.random()<0.6)
+      humFretNoise(t-0.045,Math.min(1,vel));
+    if(ev.tok!=="lead") heroBackingPrevChord=ev.chord;
     /* Petikan pengiring lagu demo: hangat (lowpass) dan register
        treble-nya ditahan — petikan senar atas terang berulang
        di register tinggi itu yang terdengar kecapi/pentatonik. */
@@ -13476,21 +13884,26 @@ three/build/three.module.js:
          nada chord di register lead, dipick crunch preset lagu,
          mengisi antar frase tanpa memotong lead pemain. */
       heroLeadNote(ev.midi, Math.min(1.05,0.82*vel), t,
-        ev.dur||0.55, {fill:true});
+        ev.dur||0.55,
+        {fill:true, pan:-0.28*currentPreset.width});
     } else if(ev.tok==="arp"){
       /* Arpeggio persis tab, nada-nadanya let-ring tumpang
          tindih (jalur suara bergantian, tidak saling memotong). */
       var arpStr=ev.midi>=64?5:ev.midi>=59?4:ev.midi>=55?3:2;
-      pluckMidi(arpStr, ev.midi+transpose, 0.6*vel, t,
+      pluckMidi(arpStr, ev.midi+transpose,
+        0.6*vel*(0.92+Math.random()*0.16), t,
         {warm:true, voice:20+(ev.voiceIdx||0)});
     } else if(ev.tok==="B"){
-      pluckMidi(played[0], arr[played[0]]+transpose, 0.85*vel, t, pickOpts(played[0]));
+      pluckMidi(played[0], arr[played[0]]+transpose,
+        0.85*vel*(0.92+Math.random()*0.16), t, pickOpts(played[0]));
     } else if(ev.tok==="p"){
       var top=played[played.length-1];
-      pluckMidi(top, capMidi(arr[top])+transpose, (ev.warm?0.58:0.62)*vel, t, pickOpts(top));
+      pluckMidi(top, capMidi(arr[top])+transpose,
+        (ev.warm?0.58:0.62)*vel*(0.9+Math.random()*0.2), t, pickOpts(top));
     } else if(ev.tok==="x"){
       var mid=played[Math.floor(played.length/2)];
-      pluckMidi(mid, arr[mid]+transpose, 0.45*vel, t, {mute:true, voice:10+mid});
+      pluckMidi(mid, arr[mid]+transpose,
+        0.45*vel*(0.88+Math.random()*0.24), t, {mute:true, voice:10+mid});
     } else if(/^[0-5]$/.test(ev.tok)){
       var si2=parseInt(ev.tok,10);
       if(arr[si2]<0){
@@ -13498,12 +13911,21 @@ three/build/three.module.js:
         played.forEach(function(p){ if(Math.abs(p-si2)<Math.abs(best-si2)) best=p; });
         si2=best;
       }
-      pluckMidi(si2, capMidi(arr[si2])+transpose, (ev.warm?0.64:0.68)*vel, t, pickOpts(si2));
+      pluckMidi(si2, capMidi(arr[si2])+transpose,
+        (ev.warm?0.64:0.68)*vel*(0.9+Math.random()*0.2), t, pickOpts(si2));
     } else {
       var up=(ev.tok==="U"||ev.tok==="u");
-      var order=up ? played.slice().reverse() : played;
+      var order=up ? played.slice().reverse() : played.slice();
+      /* Rake tidak selalu menyapu semua senar, dan pukulan
+         lemah sesekali jadi senar diredam di sela aksen. */
+      if(Math.random()<0.07 && order.length>4) order=order.slice(0,-1);
+      var humMute=ev.tok==="m" ||
+        ((ev.tok==="u"||ev.tok==="d") && Math.random()<0.09);
       var base=((ev.tok==="D"||ev.tok==="U") ? 0.56
-        : ev.tok==="m" ? 0.5 : 0.45)*(ev.warm?0.92:1);
+        : ev.tok==="m" ? 0.5 : 0.45)*(ev.warm?0.92:1)
+        *(humMute&&ev.tok!=="m" ? 0.8 : 1);
+      var gapB=(up?0.02:0.026)*(0.8+Math.random()*0.55);
+      var accelB=Math.random()<0.5, tStrum=t;
       order.forEach(function(si,i){
         /* Mode hemat: senar tengah genjrengan tanpa transient
            pick + panner terpisah — serangan senar pertama dan
@@ -13511,10 +13933,13 @@ three/build/three.module.js:
            hampir separuh. */
         var inner=perfLite && i>0 && i<order.length-1;
         pluckMidi(si, arr[si]+transpose,
-          base*vel*(1-i*(ev.warm?0.1:0.06)),
-          t+i*(up?0.02:0.026),
-          {voice:10+si, mute:ev.tok==="m", warm:!!ev.warm,
+          base*vel*(1-i*(ev.warm?0.1:0.06))
+            *(0.9+Math.random()*0.2),
+          tStrum,
+          {voice:10+si, mute:humMute, warm:!!ev.warm,
            noPick:inner, noPan:perfLite});
+        tStrum+=gapB*(0.8+Math.random()*0.45)
+          *(accelB ? 1-i*0.05 : 1+i*0.04);
       });
     }
   }
@@ -13532,7 +13957,13 @@ three/build/three.module.js:
   }
   function heroDrum(type, vel, when){
     if(!actx || !drumNoise) return;
-    var out=bandBus||master, t=when;
+    /* Posisi drum di ruangan: kick tengah, snare nyaris
+       tengah, hat agak kanan, crash bergantian sisi. */
+    var out=humPan(bandBus||master,
+      (type==="hat"||type==="hatOpen") ? 0.16
+      : type==="snare" ? -0.05
+      : type==="crash" ? (Math.random()<0.5?-0.32:0.32) : 0);
+    var t=when;
     /* Level + karakter drum preset lagu: Oasis besar dan panjang,
        folk kering pendek, Rex lo-fi gelap. */
     vel*=currentPreset.drum;
@@ -13540,7 +13971,7 @@ three/build/three.module.js:
     if(type==="kick"){
       var osc=actx.createOscillator(), g=actx.createGain();
       osc.type="sine";
-      osc.frequency.setValueAtTime(155,t);
+      osc.frequency.setValueAtTime(148+Math.random()*14,t);
       osc.frequency.exponentialRampToValueAtTime(47,t+0.11*dSize);
       g.gain.setValueAtTime(0.95*vel,t);
       g.gain.exponentialRampToValueAtTime(0.001,t+0.26*dSize);
@@ -13550,13 +13981,15 @@ three/build/three.module.js:
       var click=heroNoiseSrc(t,0.03), cf=actx.createBiquadFilter(),
           cg=actx.createGain();
       cf.type="highpass"; cf.frequency.value=1200;
-      cg.gain.setValueAtTime(0.18*vel,t);
+      cg.gain.setValueAtTime(0.18*vel*(0.8+Math.random()*0.4),t);
       cg.gain.exponentialRampToValueAtTime(0.001,t+0.03);
       click.connect(cf); cf.connect(cg); cg.connect(out);
     } else if(type==="snare"){
       var n=heroNoiseSrc(t,0.16*dSize), bp=actx.createBiquadFilter(),
           ng=actx.createGain();
-      bp.type="bandpass"; bp.frequency.value=currentPreset.snareHz; bp.Q.value=0.7;
+      bp.type="bandpass";
+      bp.frequency.value=currentPreset.snareHz
+        *(0.94+Math.random()*0.12); bp.Q.value=0.7;
       ng.gain.setValueAtTime(0.55*vel,t);
       ng.gain.exponentialRampToValueAtTime(0.001,t+0.15*dSize);
       n.connect(bp); bp.connect(ng); ng.connect(out);
@@ -13565,8 +13998,19 @@ three/build/three.module.js:
         sSend.gain.value=presetRevSend(0.35);
         ng.connect(sSend); sSend.connect(convolver);
       }
+      /* Serangan stik: klik kayu sangat singkat di atas
+         desis kulit snare-nya. Mati di mode hemat. */
+      if(!perfLite){
+        var st=heroNoiseSrc(t,0.02), sf=actx.createBiquadFilter(),
+            sg=actx.createGain();
+        sf.type="highpass"; sf.frequency.value=2600;
+        sg.gain.setValueAtTime(0.1*vel*(0.8+Math.random()*0.4),t);
+        sg.gain.exponentialRampToValueAtTime(0.001,t+0.014);
+        st.connect(sf); sf.connect(sg); sg.connect(out);
+      }
       var body=actx.createOscillator(), bg=actx.createGain();
-      body.type="triangle"; body.frequency.value=196;
+      body.type="triangle";
+      body.frequency.value=185+Math.random()*22;
       bg.gain.setValueAtTime(0.28*vel,t);
       bg.gain.exponentialRampToValueAtTime(0.001,t+0.09);
       body.connect(bg); bg.connect(out);
@@ -13575,14 +14019,23 @@ three/build/three.module.js:
       var open=type==="hatOpen", dur=(open?0.34:0.055)*dSize;
       var hn=heroNoiseSrc(t,dur), hf=actx.createBiquadFilter(),
           hg=actx.createGain();
-      hf.type="highpass"; hf.frequency.value=currentPreset.hatHz;
+      hf.type="highpass";
+      hf.frequency.value=currentPreset.hatHz
+        *(0.95+Math.random()*0.1);
       hg.gain.setValueAtTime((open?0.24:0.17)*vel,t);
-      hg.gain.exponentialRampToValueAtTime(0.001,t+dur);
+      hg.gain.exponentialRampToValueAtTime(0.001,
+        t+dur*(0.85+Math.random()*0.35));
       hn.connect(hf); hf.connect(hg); hg.connect(out);
+      if(convolver && !perfLite){ /* hat ikut bernapas di ruangan */
+        var hSend=actx.createGain();
+        hSend.gain.value=presetRevSend(0.12);
+        hg.connect(hSend); hSend.connect(convolver);
+      }
     } else if(type==="crash"){
       var cn=heroNoiseSrc(t,1.4*dSize), cf2=actx.createBiquadFilter(),
           cg2=actx.createGain();
-      cf2.type="highpass"; cf2.frequency.value=5200;
+      cf2.type="highpass";
+      cf2.frequency.value=4900+Math.random()*700;
       cg2.gain.setValueAtTime(0.3*vel,t);
       cg2.gain.exponentialRampToValueAtTime(0.001,t+1.35*dSize);
       cn.connect(cf2); cf2.connect(cg2); cg2.connect(out);
@@ -13610,23 +14063,53 @@ three/build/three.module.js:
               : [["triangle",1],["sine",0.7]]).forEach(function(cfg){
       var osc=actx.createOscillator(), og=actx.createGain();
       osc.type=cfg[0]; osc.frequency.value=freq;
+      /* Senar bass mulai sedikit tajam lalu menetap. */
+      osc.detune.setValueAtTime(3+Math.random()*4,t);
+      osc.detune.setTargetAtTime(0,t,0.06);
       og.gain.value=cfg[1];
       osc.connect(og); og.connect(lp);
       osc.start(t); osc.stop(t+dur+0.25);
     });
+    /* Bunyi jari/pick menyentuh senar bass: thump gelap
+       singkat. Mati di mode hemat. */
+    if(!perfLite && drumNoise){
+      var fs=heroNoiseSrc(t,0.04), ff=actx.createBiquadFilter(),
+          fg=actx.createGain();
+      ff.type="lowpass"; ff.frequency.value=900;
+      fg.gain.setValueAtTime(0.05*vel*(0.8+Math.random()*0.4),t);
+      fg.gain.exponentialRampToValueAtTime(0.001,t+0.03);
+      fs.connect(ff); ff.connect(fg); fg.connect(out);
+    }
   }
   function heroPadNote(midi, vel, when, dur){
     if(!actx) return;
-    var out=bandBus||master, t=when;
+    /* Nada pad melebar mengikuti tingginya: rendah kiri,
+       tinggi kanan — strings tidak menumpuk di tengah. */
+    var out=humPan(bandBus||master,
+      Math.max(-0.4,Math.min(0.4,(midi-57)/24))), t=when;
     var freq=440*Math.pow(2,(midi+transpose-69)/12);
     var osc=actx.createOscillator(), lp=actx.createBiquadFilter(),
         g=actx.createGain();
     osc.type="triangle"; osc.frequency.value=freq;
-    lp.type="lowpass"; lp.frequency.value=currentPreset.padTone; lp.Q.value=0.4;
+    osc.detune.value=(Math.random()-0.5)*7;
+    lp.type="lowpass";
+    lp.frequency.value=currentPreset.padTone
+      *(0.92+Math.random()*0.16); lp.Q.value=0.4;
     g.gain.setValueAtTime(0,t);
-    g.gain.linearRampToValueAtTime(0.045*vel*currentPreset.pad,t+Math.min(0.25,dur*0.3));
+    g.gain.linearRampToValueAtTime(0.045*vel*currentPreset.pad,
+      t+Math.min(0.25,dur*0.3)*(0.8+Math.random()*0.5));
     g.gain.setTargetAtTime(0,t+Math.max(0.05,dur-0.12),0.07);
     osc.connect(lp); lp.connect(g); g.connect(out);
+    if(!perfLite){
+      /* Pasangan detune tipis: pad-nya bernapas seperti
+         seksi strings, bukan satu osilator datar. */
+      var osc2=actx.createOscillator(), og2=actx.createGain();
+      osc2.type="triangle"; osc2.frequency.value=freq;
+      osc2.detune.value=6+Math.random()*4;
+      og2.gain.value=0.45;
+      osc2.connect(og2); og2.connect(lp);
+      osc2.start(t); osc2.stop(t+dur+0.4);
+    }
     if(convolver){ /* pad/strings hidup di ruang preset lagu */
       var pSend=actx.createGain();
       pSend.gain.value=presetRevSend(0.5);
@@ -13636,7 +14119,19 @@ three/build/three.module.js:
   }
   function heroBandSound(ev, when){
     var v=ev.vel*presetDyn(ev.kind);
-    if(ev.type==="bass") heroBassNote(ev.midi, v, when, ev.dur||0.3);
+    /* Humanisasi band: tiap instrumen geser sendiri-sendiri
+       (kick maju, snare laid-back, bass mengunci kick, hat
+       mengayun swing preset), velocity bernapas per pukulan.
+       Dibatasi supaya puncak tidak pernah jauh di atas
+       sebelumnya — limiter tetap penjaga akhir. */
+    var eighthB=hero.bpm ? 30/hero.bpm : 0.25;
+    var hum=humApply(ev.t/eighthB,ev.type,eighthB,
+      (hero.bars&&hero.bars[0]&&hero.bars[0].len===6)?0.3:1);
+    v=Math.min(1.3,v*hum.velMul);
+    when=Math.max(actx.currentTime+0.002,when+hum.off);
+    if(ev.type==="bass")
+      heroBassNote(ev.midi, v, when,
+        (ev.dur||0.3)*(0.85+Math.random()*0.35));
     else if(ev.type==="pad"){
       /* Mode hemat: pad dua nada (akar+kelima), nada ketiga
          dilewati — warna strings-nya tetap terasa. */
@@ -14212,6 +14707,7 @@ three/build/three.module.js:
     hero.score=0; hero.combo=0; hero.maxCombo=0; hero.judged=0;
     hero.counts={perfect:0, good:0, miss:0};
     hero.backingIdx=0; hero.bandIdx=0; hero.missIdx=0; hero.barIdx=-1;
+    heroBackingPrevChord=null;
     hero.particles=[]; hero.countLast=99; hero.paused=false;
     hero.lastProgress=-1; hero.frameN=0; hero.frameSlow=0;
     hero.frameLast=0;
