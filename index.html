@@ -789,6 +789,41 @@
     border:1.5px solid var(--line-strong); border-radius:11px; padding:9px 13px;
     font-weight:800; min-height:46px; font-size:.9rem}
   .hero-sync-bar button:hover{border-color:var(--ink)}
+  .hero-file-panel h4{font-family:"Bricolage Grotesque",sans-serif;
+    font-size:.98rem; margin:18px 0 6px}
+  .hero-lib-storage{font-size:.84rem; margin:0 0 10px}
+  .hero-lib-list{display:flex; flex-direction:column; gap:8px; margin:0 0 6px}
+  .hero-lib-item{display:flex; gap:8px; align-items:stretch}
+  .hero-lib-pick{flex:1; min-width:0; text-align:left; background:var(--surface);
+    color:var(--ink); border:1.5px solid var(--line-strong); border-radius:12px;
+    padding:10px 13px; min-height:56px; line-height:1.4}
+  .hero-lib-pick:hover{border-color:var(--ink)}
+  .hero-lib-pick[aria-pressed="true"]{border-color:var(--accent);
+    background:var(--accent-soft)}
+  .hero-lib-pick b{display:block; font-size:.94rem; overflow-wrap:anywhere}
+  .hero-lib-pick span{display:block; color:var(--muted); font-size:.82rem;
+    font-weight:600}
+  .hero-lib-del{background:var(--surface); color:var(--accent);
+    border:1.5px solid var(--line-strong); border-radius:12px; padding:10px 13px;
+    font-weight:800; min-height:56px; font-size:.88rem; flex:none}
+  .hero-lib-del:hover{border-color:var(--accent)}
+  .hero-lib-empty{color:var(--muted); font-size:.9rem; margin:0 0 6px}
+  .hero-wave-wrap{position:relative; background:var(--wood); border-radius:12px;
+    overflow:hidden; margin:0 0 6px}
+  .hero-wave-wrap canvas{display:block; width:100%; height:88px; cursor:pointer}
+  .hero-wave-playhead{position:absolute; top:0; bottom:0; width:2px; left:0;
+    background:var(--gold); pointer-events:none; opacity:0}
+  .hero-wave-info{font-size:.84rem; margin:0 0 4px}
+  .hero-bpm-val{font-family:"IBM Plex Mono",monospace; font-weight:600;
+    font-size:1.05rem; color:var(--accent)}
+  .hero-tap-big{width:100%; background:var(--accent); color:var(--accent-ink);
+    border:none; border-radius:14px; padding:14px 16px; font-weight:800;
+    font-size:1.02rem; min-height:60px; margin:0 0 10px}
+  .hero-tap-big:hover{background:var(--accent-hover)}
+  .hero-tap-big:disabled{opacity:.45; cursor:default}
+  .hero-cal-status{font-size:.88rem; margin:0 0 10px; min-height:1.4em}
+  .hero-click-toggle[aria-pressed="true"]{background:var(--accent);
+    color:var(--accent-ink); border-color:var(--accent)}
 
   /* ---------- Dua mode: Main Gitar / Senara Hero ---------- */
   body[data-view="awal"] .view-gitar,
@@ -1329,30 +1364,73 @@
     <p class="hero-info" id="heroInfo"></p>
     <div class="hero-file-panel" id="heroFilePanel" hidden>
       <h3>Pakai file lagu sendiri</h3>
-      <p>Pilih file MP3/audio lagu yang sama dari HP-mu — chart nada (part Melodi atau Ritme/Chord yang kamu pilih) berjalan sinkron mengikuti tempo dan struktur lagu terpilih di atas. <b>File tersimpan hanya di perangkat ini:</b> sekali dipilih, file-nya disimpan di penyimpanan browser perangkat ini (IndexedDB) per lagu, jadi kunjungan berikutnya otomatis termuat tanpa pilih ulang. File <b>tidak diunggah ke server</b>, tidak ditanam di web ini, dan tidak ikut terbawa ke perangkat lain — hapus kapan pun lewat tombol <b>Hapus file tersimpan</b>.</p>
+      <p>Pilih file MP3/audio lagu yang sama dari HP-mu — chart nada (part Melodi atau Ritme/Chord yang kamu pilih) berjalan sinkron mengikuti tempo dan struktur lagu terpilih di atas. <b>File tersimpan hanya di perangkat ini</b> sebagai perpustakaan lagu (IndexedDB): sekali dipilih, file beserta BPM dan offset kalibrasinya tersimpan, jadi kunjungan berikutnya tinggal pilih dari daftar di bawah tanpa upload ulang. File <b>tidak diunggah ke server</b>, tidak ditanam di web ini, dan tidak ikut terbawa ke perangkat lain.</p>
+      <h4>Perpustakaan file laguku</h4>
+      <p class="hero-lib-storage" id="heroLibStorage">Memuat daftar file tersimpan…</p>
+      <div class="hero-lib-list" id="heroLibList"></div>
+      <p class="hero-lib-empty" id="heroLibEmpty" hidden>Belum ada file tersimpan. Pilih file lagu di bawah — file itu langsung masuk perpustakaan perangkat ini.</p>
       <div class="hero-file-row">
-        <label class="hero-file-pick">Pilih file lagu<input type="file" id="heroFileInput" accept="audio/*,.mp3,.m4a,.wav,.ogg"></label>
+        <label class="hero-file-pick">Tambah file lagu<input type="file" id="heroFileInput" accept="audio/*,.mp3,.m4a,.wav,.ogg"></label>
         <span class="hero-file-name" id="heroFileName"><span>Belum ada file dipilih.</span></span>
-        <button type="button" class="hero-file-btn" id="heroFileRemove" hidden>Hapus file tersimpan</button>
+        <button type="button" class="hero-file-btn" id="heroFileRemove" hidden>Hapus file terpilih</button>
       </div>
       <div class="hero-file-row">
         <button type="button" class="hero-file-btn" id="heroPreviewBtn" disabled>▶ Putar pratinjau</button>
         <button type="button" class="hero-file-btn" id="heroPreviewStartBtn" disabled>Dengar dari titik awal chart</button>
-        <button type="button" class="hero-file-btn" id="heroTapBtn" disabled>Ketuk kalibrasi</button>
+        <button type="button" class="hero-file-btn" id="heroTapBtn" disabled>Ketuk titik awal</button>
       </div>
-      <p>Kalibrasi: putar pratinjau, lalu tekan <b>Ketuk kalibrasi</b> tepat saat intro/birama pertama lagu mulai terdengar — titik itu jadi awal chart. Selagi main, tombol ketuk yang sama (di bawah arena) menggeser sinkronisasi ke ketukan terdekat, dan tombol ± di bawah ini menggesernya halus. Lagu yang ditandai <b>terselaraskan dengan file referensi</b> di atas arena offset-nya sudah terpasang otomatis; kamu tetap bisa menggesernya, dan <b>Reset preset</b> mengembalikannya.</p>
-      <div class="hero-offset-head"><b>Offset sinkronisasi</b><span class="hero-offset-val" id="heroOffsetVal">0 ms</span></div>
-      <input type="range" id="heroOffsetRange" min="-1000" max="15000" step="10" value="0" aria-label="Offset sinkronisasi dalam milidetik">
+      <div class="hero-wave-wrap" id="heroWaveWrap" hidden>
+        <canvas id="heroWaveCanvas" aria-label="Bentuk gelombang file lagu dengan garis ketukan. Ketuk untuk memindah posisi pratinjau."></canvas>
+        <div class="hero-wave-playhead" id="heroWavePlayhead" aria-hidden="true"></div>
+      </div>
+      <p class="hero-wave-info" id="heroWaveInfo" hidden></p>
+      <h4>Kalibrasi lagu ini</h4>
+      <p>Offset dan BPM di bawah <b>tersimpan otomatis per file</b> di perpustakaan — dibuka lagi nanti, lagu langsung sinkron tanpa kalibrasi ulang. Putar pratinjau, lalu tekan <b>Ketuk titik awal</b> tepat saat ketukan pertama lagu terdengar; titik itu jadi awal chart. Garis emas di gelombang adalah grid ketukan menurut BPM + offset — geser sampai garisnya menempel di hentakan lagu. Lagu bertanda <b>terselaraskan dengan file referensi</b> offset-nya sudah terpasang otomatis; <b>Reset preset</b> mengembalikannya.</p>
+      <div class="hero-offset-head"><b>Offset lagu (ketukan pertama)</b><span class="hero-offset-val" id="heroOffsetVal">0 ms</span></div>
+      <input type="range" id="heroOffsetRange" min="-1000" max="15000" step="5" value="0" aria-label="Offset lagu dalam milidetik">
       <div class="hero-offset-btns">
-        <button type="button" class="hero-offset-delta" data-delta="-500">−500 ms</button>
         <button type="button" class="hero-offset-delta" data-delta="-100">−100 ms</button>
         <button type="button" class="hero-offset-delta" data-delta="-10">−10 ms</button>
+        <button type="button" class="hero-offset-delta" data-delta="-1">−1 ms</button>
+        <button type="button" class="hero-offset-delta" data-delta="1">+1 ms</button>
         <button type="button" class="hero-offset-delta" data-delta="10">+10 ms</button>
         <button type="button" class="hero-offset-delta" data-delta="100">+100 ms</button>
-        <button type="button" class="hero-offset-delta" data-delta="500">+500 ms</button>
         <button type="button" id="heroOffsetReset">Reset preset</button>
       </div>
-      <audio id="heroFileAudio" preload="metadata" hidden></audio>
+      <div class="hero-offset-head"><b>Tempo file</b><span class="hero-bpm-val" id="heroBpmVal">– BPM</span></div>
+      <p>Ketuk <b>Tap Tempo</b> mengikuti ketukan lagu selagi pratinjau diputar (di desktop bisa pakai tombol <span class="hero-keys"><i>T</i></span>), minimal 5 ketukan. BPM ini dipakai menyelaraskan kecepatan chart dan grid ketukan di mode File laguku, jadi nada tidak makin meleset sampai akhir lagu.</p>
+      <button type="button" class="hero-tap-big" id="heroTapTempoBtn" disabled>Tap Tempo — ketuk mengikuti ketukan lagu</button>
+      <p class="hero-cal-status" id="heroTapTempoInfo" aria-live="polite"></p>
+      <div class="hero-offset-btns">
+        <button type="button" class="hero-bpm-delta" data-bpm-delta="-1">−1</button>
+        <button type="button" class="hero-bpm-delta" data-bpm-delta="-0.5">−0,5</button>
+        <button type="button" class="hero-bpm-delta" data-bpm-delta="-0.1">−0,1</button>
+        <button type="button" class="hero-bpm-delta" data-bpm-delta="0.1">+0,1</button>
+        <button type="button" class="hero-bpm-delta" data-bpm-delta="0.5">+0,5</button>
+        <button type="button" class="hero-bpm-delta" data-bpm-delta="1">+1</button>
+        <button type="button" id="heroBpmHalf">0,5×</button>
+        <button type="button" id="heroBpmDouble">2×</button>
+        <button type="button" id="heroBpmAuto" disabled>Deteksi BPM otomatis (perkiraan)</button>
+        <button type="button" id="heroBpmReset">Reset BPM katalog</button>
+      </div>
+      <div class="hero-file-row">
+        <button type="button" class="hero-file-btn hero-click-toggle" id="heroClickToggle" aria-pressed="false">Klik metronom: mati</button>
+      </div>
+      <p>Nyalakan <b>klik metronom</b> selagi pratinjau atau main buat mengecek grid ketukan: kliknya harus menempel persis di ketukan lagu dari awal sampai menit terakhir. Kalau di akhir lagu kliknya mendahului atau tertinggal, geser BPM halus (±0,1) sampai rapat lagi.</p>
+      <h4>Kalibrasi perangkat (global)</h4>
+      <p>Delay keluaran suara perangkat ini — terutama <b>Bluetooth/earphone nirkabel</b> — berlaku buat semua lagu dan tersimpan di perangkat ini. Kalau nada terasa selalu datang terlambat dari bunyinya, naikkan offset global ini; kalau nada datang duluan, turunkan.</p>
+      <div class="hero-offset-head"><b>Offset global perangkat</b><span class="hero-offset-val" id="heroGlobalVal">0 ms</span></div>
+      <input type="range" id="heroGlobalRange" min="-300" max="800" step="5" value="0" aria-label="Offset global perangkat dalam milidetik">
+      <div class="hero-offset-btns">
+        <button type="button" class="hero-global-delta" data-global-delta="-10">−10 ms</button>
+        <button type="button" class="hero-global-delta" data-global-delta="-1">−1 ms</button>
+        <button type="button" class="hero-global-delta" data-global-delta="1">+1 ms</button>
+        <button type="button" class="hero-global-delta" data-global-delta="10">+10 ms</button>
+        <button type="button" id="heroGlobalReset">Reset 0 ms</button>
+      </div>
+      <button type="button" class="hero-file-btn" id="heroGlobalCalStart">Mulai kalibrasi ketuk (metronom)</button>
+      <button type="button" class="hero-tap-big" id="heroGlobalCalTap" hidden>Ketuk di sini pas bunyi tik</button>
+      <p class="hero-cal-status" id="heroGlobalCalInfo" aria-live="polite"></p>
     </div>
     <div class="hero-stage" id="heroStage">
       <canvas id="heroCanvas" aria-label="Arena Senara Hero. Lima jalur berwarna; ketuk jalur atau tekan tombol D F G H J saat nada menyentuh garis pukul. Nada berekor panjang ditekan lalu ditahan jalurnya sampai ekornya habis. Di part Melodi, jalur kiri nada rendah dan jalur kanan nada tinggi."></canvas>
@@ -1407,7 +1485,7 @@
         <button type="button" id="heroStopBtn" hidden>■ Berhenti</button>
       </div>
     </div>
-    <details class="hero-help"><summary>Cara main &amp; catatan jujur</summary><p class="hint"><b>Cara main:</b> di HP, <b>ketuk jalur</b> tepat saat nada menyentuh lingkaran di garis pukul. <b>Nada panjang</b> tampil berekor mengikuti durasi aslinya — nada vokal/lead yang ditahan dan chord yang dibiarkan berdengung: tekan kepalanya lalu <b>tahan jalur itu</b> (jari di HP, tombol di desktop) selama ekornya lewat; skor tick berjalan dan combo terjaga, ekor yang ditahan sampai ujung memberi bonus. Melepas di tengah menghentikan tick dan menurunkan penilaian, tapi combo tidak langsung putus, dan kamu bisa menyambung lagi sebentar sesudahnya — tingkat <b>Santai</b> paling toleran. Di desktop pakai tombol <span class="hero-keys"><i>D</i><i>F</i><i>G</i><i>H</i><i>J</i></span> atau <span class="hero-keys"><i>1</i><i>2</i><i>3</i><i>4</i><i>5</i></span> dari jalur kiri ke kanan; <b>Spasi</b> atau <b>P</b> untuk jeda. <b>Part Melodi:</b> chart-nya mengikuti garis vokal/lead lagu — kontur naik-turun dan ritme frasanya per bagian (intro, verse, chorus, bridge, outro) — dan jalurnya dipetakan dari tinggi nada: <b>rendah di kiri, tinggi di kanan</b>, jadi tanganmu ikut menggambar melodinya. Nada yang kena membunyikan nada melodi itu menonjol di atas backing-nya — dinyanyikan <b>vokal sintesis</b> (pilihan Bunyi melodi: Vokal, bawaan) di register vokal asli lagunya, atau dimainkan lead gitar bila kamu memilih Gitar; keduanya bisa diganti selagi main. Vokal sintesis ini mengikuti melodi aslinya, <b>bukan rekaman vokal artis</b> — rekaman asli hanya terdengar lewat mode File lagumu. Bagian intro riff/lead tetap bunyi gitar, glockenspiel No Surprises tetap bell di intro/interlude/outro, dan Someone Like You pengiringnya tetap piano dengan garis vokalnya dinyanyikan vokal perempuan. Yang meleset bunyinya redup dan combo putus. <b>Part Ritme/Chord:</b> chart-nya mengikuti pola genjreng/petikan chord lagu seperti sebelumnya. Musiknya dua pilihan: <b>Band Senara</b> — drum, bass, dan gitar sintesis yang mengikuti chord, pola, dan energi tiap bagian (verse lebih pelan, chorus lebih penuh) — atau <b>File laguku</b>, file audio dari perangkatmu yang diputar lokal, tersimpan hanya di perangkat ini (IndexedDB, per lagu — otomatis termuat lagi kunjungan berikutnya, bisa dihapus kapan pun), dan tidak diunggah ke mana pun, dengan offset dan ketuk kalibrasi buat menyelaraskan intro rekamannya; lagu bertanda terselaraskan offset-nya terpasang otomatis. <b>Catatan jujur:</b> tiap lagu ditandai di atas arena. Sebelas lagu andalan — lima lagu Dongker, Menghapus Jejakmu, Wonderwall, No Surprises, Creep, Let Down, dan Someone Like You — bertanda <b>Chart: riset tab</b>: chord per bagian, pola ritme khas, dan garis melodi per bagiannya disusun dari tab Ultimate Guitar, tab intro/lead publik, letter-notes, dan not angka yang terdokumentasi (sumber melodi tiap lagu ditulis di info lagu; untuk Dongker sumber nada vokal persisnya tidak ditemukan di publik, jadi garis vokalnya disusun nada-per-nada dari nada chord yang berjalan mengikuti frasa lirik tab, dan itu dikatakan apa adanya). Bunyi pengiring sebelas lagu itu juga mengikuti karakter rekamannya masing-masing — balada dan folk drumnya pelan, intro Wonderwall gitar saja, No Surprises arpeggio bentuk D capo 3 dengan drum lullaby sangat pelan dan warna glockenspiel sangat tipis di intro/interlude/outro, garis vokalnya di register vokal aslinya (Kisah Sedih Kontemporer mayoritas F#3–B3 dengan puncak D4–E4, dicek dari analisis pitch rekaman aslinya; Thom Yorke dan vokal Indonesia pria rendah, Liam Gallagher tengah, Adele perempuan), Someone Like You piano tanpa drum dengan vokal perempuan di atasnya — bukan satu band generik buat semua lagu. Lagu lain bertanda <b>Melodi: pendekatan chord</b>: garisnya disusun dari nada chord yang sedang berjalan + tangga nada kunci lagunya. Semuanya bukan transkripsi nada-per-nada persis rekamannya, dan di mode file chart-nya mengikuti tempo/struktur katalog. Lagu berjalan intro sampai outro, lalu berhenti.</p></details>
+    <details class="hero-help"><summary>Cara main &amp; catatan jujur</summary><p class="hint"><b>Cara main:</b> di HP, <b>ketuk jalur</b> tepat saat nada menyentuh lingkaran di garis pukul. <b>Nada panjang</b> tampil berekor mengikuti durasi aslinya — nada vokal/lead yang ditahan dan chord yang dibiarkan berdengung: tekan kepalanya lalu <b>tahan jalur itu</b> (jari di HP, tombol di desktop) selama ekornya lewat; skor tick berjalan dan combo terjaga, ekor yang ditahan sampai ujung memberi bonus. Melepas di tengah menghentikan tick dan menurunkan penilaian, tapi combo tidak langsung putus, dan kamu bisa menyambung lagi sebentar sesudahnya — tingkat <b>Santai</b> paling toleran. Di desktop pakai tombol <span class="hero-keys"><i>D</i><i>F</i><i>G</i><i>H</i><i>J</i></span> atau <span class="hero-keys"><i>1</i><i>2</i><i>3</i><i>4</i><i>5</i></span> dari jalur kiri ke kanan; <b>Spasi</b> atau <b>P</b> untuk jeda. <b>Part Melodi:</b> chart-nya mengikuti garis vokal/lead lagu — kontur naik-turun dan ritme frasanya per bagian (intro, verse, chorus, bridge, outro) — dan jalurnya dipetakan dari tinggi nada: <b>rendah di kiri, tinggi di kanan</b>, jadi tanganmu ikut menggambar melodinya. Nada yang kena membunyikan nada melodi itu menonjol di atas backing-nya — dinyanyikan <b>vokal sintesis</b> (pilihan Bunyi melodi: Vokal, bawaan) di register vokal asli lagunya, atau dimainkan lead gitar bila kamu memilih Gitar; keduanya bisa diganti selagi main. Vokal sintesis ini mengikuti melodi aslinya, <b>bukan rekaman vokal artis</b> — rekaman asli hanya terdengar lewat mode File lagumu. Bagian intro riff/lead tetap bunyi gitar, glockenspiel No Surprises tetap bell di intro/interlude/outro, dan Someone Like You pengiringnya tetap piano dengan garis vokalnya dinyanyikan vokal perempuan. Yang meleset bunyinya redup dan combo putus. <b>Part Ritme/Chord:</b> chart-nya mengikuti pola genjreng/petikan chord lagu seperti sebelumnya. Musiknya dua pilihan: <b>Band Senara</b> — drum, bass, dan gitar sintesis yang mengikuti chord, pola, dan energi tiap bagian (verse lebih pelan, chorus lebih penuh) — atau <b>File laguku</b>, file audio dari perangkatmu yang diputar lokal dan tersimpan hanya di perangkat ini sebagai <b>perpustakaan lagu</b> (IndexedDB — kunjungan berikutnya tinggal pilih dari daftar tanpa upload ulang, bisa dihapus per lagu), tidak diunggah ke mana pun. Kalibrasinya dua lapis: <b>offset + BPM per file</b> (ketuk titik awal, Tap Tempo, gelombang + grid ketukan, klik metronom buat mengecek drift sampai akhir lagu; semuanya tersimpan otomatis per file) dan <b>offset global perangkat</b> buat delay Bluetooth, lengkap dengan kalibrasi ketuk metronom. Lagu bertanda terselaraskan offset-nya terpasang otomatis. <b>Catatan jujur:</b> tiap lagu ditandai di atas arena. Sebelas lagu andalan — lima lagu Dongker, Menghapus Jejakmu, Wonderwall, No Surprises, Creep, Let Down, dan Someone Like You — bertanda <b>Chart: riset tab</b>: chord per bagian, pola ritme khas, dan garis melodi per bagiannya disusun dari tab Ultimate Guitar, tab intro/lead publik, letter-notes, dan not angka yang terdokumentasi (sumber melodi tiap lagu ditulis di info lagu; untuk Dongker sumber nada vokal persisnya tidak ditemukan di publik, jadi garis vokalnya disusun nada-per-nada dari nada chord yang berjalan mengikuti frasa lirik tab, dan itu dikatakan apa adanya). Bunyi pengiring sebelas lagu itu juga mengikuti karakter rekamannya masing-masing — balada dan folk drumnya pelan, intro Wonderwall gitar saja, No Surprises arpeggio bentuk D capo 3 dengan drum lullaby sangat pelan dan warna glockenspiel sangat tipis di intro/interlude/outro, garis vokalnya di register vokal aslinya (Kisah Sedih Kontemporer mayoritas F#3–B3 dengan puncak D4–E4, dicek dari analisis pitch rekaman aslinya; Thom Yorke dan vokal Indonesia pria rendah, Liam Gallagher tengah, Adele perempuan), Someone Like You piano tanpa drum dengan vokal perempuan di atasnya — bukan satu band generik buat semua lagu. Lagu lain bertanda <b>Melodi: pendekatan chord</b>: garisnya disusun dari nada chord yang sedang berjalan + tangga nada kunci lagunya. Semuanya bukan transkripsi nada-per-nada persis rekamannya, dan di mode file chart-nya mengikuti tempo/struktur katalog. Lagu berjalan intro sampai outro, lalu berhenti.</p></details>
   </section>
 
   <section class="card guide view-shared" id="panduan" aria-labelledby="guideTitle">
@@ -1426,7 +1504,7 @@
       <div class="guide-item"><span class="guide-num" aria-hidden="true">6</span><div><h3>Sumber chord &amp; kunci asli</h3><p>Lagu-lagu katalog punya tautan sumbernya di bawah urutan chord — umumnya tab <b>Ultimate Guitar</b> versi original, khusus No Surprises cover tab+chord <b>GuitarZero2Hero</b> dan Let Down tutorial chord mudah <b>Sinta Nz</b> di YouTube — dan progresinya mengikuti sumber tersebut. Bila isi tab tidak terbaca penuh dari luar, progresi dicocokkan dengan aransemen yang sama dari sumber chord publik dan capo disimpulkan dari bentuk chord serta kunci asli rekaman — jadi tidak semua capo terverifikasi langsung dari header tab UG. Pola genjreng/petikan ditandai <b>hasil riset tab/tutorial</b> bila tab-nya memang memuat cara memainkannya (mis. intro Menghapus Jejakmu, Rumah Ke Rumah, Desember, Sebelah Mata, arpeggio Street Spirit, genjrengan DD UUDU Let Down, genjreng Wonderwall, arpeggio piano Someone Like You), dan <b>pendekatan karakter</b> bila Ultimate Guitar tidak mencantumkan pola genjreng — yang terakhir meniru rasa rekamannya, bukan transkripsi persis. Bila tab memakai capo (misalnya Kata Mereka capo 2 bentuk G, Berjalan Lebih Jauh capo 3 bentuk A, Best Friend capo 2 bentuk E, Television capo 5 bentuk C, Hannah Montana capo 3 bentuk D, Wonderwall capo 2 bentuk Em7, No Surprises bentuk D capo 3 dari cover GuitarZero2Hero, Let Down bentuk G capo 2 dari tutorial Sinta Nz), Senara membuka lagu itu <b>dengan capo tersebut terpasang</b>: yang ditampilkan besar adalah bentuk chord tab-nya, sedangkan yang berbunyi tetap nada asli rekaman. Khusus <b>Lautan Bunga Warna Terang</b>: chord-nya dari tab Ultimate Guitar tanpa capo (kunci asli F#m), dan capo fret 2 bentuk Cmaj7–B7–Am7 yang terpasang saat lagu dibuka berasal dari tutorial akustiknya, bukan dari tab UG. Seluruh katalog juga dicek silang dengan <b>riset AI per lagu</b> (24 Des 2026): yang cocok dicatat di info lagu, yang berbeda hanya diterapkan bila terverifikasi sumber publik — hasil riset AI yang bertentangan dengan tab/sumber publik tidak dipakai, dan itu dikatakan apa adanya di info tiap lagu. Tempo bertanda <b>± / estimasi</b> berarti sumber publiknya berbeda-beda — geser slider-nya hingga nyaman di suaramu.</p></div></div>
       <div class="guide-item"><span class="guide-num" aria-hidden="true">7</span><div><h3>Bagian Naif di Kisah Sedih Kontemporer</h3><p>Chorus lagu ini menyisipkan interpolasi <b>“Air dan Api”</b> dari Naif. Perhatikan chord intro/verse-nya: <b>G–B7–Am7–D7</b>, bukan B–Am–D polos — di situlah letak fals-nya bila tertukar. Genjrengannya rapat eighth-note beraksen tiap ketukan dengan sinkop di akhir birama.</p></div></div>
       <div class="guide-item"><span class="guide-num" aria-hidden="true">8</span><div><h3>Capo: bentuk vs bunyi</h3><p>Kontrol <b>Capo</b> di panel gitar (fret 0–7, slider atau tombol −/+) bekerja seperti capo beneran. Lagu tetap berbunyi di kunci aslinya, tetapi <b>bentuk chord yang ditampilkan turun sesuai fret capo</b> — contohnya No Surprises berbunyi F, dengan capo 3 bentuknya D, Bbm menjadi Gm, Gm menjadi Em, C menjadi A, Bb menjadi G. Panel gitar, chip urutan chord, bar lirik, dan pad chord semuanya menampilkan <b>Bentuk · Bunyi</b>, dan garis hitam di senar menunjukkan posisi caponya. Setiap lagu membuka dengan <b>capo rekomendasi tab-nya</b> (Wonderwall 2, Television 5, Hannah Montana 3, lagu tanpa capo di tab-nya membuka di 0); tombol <b>Capo asli lagu</b> mengembalikan ke rekomendasi itu, <b>Reset</b> melepas capo. Bentuk yang paling enak dipencet biasanya yang chord-nya terbuka (C, G, D, A, E, Am, Em) — coba geser caponya sampai bentuknya ramah di jari, bunyinya tidak akan fals.</p></div></div>
-      <div class="guide-item"><span class="guide-num" aria-hidden="true">9</span><div><h3>Senara Hero — part Melodi &amp; Ritme/Chord</h3><p>Di bagian <b>Senara Hero</b>, semua 54 lagu katalog bisa dimainkan sebagai game lima jalur lengkap dengan musiknya, dalam dua part. <b>Part Melodi</b>: nada yang jatuh mengikuti garis vokal/lead lagu — kontur dan ritme frasanya berubah per bagian (intro, verse, chorus, bridge, outro) — dan jalurnya dipetakan dari tinggi nada, rendah di kiri dan tinggi di kanan; pukulan yang kena membunyikan nada melodi itu di atas backing — dinyanyikan vokal sintesis aaah/ooh (formant, vibrato alami masuk belakangan, napas tipis) di register vokal asli lagunya sebagai bunyi bawaan, atau dimainkan lead gitar clean dipick bila Bunyi melodi kamu pindah ke Gitar; bisa diganti selagi main buat membandingkan. Vokal sintesis ini mengikuti melodi aslinya, bukan rekaman vokal artis — rekaman asli hanya lewat File laguku. Intro riff/lead tetap gitar, glockenspiel No Surprises tetap bell, Someone Like You tetap piano pengiring dengan vokal perempuan menyanyikan garis vokalnya. Sebelas lagu andalan (lima Dongker, Menghapus Jejakmu, Wonderwall, No Surprises, Creep, Let Down, Someone Like You) chart-nya diriset sampai level tab dan ditandai <b>Chart: riset tab</b> di atas arena: chord per bagian persis tab-nya, pola ritme khasnya (genjrengan sinkop Wonderwall, arpeggio Creep + hentakan senar mati sebelum chorus, genjrengan DD UUDU bentuk G–D–Em–C capo 2 Let Down dengan motif arpeggio 5 nada intro/outro yang berputar melawan 4/4, arpeggio eighth-note bentuk D capo 3 No Surprises dari cover GuitarZero2Hero, D-D-U-U-D-U Disarankan di Bandung, power-chord break Lautan, arpeggio piano A–C#m/G#–F#m–D Someone Like You), dan garis melodi per bagian dari tab/letter-notes/not angka publik — untuk Dongker, yang sumber nada vokal persisnya tidak ditemukan di publik, garis vokalnya disusun dari nada chord yang berjalan mengikuti frasa liriknya di register vokal pria rendah dan ditandai apa adanya — kecuali Kisah Sedih Kontemporer, yang register dan kontur frasanya dicek dari analisis pitch rekaman aslinya. Lagu lain ditandai <b>Melodi: pendekatan chord</b> (nada chord + tangga nada kunci). Semuanya bukan transkripsi persis rekaman. <b>Part Ritme/Chord</b> memainkan pola genjreng/petikan chord-nya. Register melodi sebelas lagu andalan diaudit ke vokal artisnya — Dongker dan vokal Indonesia lain pria rendah (Kisah Sedih Kontemporer mayoritas F#3–B3, puncak D4–E4 dari analisis pitch rekaman aslinya, frasa verse bergerak F#3–G3–A3–B3 dan naik C#4/D4/E4 di ujung frasa, chorus Naif di wilayah yang sama), Thom Yorke rendah, Liam Gallagher tengah, Adele perempuan — tidak ada lagi melodi seoktaf terlalu tinggi yang terdengar seperti tukang es krim. Preset bunyi tiap lagu (model gitar, drive verse/chorus, EQ bass-mid-treble-presence, reverb, delay, chorus/tremolo, level bass/drum/pad/vokal, lebar stereo, dinamika verse ke chorus, dan master yang dinormalisasi antar lagu) aktif otomatis di mode chord maupun Hero; ganti model/drive manual kapan pun — pilihan manual menang sampai lagu diganti. Sebelas lagu andalan diperlakukan per lagu seperti rekamannya: register melodi/arpeggio di wilayah aslinya, timbre hangat sustain, pola ritme khas tiap lagu (verse palm mute Bertaruh Pada Api dan Menghapus Jejakmu, verse sparse Selepas Hujan, genjreng D-D-U-U-D-U Disarankan di Bandung), dan band-nya menyesuaikan — balada/folk drum pelan, intro Wonderwall gitar saja tanpa drum, No Surprises arpeggio eighth-note bentuk D capo 3 bunyi F (tanpa capo fret 5–6, lead tinggi fret 14–17) dengan drum lullaby sangat pelan dan warna glockenspiel sangat tipis hanya di intro/interlude/outro; garis vokalnya dinyanyikan vokal sintesis pria rendah, Someone Like You piano lembut di register aslinya tanpa drum dengan vokal perempuan di atasnya. Musiknya <b>Band Senara</b> (drum, bass, gitar pengiring sintesis mengikuti karakter tiap lagu) atau <b>File laguku</b> (file audio dari HP-mu, diputar lokal dan tersimpan hanya di perangkat ini per lagu — otomatis termuat lagi kunjungan berikutnya, tidak diunggah, tidak ikut ke perangkat lain, bisa dihapus lewat <b>Hapus file tersimpan</b>; selaraskan pakai <b>offset ± milidetik</b> atau <b>ketuk kalibrasi</b>, lagu bertanda terselaraskan offset-nya otomatis, jeda/ulang ikut mengendalikan file-nya) — keduanya jalan di kedua part. Ketuk jalur di HP atau tekan <b>D F G H J</b> (atau 1–5) di desktop tepat saat nada menyentuh garis pukul; <b>nada panjang berekor</b> (nada vokal/lead yang ditahan, chord let-ring/ring-out) ditekan lalu <b>ditahan jalurnya</b> sampai ekornya habis buat skor tick + bonus tahan penuh — melepas di tengah menurunkan penilaian tanpa langsung memutus combo, dan bisa disambung lagi sebentar sesudahnya. <b>Santai</b> nadanya jarang, jatuhnya pelan, dan ekornya paling toleran; <b>Ngebut</b> rapat dan cepat — di chart riset tab kerapatannya dari pola aslinya sendiri, bukan nada tambahan. Skor, combo, dan akurasi berjalan langsung, dan di akhir outro kamu dapat grade <b>S/A/B/C</b>.</p></div></div>
+      <div class="guide-item"><span class="guide-num" aria-hidden="true">9</span><div><h3>Senara Hero — part Melodi &amp; Ritme/Chord</h3><p>Di bagian <b>Senara Hero</b>, semua 54 lagu katalog bisa dimainkan sebagai game lima jalur lengkap dengan musiknya, dalam dua part. <b>Part Melodi</b>: nada yang jatuh mengikuti garis vokal/lead lagu — kontur dan ritme frasanya berubah per bagian (intro, verse, chorus, bridge, outro) — dan jalurnya dipetakan dari tinggi nada, rendah di kiri dan tinggi di kanan; pukulan yang kena membunyikan nada melodi itu di atas backing — dinyanyikan vokal sintesis aaah/ooh (formant, vibrato alami masuk belakangan, napas tipis) di register vokal asli lagunya sebagai bunyi bawaan, atau dimainkan lead gitar clean dipick bila Bunyi melodi kamu pindah ke Gitar; bisa diganti selagi main buat membandingkan. Vokal sintesis ini mengikuti melodi aslinya, bukan rekaman vokal artis — rekaman asli hanya lewat File laguku. Intro riff/lead tetap gitar, glockenspiel No Surprises tetap bell, Someone Like You tetap piano pengiring dengan vokal perempuan menyanyikan garis vokalnya. Sebelas lagu andalan (lima Dongker, Menghapus Jejakmu, Wonderwall, No Surprises, Creep, Let Down, Someone Like You) chart-nya diriset sampai level tab dan ditandai <b>Chart: riset tab</b> di atas arena: chord per bagian persis tab-nya, pola ritme khasnya (genjrengan sinkop Wonderwall, arpeggio Creep + hentakan senar mati sebelum chorus, genjrengan DD UUDU bentuk G–D–Em–C capo 2 Let Down dengan motif arpeggio 5 nada intro/outro yang berputar melawan 4/4, arpeggio eighth-note bentuk D capo 3 No Surprises dari cover GuitarZero2Hero, D-D-U-U-D-U Disarankan di Bandung, power-chord break Lautan, arpeggio piano A–C#m/G#–F#m–D Someone Like You), dan garis melodi per bagian dari tab/letter-notes/not angka publik — untuk Dongker, yang sumber nada vokal persisnya tidak ditemukan di publik, garis vokalnya disusun dari nada chord yang berjalan mengikuti frasa liriknya di register vokal pria rendah dan ditandai apa adanya — kecuali Kisah Sedih Kontemporer, yang register dan kontur frasanya dicek dari analisis pitch rekaman aslinya. Lagu lain ditandai <b>Melodi: pendekatan chord</b> (nada chord + tangga nada kunci). Semuanya bukan transkripsi persis rekaman. <b>Part Ritme/Chord</b> memainkan pola genjreng/petikan chord-nya. Register melodi sebelas lagu andalan diaudit ke vokal artisnya — Dongker dan vokal Indonesia lain pria rendah (Kisah Sedih Kontemporer mayoritas F#3–B3, puncak D4–E4 dari analisis pitch rekaman aslinya, frasa verse bergerak F#3–G3–A3–B3 dan naik C#4/D4/E4 di ujung frasa, chorus Naif di wilayah yang sama), Thom Yorke rendah, Liam Gallagher tengah, Adele perempuan — tidak ada lagi melodi seoktaf terlalu tinggi yang terdengar seperti tukang es krim. Preset bunyi tiap lagu (model gitar, drive verse/chorus, EQ bass-mid-treble-presence, reverb, delay, chorus/tremolo, level bass/drum/pad/vokal, lebar stereo, dinamika verse ke chorus, dan master yang dinormalisasi antar lagu) aktif otomatis di mode chord maupun Hero; ganti model/drive manual kapan pun — pilihan manual menang sampai lagu diganti. Sebelas lagu andalan diperlakukan per lagu seperti rekamannya: register melodi/arpeggio di wilayah aslinya, timbre hangat sustain, pola ritme khas tiap lagu (verse palm mute Bertaruh Pada Api dan Menghapus Jejakmu, verse sparse Selepas Hujan, genjreng D-D-U-U-D-U Disarankan di Bandung), dan band-nya menyesuaikan — balada/folk drum pelan, intro Wonderwall gitar saja tanpa drum, No Surprises arpeggio eighth-note bentuk D capo 3 bunyi F (tanpa capo fret 5–6, lead tinggi fret 14–17) dengan drum lullaby sangat pelan dan warna glockenspiel sangat tipis hanya di intro/interlude/outro; garis vokalnya dinyanyikan vokal sintesis pria rendah, Someone Like You piano lembut di register aslinya tanpa drum dengan vokal perempuan di atasnya. Musiknya <b>Band Senara</b> (drum, bass, gitar pengiring sintesis mengikuti karakter tiap lagu) atau <b>File laguku</b> (file audio dari HP-mu, diputar lokal dan tersimpan hanya di perangkat ini sebagai <b>perpustakaan lagu</b> — kunjungan berikutnya tinggal pilih dari daftar tanpa upload ulang, tidak diunggah, tidak ikut ke perangkat lain, bisa dihapus per lagu; kalibrasi <b>offset + BPM tersimpan otomatis per file</b> lewat ketuk titik awal, Tap Tempo, gelombang + grid ketukan, dan klik metronom buat mengecek drift sampai akhir lagu, plus <b>offset global perangkat</b> buat delay Bluetooth dengan kalibrasi ketuk metronom; lagu bertanda terselaraskan offset-nya otomatis, jeda/ulang ikut mengendalikan file-nya) — keduanya jalan di kedua part. Ketuk jalur di HP atau tekan <b>D F G H J</b> (atau 1–5) di desktop tepat saat nada menyentuh garis pukul; <b>nada panjang berekor</b> (nada vokal/lead yang ditahan, chord let-ring/ring-out) ditekan lalu <b>ditahan jalurnya</b> sampai ekornya habis buat skor tick + bonus tahan penuh — melepas di tengah menurunkan penilaian tanpa langsung memutus combo, dan bisa disambung lagi sebentar sesudahnya. <b>Santai</b> nadanya jarang, jatuhnya pelan, dan ekornya paling toleran; <b>Ngebut</b> rapat dan cepat — di chart riset tab kerapatannya dari pola aslinya sendiri, bukan nada tambahan. Skor, combo, dan akurasi berjalan langsung, dan di akhir outro kamu dapat grade <b>S/A/B/C</b>.</p></div></div>
       <div class="guide-item"><span class="guide-num" aria-hidden="true">10</span><div><h3>Audio &amp; volume</h3><p>Gunakan <b>earphone atau speaker</b> agar bunyi senar terasa penuh; speaker HP saja cenderung tipis. Bila bunyi pecah saat genjreng keras, turunkan slider <b>Volume</b> di panel Semua chord — speaker kecil mudah jebol pada nada bass.</p></div></div>
       <div class="guide-item"><span class="guide-num" aria-hidden="true">11</span><div><h3>Gitar 3D</h3><p>Panel gitar membuka dengan gitar 3D dan tiga pilihan model: <b>Akustik</b> (bodi kayu + soundhole), <b>Strat</b> (bodi solid double-cutaway, tiga single-coil, tremolo), dan <b>Tele</b> (single-cutaway, bridge plate, dua pickup) — tiap lagu membuka dengan preset bunyi rekaman aslinya (model, drive, tone, reverb/delay, mixing band) dan pilihan manualmu menang sampai lagu diganti; bunyinya ikut model: akustik renyah beresonansi bodi (serangan pick tegas, sustain meluruh hangat), Strat clean bright, Tele lebih tajam, plus toggle <b>Clean/Crunch</b> untuk drive ringan gitar listriknya (limiter tetap menjaga tidak clipping). Semua model sama interaktifnya: <b>seret</b> untuk memutar (sudutnya dibatasi supaya tidak terbalik membingungkan), <b>cubit atau scroll</b> untuk zoom, tombol <b>− / +</b> dan <b>Reset sudut</b> di atasnya, dan <b>ketuk senar</b> di modelnya untuk memetik senar itu. Label senar <b>E–A–D–G–B–e</b> dan nomor fret tetap terbaca selagi diputar. <b>Titik oranye</b> di fretboard adalah posisi jari bentuk chord yang sedang berjalan — senar kosong ditandai cincin emas, senar yang tidak dipetik tanda × merah, dan chord barre digambar sebagai palang — sedangkan <b>capo</b> terlihat menempel melintang di fretnya dan ikut berpindah saat kamu menggeser kontrol capo. Senar yang berbunyi, termasuk saat lagu dimainkan otomatis, <b>bergetar dan menyala emas</b> sesuai senarnya. Kalau HP-mu terasa berat, ganti ke <b>Senar 2D</b> — tampilan senar lama tetap ada dan semua fitur berjalan sama.</p></div></div>
     </div>
@@ -10386,7 +10464,7 @@ three/build/three.module.js:
     paused:false,
     songIdx:0, diff:"normal", mode:"band", part:"melodi", // band|file, melodi|ritme
     notes:[], backing:[], band:[], bars:[], duration:0, bpm:0,
-    startAt:0, raf:0, backingIdx:0, bandIdx:0, missIdx:0, barIdx:-1,
+    playbackStartTime:0, raf:0, backingIdx:0, bandIdx:0, missIdx:0, barIdx:-1,
     score:0, combo:0, maxCombo:0, judged:0,
     counts:{perfect:0, good:0, miss:0},
     flashes:[-9,-9,-9,-9,-9], particles:[], countLast:99,
@@ -10397,16 +10475,27 @@ three/build/three.module.js:
     laneDownCount:[0,0,0,0,0], pointerLanes:{}, keyLanes:{},
     lastSongTime:-99, holdTickAt:0,
     /* File lagu user: tidak pernah ditanam di web atau diunggah.
-       Sekali dipilih, file disimpan di IndexedDB browser perangkat
-       ini saja (per lagu) supaya kunjungan berikutnya otomatis
-       termuat; bisa dihapus lewat tombol Hapus file tersimpan.
-       offsetMs = posisi di file (ms) tempat birama pertama chart
-       dimulai; preset lagu terselaraskan dipakai sampai user
-       menggesernya manual (lalu pilihan manual itu yang dipakai
-       selama sesi ini). */
-    fileUrl:null, fileName:"", fileDur:0, fileSongId:null, fileSaved:false,
-    fileLoadToken:0, offsetMs:0, offsets:{},
-    fileWait:null, fileFrozenSong:null, previewing:false, fileGraphReady:false,
+       Perpustakaan persisten di IndexedDB perangkat ini: tiap file
+       disimpan sebagai Blob asli + metadata {id, title, bpm,
+       songOffsetMs, createdAt, ...}; audio baru di-decode saat
+       lagu dipilih dari perpustakaan. songOffsetMs = posisi di
+       file (ms) tempat ketukan pertama chart dimulai, tersimpan
+       per file; globalOffsetMs = delay keluaran perangkat ini
+       (Bluetooth dsb.), tersimpan di localStorage, berlaku semua
+       lagu. Posisi nada selalu dihitung murni dari jam audio:
+       (actx.currentTime - playbackStartTime) * 1000
+         - globalOffsetMs - songOffsetMs. */
+    fileId:null, fileCatalogId:null, fileName:"", fileTitle:"",
+    fileBlob:null, fileBuffer:null, filePeaks:null, fileDur:0,
+    fileBpm:0, fileRecord:null, fileSaved:false, fileDecoding:false,
+    fileLoadToken:0, songOffsetMs:0, globalOffsetMs:0,
+    library:[], libraryLoaded:false, suppressAutoLoad:false,
+    fileSrc:null, fileSrcToken:0, pausedBufferPos:null, pausedSongTime:null,
+    previewing:false, previewSrc:null, previewSrcToken:0,
+    previewStartCtx:0, previewStartPos:0, previewPos:0, previewRaf:0,
+    clickOn:false, clickNextBeat:null,
+    tapTempoTimes:[], globalCal:null, saveMetaTimer:0,
+    fileGraphReady:false,
     lastProgress:-1, frameN:0, frameSlow:0, frameLast:0, prewarmToken:0
   };
   var heroCanvas=$("heroCanvas"), heroCtx=heroCanvas.getContext("2d");
@@ -12625,10 +12714,37 @@ three/build/three.module.js:
      Ritme/Chord) + gitar pengiring + band (drum/bass/pad).
      Backing/band sama di kedua part. Mengembalikan
      {notes, backing, band, bars, duration, bpm, part}. */
+  /* Tempo katalog lagu (chart demo bisa beda dari pola gitar). */
+  function heroCatalogBpm(song){
+    var demo=heroDemoFor(song);
+    return (demo && demo.bpm) || song.pattern.bpm;
+  }
+  /* Mode File laguku: bila BPM file terkalibrasi beda dari tempo
+     katalog, seluruh waktu chart diskalakan sebanding supaya
+     nada tidak makin meleset (drift) sampai akhir lagu. Isi
+     chart-nya sama persis; mode Band Senara tidak pernah
+     diskalakan. BPM bawaan = tempo katalog, faktor 1. */
+  function heroScaleChartForFile(song, chart){
+    if(hero.mode!=="file" || !hero.fileBpm ||
+       hero.fileCatalogId!==song.id) return chart;
+    var factor=chart.bpm/hero.fileBpm;
+    if(Math.abs(factor-1)<0.0005) return chart;
+    [chart.notes, chart.backing, chart.band, chart.bars].forEach(
+      function(arr){
+        arr.forEach(function(ev){
+          ev.t*=factor;
+          if(ev.dur) ev.dur*=factor;
+        });
+      });
+    chart.duration*=factor;
+    chart.bpm=hero.fileBpm;
+    return chart;
+  }
   function heroBuildChart(song, diff, part){
     part = part || hero.part;
     var demo=heroDemoFor(song);
-    if(demo) return heroBuildDemoChart(song, diff, part, demo);
+    if(demo) return heroScaleChartForFile(song,
+      heroBuildDemoChart(song, diff, part, demo));
     var bpm=song.pattern.bpm, eighth=30/bpm;
     var notes=[], backing=[], band=[], bars=[];
     var t=0, walk=0, walkDir=1, trebleCycle=0, lastLane=-1, sameLane=0;
@@ -12729,8 +12845,9 @@ three/build/three.module.js:
     notes=heroApplySync(song,notes,backing,band,duration);
     notes=heroDedupeNotes(notes);
     heroAssignHolds(notes, part, diff, eighth, duration);
-    return {notes:notes, backing:backing, band:band, bars:bars,
-      duration:duration, bpm:bpm, part:part};
+    return heroScaleChartForFile(song,
+      {notes:notes, backing:backing, band:band, bars:bars,
+      duration:duration, bpm:bpm, part:part});
   }
 
   function heroFmtDur(sec){
@@ -12790,9 +12907,15 @@ three/build/three.module.js:
           "sintesisnya menyanyikan garis itu. ";
     }
     if(hero.mode==="file"){
-      tail+= hero.fileUrl
-        ? "Musik dari file-mu ("+hero.fileName+"), chart "+(hero.part==="melodi"?"melodi":"ritme")+" mengikuti tempo & struktur lagu ini — atur offset-nya sampai pas."
-        : "Mode file laguku: pilih file audio lagu ini dari perangkatmu dulu, baru mulai main.";
+      tail+= hero.fileBuffer
+        ? "Musik dari file-mu ("+hero.fileName+"), chart "+(hero.part==="melodi"?"melodi":"ritme")+" mengikuti struktur lagu ini di tempo file "+
+          heroFmtBpm(hero.fileBpm||heroCatalogBpm(song))+" BPM, offset lagu "+
+          Math.round(hero.songOffsetMs)+" ms"+
+          (hero.globalOffsetMs ? ", offset global perangkat "+Math.round(hero.globalOffsetMs)+" ms" : "")+
+          " — kalibrasinya tersimpan per file di perpustakaan perangkat ini."
+        : hero.fileId
+          ? "Mode file laguku: file terpilih sedang dimuat dari perpustakaan perangkat ini…"
+          : "Mode file laguku: pilih file dari perpustakaan, atau tambah file audio lagu ini dari perangkatmu dulu, baru mulai main.";
     } else if(demo && demo.sound){
       var bandKind=typeof demo.sound.band==="string"
         ? demo.sound.band : (demo.sound.band["*"]||"pop");
@@ -12831,7 +12954,7 @@ three/build/three.module.js:
       "supaya Hero stabil; chart dan bunyi intinya tetap sama. ";
     info.appendChild(document.createTextNode(tail));
     if(hero.state!=="playing")
-      $("heroStart").disabled = hero.mode==="file" && !hero.fileUrl;
+      $("heroStart").disabled = hero.mode==="file" && !hero.fileBuffer;
   }
 
   var heroGradCache=null;
@@ -12861,6 +12984,7 @@ three/build/three.module.js:
     heroCanvas.height=Math.round(r.height*dpr);
     heroCtx.setTransform(dpr,0,0,dpr,0,0);
     if(hero.state!=="playing") heroDraw(hero.state==="done" ? hero.duration+1 : -99);
+    heroWaveDraw();
   }
 
   /* Geometri jalan nada: menyempit ke atas kayak perspektif. */
@@ -14141,101 +14265,383 @@ three/build/three.module.js:
     else heroDrum(ev.type, v, when);
   }
 
-  /* ----- File lagu user (lokal, tidak diunggah) ----- */
-  function heroFileAudio(){ return $("heroFileAudio"); }
+  /* ----- File lagu user: perpustakaan persisten + kalibrasi -----
+     Rekaman asli tidak pernah ditanam di web atau diunggah ke
+     server. File yang dipilih user disimpan sebagai Blob asli di
+     IndexedDB browser perangkat ini (perpustakaan lagu: metadata
+     id/title/bpm/songOffsetMs/createdAt + audioBlob), jadi
+     kunjungan berikutnya tinggal pilih dari daftar tanpa upload
+     ulang. Audio baru di-decode (blob -> decodeAudioData) saat
+     lagu dipilih, lalu diputar sebagai AudioBufferSourceNode
+     supaya jamnya satu: posisi nada di requestAnimationFrame
+     selalu (actx.currentTime - playbackStartTime) * 1000
+     - globalOffsetMs - songOffsetMs, tanpa setInterval/
+     setTimeout/Date.now sebagai clock. Kalibrasi dipisah dua:
+     globalOffsetMs (delay perangkat/Bluetooth, localStorage)
+     dan songOffsetMs + BPM per file (IndexedDB, auto-save). */
+  function heroFmtMs(v){
+    v=Math.round(v);
+    return (v>0?"+":"")+v.toLocaleString("id-ID")+" ms";
+  }
+  function heroFmtBpm(bpm){
+    return (Math.round(bpm*10)/10).toFixed(1).replace(".",",");
+  }
+  function heroFmtBytes(n){
+    if(!n) return "0 MB";
+    if(n<1024*1024) return Math.max(1,Math.round(n/1024))+" KB";
+    if(n<1024*1024*1024)
+      return (n/(1024*1024)).toFixed(1).replace(".",",")+" MB";
+    return (n/(1024*1024*1024)).toFixed(1).replace(".",",")+" GB";
+  }
   function heroEnsureFileGraph(){
     ensureAudio(); if(!actx) return false;
     if(actx.resume) actx.resume();
     if(hero.fileGraphReady) return true;
-    try{
-      var src=actx.createMediaElementSource(heroFileAudio());
-      var g=actx.createGain();
-      g.gain.value=masterGainFor($("volume").value)*currentPreset.master*0.9;
-      /* File rekaman asli user tidak diwarnai EQ/reverb preset;
-         hanya level master lagu + compressor/limiter pengaman. */
-      src.connect(g); g.connect(presetComp||bandBus||master);
-      fileGain=g;
-      hero.fileGraphReady=true;
-    }catch(e){
-      /* Kalau graph gagal, elemen audio bunyi langsung seperti biasa. */
-      hero.fileGraphReady=true;
-    }
+    var g=actx.createGain();
+    g.gain.value=masterGainFor($("volume").value)*currentPreset.master*0.9;
+    /* File rekaman asli user tidak diwarnai EQ/reverb preset;
+       hanya level master lagu + compressor/limiter pengaman. */
+    g.connect(presetComp||bandBus||master);
+    fileGain=g;
+    hero.fileGraphReady=true;
     return true;
   }
-  /* Waktu chart sekarang (detik; negatif = hitung mundur). */
+  /* Waktu chart sekarang (detik; negatif = hitung mundur).
+     Murni dari jam AudioContext: mode file mengurangi offset
+     lagu + offset global, mode band hanya offset global (delay
+     perangkat yang sama). Selama jeda mode file, waktunya
+     dibekukan di titik jeda. */
   function heroSongTime(){
-    if(hero.mode!=="file") return actx ? actx.currentTime-hero.startAt : -99;
-    if(hero.fileFrozenSong!==null) return hero.fileFrozenSong;
-    if(hero.fileWait && actx)
-      return hero.fileWait.songStart + (actx.currentTime-hero.fileWait.ctxStart);
-    return heroFileAudio().currentTime - hero.offsetMs/1000;
+    if(!actx) return -99;
+    if(hero.paused && hero.pausedSongTime!==null)
+      return hero.pausedSongTime;
+    var songOffsetMs=hero.mode==="file" ? hero.songOffsetMs : 0;
+    return ((actx.currentTime-hero.playbackStartTime)*1000
+      - hero.globalOffsetMs - songOffsetMs)/1000;
   }
+  /* Posisi di dalam file (detik) saat ini, mode file. */
+  function heroBufferPos(){
+    if(!actx) return 0;
+    if(hero.paused && hero.pausedBufferPos!==null)
+      return hero.pausedBufferPos;
+    return actx.currentTime-hero.playbackStartTime;
+  }
+  function heroPreviewPos(){
+    if(hero.previewing && actx)
+      return hero.previewStartPos+(actx.currentTime-hero.previewStartCtx);
+    return hero.previewPos||0;
+  }
+
+  /* ----- Offset lagu (per file) ----- */
   function heroSyncOffsetUI(){
-    $("heroOffsetRange").value=String(Math.round(hero.offsetMs));
-    var v=Math.round(hero.offsetMs);
-    $("heroOffsetVal").textContent=(v>0?"+":"")+
-      v.toLocaleString("id-ID")+" ms"+
+    $("heroOffsetRange").value=String(Math.round(hero.songOffsetMs));
+    var v=Math.round(hero.songOffsetMs);
+    $("heroOffsetVal").textContent=heroFmtMs(v)+
       (v!==0 ? " ("+(v/1000).toFixed(2).replace(".",",")+" dtk)" : "");
   }
-  function heroSetOffset(ms, announce){
-    hero.offsetMs=Math.max(-1000,Math.min(15000,Math.round(ms)));
-    hero.offsets[SONGS[hero.songIdx].id]=hero.offsetMs;
+  function heroSetSongOffset(ms, announce){
+    hero.songOffsetMs=Math.max(-1000,Math.min(15000,Math.round(ms)));
     heroSyncOffsetUI();
-    if(hero.state==="playing" && hero.mode==="file"){
+    heroResetClick();
+    heroWaveDraw();
+    if(hero.state==="playing" && hero.mode==="file" && !hero.paused){
       /* Geser jendela meleset mengikuti posisi chart yang baru. */
       var st=heroSongTime();
       hero.missIdx=0;
       while(hero.missIdx<hero.notes.length &&
             hero.notes[hero.missIdx].t<st-0.25) hero.missIdx++;
     }
-    if(announce) elLive.textContent="Offset sinkronisasi "+
-      Math.round(hero.offsetMs)+" milidetik.";
+    heroSaveFileMeta();
+    if(announce) elLive.textContent="Offset lagu "+
+      Math.round(hero.songOffsetMs)+" milidetik, tersimpan per file.";
   }
-  /* Preset offset lagu terselaraskan (mis. +330 ms); pilihan
-     manual user selama sesi ini selalu menang dari preset. */
+  /* Preset offset lagu terselaraskan (mis. Kisah Sedih +330 ms). */
   function heroDefaultOffset(song){
     return song && song.sync ? song.sync.offsetMs : 0;
   }
   function heroApplySongOffset(){
     var song=SONGS[hero.songIdx];
-    hero.offsetMs=hero.offsets[song.id]!==undefined
-      ? hero.offsets[song.id] : heroDefaultOffset(song);
-    heroSyncOffsetUI();
+    if(hero.fileId && hero.fileCatalogId===song.id){
+      /* File perpustakaan lagu ini terpilih: offset+BPM-nya yang
+         berlaku, jangan ditimpa preset. */
+      heroSyncOffsetUI(); heroSyncBpmUI();
+      return;
+    }
+    hero.songOffsetMs=heroDefaultOffset(song);
+    hero.fileBpm=heroCatalogBpm(song);
+    heroSyncOffsetUI(); heroSyncBpmUI();
   }
 
-  /* ----- Penyimpanan file lagu di perangkat ini (IndexedDB) -----
-     Rekaman asli tidak pernah ditanam di web atau diunggah ke
-     server. File yang dipilih user disimpan di IndexedDB browser
-     perangkat ini saja, per lagu, supaya kunjungan berikutnya
-     otomatis termuat tanpa pilih ulang. Tidak ikut terbawa ke
-     perangkat lain; hapus kapan pun lewat tombolnya. */
+  /* ----- Offset global perangkat (localStorage) ----- */
+  function heroLoadGlobalOffset(){
+    var v=0;
+    try{ v=parseInt(localStorage.getItem("senara-global-offset-ms"),10)||0; }
+    catch(e){}
+    hero.globalOffsetMs=Math.max(-300,Math.min(800,v));
+    heroSyncGlobalUI();
+  }
+  function heroSyncGlobalUI(){
+    var r=$("heroGlobalRange"), val=$("heroGlobalVal");
+    if(r) r.value=String(Math.round(hero.globalOffsetMs));
+    if(val) val.textContent=heroFmtMs(hero.globalOffsetMs);
+  }
+  function heroSetGlobalOffset(ms, announce){
+    hero.globalOffsetMs=Math.max(-300,Math.min(800,Math.round(ms)));
+    try{
+      localStorage.setItem("senara-global-offset-ms",
+        String(hero.globalOffsetMs));
+    }catch(e){}
+    heroSyncGlobalUI();
+    if(hero.state==="playing" && !hero.paused){
+      var st=heroSongTime();
+      hero.missIdx=0;
+      while(hero.missIdx<hero.notes.length &&
+            hero.notes[hero.missIdx].t<st-0.25) hero.missIdx++;
+    }
+    if(announce) elLive.textContent="Offset global perangkat "+
+      Math.round(hero.globalOffsetMs)+" milidetik.";
+  }
+
+  /* ----- BPM file (per file) ----- */
+  function heroSyncBpmUI(){
+    var el=$("heroBpmVal");
+    if(!el) return;
+    var song=SONGS[hero.songIdx], cat=heroCatalogBpm(song);
+    var bpm=hero.fileBpm||cat;
+    el.textContent=heroFmtBpm(bpm)+" BPM"+
+      (Math.abs(bpm-cat)>0.05 ? " · katalog "+heroFmtBpm(cat) : "");
+  }
+  function heroSetFileBpm(bpm, announce){
+    if(!isFinite(bpm) || bpm<=0) return;
+    hero.fileBpm=Math.max(30,Math.min(260,Math.round(bpm*10)/10));
+    heroSyncBpmUI();
+    heroResetClick();
+    heroWaveDraw();
+    heroSaveFileMeta();
+    if(hero.state!=="playing") heroRefreshInfo();
+    if(announce) elLive.textContent="Tempo file "+
+      heroFmtBpm(hero.fileBpm)+" BPM, tersimpan per file.";
+  }
+
+  /* ----- IndexedDB perpustakaan lagu -----
+     Skema v2: store "library" (keyPath id), record
+     {id, title, name, catalogSongId, audioBlob, guitarBlob,
+      beatmap, bpm, songOffsetMs, createdAt, size, type}.
+     Skema lama v1 (store "files", kunci id lagu katalog,
+     {name,type,blob,savedAt}) dimigrasi di onupgradeneeded:
+     offset preset lagu terselaraskan (Kisah Sedih +330 ms)
+     dan BPM katalog jadi nilai awalnya, blob-nya utuh. */
   var heroIdbPromise=null;
   function heroIdb(){
     if(!window.indexedDB)
       return Promise.reject(new Error("IndexedDB tidak tersedia"));
     if(!heroIdbPromise) heroIdbPromise=new Promise(function(res,rej){
-      var req=indexedDB.open("senara-file-lagu",1);
-      req.onupgradeneeded=function(){
-        req.result.createObjectStore("files");
+      var req=indexedDB.open("senara-file-lagu",2);
+      req.onupgradeneeded=function(e){
+        var db=req.result;
+        if(!db.objectStoreNames.contains("library"))
+          db.createObjectStore("library",{keyPath:"id"});
+        if(e.oldVersion<2 && db.objectStoreNames.contains("files")){
+          var tx=req.transaction;
+          var oldStore=tx.objectStore("files");
+          var libStore=tx.objectStore("library");
+          var curReq=oldStore.openCursor();
+          curReq.onsuccess=function(ev){
+            var cur=ev.target.result;
+            if(cur){
+              var rec=cur.value||{}, songId=String(cur.key), song=null;
+              SONGS.forEach(function(sg){
+                if(sg.id===songId) song=sg;
+              });
+              if(rec.blob) libStore.put({
+                id:"cat:"+songId,
+                title:(rec.name||"File lagu tersimpan")
+                  .replace(/\.[^.]+$/,""),
+                name:rec.name||"File lagu tersimpan",
+                catalogSongId:songId,
+                audioBlob:rec.blob, guitarBlob:null, beatmap:null,
+                bpm:song ? heroCatalogBpm(song) : 120,
+                songOffsetMs:song ? heroDefaultOffset(song) : 0,
+                createdAt:rec.savedAt||Date.now(),
+                size:rec.blob.size||0, type:rec.type||""
+              });
+              cur.continue();
+            } else {
+              /* Sudah tersalin semua: kosongkan store lama supaya
+                 tidak ada blob dobel memakan penyimpanan. */
+              oldStore.clear();
+            }
+          };
+        }
       };
       req.onsuccess=function(){ res(req.result); };
       req.onerror=function(){ heroIdbPromise=null; rej(req.error); };
+      req.onblocked=function(){
+        elLive.textContent="Perpustakaan file lagu menunggu tab "+
+          "Senara lain ditutup dulu.";
+      };
     });
     return heroIdbPromise;
   }
   function heroIdbOp(mode, fn){
     return heroIdb().then(function(db){
       return new Promise(function(res,rej){
-        var req=fn(db.transaction("files",mode).objectStore("files"));
+        var req=fn(db.transaction("library",mode).objectStore("library"));
         req.onsuccess=function(){ res(req.result); };
         req.onerror=function(){ rej(req.error); };
       });
     });
   }
+  function heroLibMeta(rec){
+    return {id:rec.id, title:rec.title||rec.name||"File lagu",
+      name:rec.name||rec.title||"File lagu",
+      catalogSongId:rec.catalogSongId||null,
+      bpm:rec.bpm||0, songOffsetMs:rec.songOffsetMs||0,
+      createdAt:rec.createdAt||0,
+      size:rec.size||(rec.audioBlob?rec.audioBlob.size:0)||0};
+  }
+  function heroLoadLibrary(){
+    return heroIdbOp("readonly", function(store){
+      return store.getAll();
+    }).then(function(recs){
+      hero.library=(recs||[]).map(heroLibMeta).sort(function(a,b){
+        return b.createdAt-a.createdAt;
+      });
+      hero.libraryLoaded=true;
+      heroRenderLibrary();
+      return hero.library;
+    }).catch(function(){
+      hero.library=[]; hero.libraryLoaded=true;
+      heroRenderLibrary();
+      return hero.library;
+    });
+  }
+  function heroCatalogTitle(songId){
+    var found=null;
+    SONGS.forEach(function(sg){ if(sg.id===songId) found=sg; });
+    return found ? found.artist+" — "+found.title : "lagu katalog";
+  }
+  function heroRenderLibrary(){
+    var list=$("heroLibList"), empty=$("heroLibEmpty");
+    if(!list) return;
+    list.innerHTML="";
+    empty.hidden=hero.library.length>0;
+    hero.library.forEach(function(item){
+      var row=document.createElement("div");
+      row.className="hero-lib-item";
+      var pick=document.createElement("button");
+      pick.type="button"; pick.className="hero-lib-pick";
+      pick.setAttribute("aria-pressed",
+        hero.fileId===item.id ? "true" : "false");
+      pick.disabled=hero.state==="playing";
+      var b=document.createElement("b"); b.textContent=item.title;
+      var meta=document.createElement("span");
+      meta.textContent=heroCatalogTitle(item.catalogSongId)+" · "+
+        heroFmtBpm(item.bpm||0)+" BPM · offset "+
+        heroFmtMs(item.songOffsetMs||0)+" · "+heroFmtBytes(item.size)+
+        (item.createdAt ? " · "+new Date(item.createdAt)
+          .toLocaleDateString("id-ID",
+            {day:"numeric",month:"short",year:"numeric"}) : "")+
+        (hero.fileId===item.id ? " · terpilih" : "");
+      pick.appendChild(b); pick.appendChild(meta);
+      pick.addEventListener("click", function(){
+        heroSelectLibraryItem(item.id);
+      });
+      var del=document.createElement("button");
+      del.type="button"; del.className="hero-lib-del";
+      del.textContent="Hapus";
+      del.disabled=hero.state==="playing";
+      del.setAttribute("aria-label","Hapus "+item.title+
+        " dari perpustakaan perangkat ini");
+      del.addEventListener("click", function(){
+        heroDeleteLibraryItem(item.id);
+      });
+      row.appendChild(pick); row.appendChild(del);
+      list.appendChild(row);
+    });
+    heroLibStorageUi();
+  }
+  function heroLibStorageUi(){
+    var el=$("heroLibStorage");
+    if(!el) return;
+    var total=0;
+    hero.library.forEach(function(item){ total+=item.size||0; });
+    var base="Perpustakaan: "+hero.library.length+" lagu · "+
+      heroFmtBytes(total)+" di perangkat ini.";
+    el.textContent=base;
+    if(navigator.storage && navigator.storage.estimate){
+      navigator.storage.estimate().then(function(est){
+        if(!est || !est.quota) return;
+        el.textContent=base+" Penyimpanan browser terpakai "+
+          heroFmtBytes(est.usage||0)+" dari "+heroFmtBytes(est.quota)+".";
+      }).catch(function(){});
+    }
+  }
+  /* Minta penyimpanan persisten saat lagu pertama disimpan,
+     supaya browser tidak membuang perpustakaan saat ruang sempit. */
+  function heroRequestPersist(){
+    if(navigator.storage && navigator.storage.persist)
+      navigator.storage.persist().catch(function(){});
+  }
+  /* Auto-save BPM + offset ke record lagu (debounce pendek;
+     ini bukan clock, hanya menunda tulis IndexedDB). */
+  function heroSaveFileMeta(){
+    if(!hero.fileId || !hero.fileBlob) return;
+    var item=null;
+    hero.library.forEach(function(it){
+      if(it.id===hero.fileId) item=it;
+    });
+    if(item){
+      item.bpm=hero.fileBpm;
+      item.songOffsetMs=hero.songOffsetMs;
+    }
+    if(hero.saveMetaTimer) clearTimeout(hero.saveMetaTimer);
+    hero.saveMetaTimer=setTimeout(function(){
+      hero.saveMetaTimer=0;
+      if(!hero.fileId || !hero.fileBlob) return;
+      var rec=hero.fileRecord||{};
+      heroIdbOp("readwrite", function(store){
+        return store.put({
+          id:hero.fileId, title:hero.fileTitle, name:hero.fileName,
+          catalogSongId:hero.fileCatalogId,
+          audioBlob:hero.fileBlob,
+          guitarBlob:rec.guitarBlob||null,
+          beatmap:rec.beatmap||null,
+          bpm:hero.fileBpm, songOffsetMs:hero.songOffsetMs,
+          createdAt:rec.createdAt||Date.now(),
+          size:hero.fileBlob.size||0, type:rec.type||""
+        });
+      }).then(function(){ heroRenderLibrary(); })
+        .catch(function(){});
+    },400);
+  }
+  function heroDeleteLibraryItem(id){
+    if(hero.state==="playing") return;
+    var wasSelected=hero.fileId===id;
+    var title="";
+    hero.library.forEach(function(it){
+      if(it.id===id) title=it.title;
+    });
+    hero.library=hero.library.filter(function(it){ return it.id!==id; });
+    if(wasSelected){ hero.fileLoadToken++; heroClearFile(); }
+    heroRenderLibrary();
+    heroIdbOp("readwrite", function(store){
+      return store.delete(id);
+    }).then(function(){
+      elLive.textContent="“"+title+"” dihapus dari perpustakaan "+
+        "perangkat ini.";
+      heroLibStorageUi();
+      if(wasSelected) heroLoadSavedFile(true);
+    }).catch(function(){
+      elLive.textContent="File dilepas dari Senara.";
+    });
+  }
+
+  /* ----- Pilih + decode lagu perpustakaan ----- */
   function heroFileNameUi(status){
     var el=$("heroFileName");
     el.innerHTML="";
-    if(!hero.fileUrl){
+    if(!hero.fileId){
       el.innerHTML="<span>Belum ada file dipilih.</span>";
       return;
     }
@@ -14243,94 +14649,572 @@ three/build/three.module.js:
     el.appendChild(fb);
     var fs=document.createElement("span");
     fs.textContent=status || (" · "+heroFmtDur(hero.fileDur)+
-      (hero.fileSaved ? " · tersimpan di perangkat ini" : " · di perangkatmu"));
+      (hero.fileSaved ? " · tersimpan di perpustakaan perangkat ini"
+                      : " · di perangkatmu"));
     el.appendChild(fs);
-  }
-  function heroSetFileBlob(blob, name, saved){
-    heroStopPreview();
-    if(hero.fileUrl) URL.revokeObjectURL(hero.fileUrl);
-    hero.fileUrl=URL.createObjectURL(blob);
-    hero.fileName=name;
-    hero.fileDur=0;
-    hero.fileSongId=SONGS[hero.songIdx].id;
-    hero.fileSaved=!!saved;
-    var audio=heroFileAudio();
-    audio.src=hero.fileUrl;
-    audio.load();
-    heroFileNameUi(" · memuat…");
-    heroFileUiRefresh();
   }
   function heroClearFile(){
     heroStopPreview();
-    var audio=heroFileAudio();
-    audio.pause(); audio.removeAttribute("src"); audio.load();
-    if(hero.fileUrl) URL.revokeObjectURL(hero.fileUrl);
-    hero.fileUrl=null; hero.fileName=""; hero.fileDur=0;
-    hero.fileSongId=null; hero.fileSaved=false;
-    $("heroFileInput").value="";
+    heroStopFileSource();
+    hero.fileId=null; hero.fileCatalogId=null;
+    hero.fileName=""; hero.fileTitle=""; hero.fileBlob=null;
+    hero.fileBuffer=null; hero.filePeaks=null; hero.fileDur=0;
+    hero.fileRecord=null; hero.fileSaved=false; hero.fileDecoding=false;
+    hero.previewPos=0; hero.tapTempoTimes=[];
+    var input=$("heroFileInput"); if(input) input.value="";
     heroFileNameUi();
     heroFileUiRefresh();
   }
-  /* Muat file tersimpan lagu yang sedang dipilih (kalau ada).
-     File lagu lain yang sedang termuat dilepas dulu, jadi chart
-     tidak pernah jalan di atas file lagu yang salah. */
-  function heroLoadSavedFile(){
-    if(typeof hero==="undefined" || hero.state==="playing") return;
+  /* Terapkan record perpustakaan sebagai file terpilih. Decode
+     hanya bila diminta (lagu benar-benar dipilih/diputar), bukan
+     saat daftar perpustakaan dimuat. */
+  function heroApplyFileRecord(rec, decodeNow){
+    heroStopPreview();
+    heroStopFileSource();
+    hero.fileId=rec.id;
+    hero.fileCatalogId=rec.catalogSongId||SONGS[hero.songIdx].id;
+    hero.fileTitle=rec.title||rec.name||"File lagu";
+    hero.fileName=rec.name||rec.title||"File lagu";
+    hero.fileBlob=rec.audioBlob||null;
+    hero.fileRecord=rec;
+    hero.fileBuffer=null; hero.filePeaks=null; hero.fileDur=0;
+    hero.fileSaved=true; hero.previewPos=0; hero.tapTempoTimes=[];
     var song=SONGS[hero.songIdx];
-    if(hero.fileUrl && hero.fileSongId===song.id) return;
+    hero.songOffsetMs=(rec.songOffsetMs!==undefined &&
+      rec.songOffsetMs!==null) ? rec.songOffsetMs
+      : heroDefaultOffset(song);
+    hero.fileBpm=rec.bpm||heroCatalogBpm(song);
+    heroSyncOffsetUI(); heroSyncBpmUI();
+    heroFileNameUi(" · tersimpan di perpustakaan perangkat ini");
+    heroRenderLibrary();
+    heroFileUiRefresh();
+    if(decodeNow) heroEnsureDecoded();
+  }
+  function heroEnsureDecoded(){
+    if(!hero.fileId || !hero.fileBlob) return Promise.resolve(false);
+    if(hero.fileBuffer) return Promise.resolve(true);
+    if(hero.fileDecoding && hero.decodePromise)
+      return hero.decodePromise;
     var token=++hero.fileLoadToken;
-    heroClearFile();
-    heroIdbOp("readonly", function(store){ return store.get(song.id); })
-      .then(function(rec){
+    var blob=hero.fileBlob;
+    hero.fileDecoding=true;
+    heroFileNameUi(" · memuat audio…");
+    hero.decodePromise=blob.arrayBuffer().then(function(ab){
+      var OC=window.OfflineAudioContext||window.webkitOfflineAudioContext;
+      if(OC){
+        var octx=new OC(2,1,44100);
+        return octx.decodeAudioData(ab);
+      }
+      ensureAudio();
+      if(!actx) throw new Error("AudioContext tidak tersedia");
+      return actx.decodeAudioData(ab);
+    }).then(function(buffer){
+      if(token!==hero.fileLoadToken) return false;
+      hero.fileDecoding=false;
+      hero.fileBuffer=buffer;
+      hero.fileDur=buffer.duration||0;
+      hero.filePeaks=heroComputePeaks(buffer);
+      heroFileNameUi();
+      heroFileUiRefresh();
+      heroWaveDraw();
+      return true;
+    }).catch(function(){
+      if(token!==hero.fileLoadToken) return false;
+      hero.fileDecoding=false;
+      heroFileNameUi(" · file tidak bisa dibaca browser ini");
+      elLive.textContent="File lagu terpilih tidak bisa dibaca "+
+        "browser ini. Coba file MP3/WAV lain.";
+      heroFileUiRefresh();
+      return false;
+    });
+    return hero.decodePromise;
+  }
+  function heroSelectLibraryItem(id){
+    if(hero.state==="playing") return;
+    heroIdbOp("readonly", function(store){
+      return store.get(id);
+    }).then(function(rec){
+      if(!rec || !rec.audioBlob) return;
+      /* Chart mengikuti lagu katalog file ini: pindah lagu
+         katalognya dulu (tanpa auto-load menimpa pilihan ini). */
+      var idx=-1;
+      SONGS.forEach(function(sg,i){
+        if(sg.id===rec.catalogSongId) idx=i;
+      });
+      if(idx>=0 && idx!==hero.songIdx){
+        hero.suppressAutoLoad=true;
+        selectSong(idx,false,false);
+        hero.suppressAutoLoad=false;
+      }
+      heroApplyFileRecord(rec,true);
+      elLive.textContent="File “"+hero.fileTitle+"” dipilih dari "+
+        "perpustakaan, offset "+Math.round(hero.songOffsetMs)+
+        " milidetik dan tempo "+heroFmtBpm(hero.fileBpm)+
+        " BPM langsung terpasang.";
+    }).catch(function(){
+      elLive.textContent="File tersimpan tidak bisa dimuat.";
+    });
+  }
+  /* Muat file perpustakaan lagu katalog yang sedang dipilih
+     (paling baru), supaya chart tidak jalan di atas file lagu
+     yang salah. Metadata saja; decode menunggu panel dibuka. */
+  function heroLoadSavedFile(decodeNow){
+    if(typeof hero==="undefined" || hero.state==="playing" ||
+       hero.suppressAutoLoad) return;
+    var song=SONGS[hero.songIdx];
+    if(hero.fileId && hero.fileCatalogId===song.id) return;
+    var token=++hero.fileLoadToken;
+    heroLoadLibrary().then(function(lib){
+      if(token!==hero.fileLoadToken || hero.suppressAutoLoad) return;
+      if(SONGS[hero.songIdx].id!==song.id) return;
+      if(hero.fileId && hero.fileCatalogId===song.id) return;
+      var found=null;
+      lib.forEach(function(item){
+        if(!found && item.catalogSongId===song.id) found=item;
+      });
+      if(!found){
+        if(hero.fileId) heroClearFile();
+        heroApplySongOffset();
+        heroFileUiRefresh();
+        return;
+      }
+      return heroIdbOp("readonly", function(store){
+        return store.get(found.id);
+      }).then(function(rec){
         if(token!==hero.fileLoadToken) return;
         if(SONGS[hero.songIdx].id!==song.id) return;
-        if(rec && rec.blob)
-          heroSetFileBlob(rec.blob, rec.name||"File lagu tersimpan", true);
-      })
-      .catch(function(){ /* tidak ada / tidak bisa diakses: pilih manual */ });
+        if(rec && rec.audioBlob) heroApplyFileRecord(rec,!!decodeNow);
+      });
+    }).catch(function(){});
+  }
+
+  /* ----- Waveform mini + beat grid -----
+     Puncak gelombang dihitung sekali saat decode dan digambar
+     ke canvas cadangan; menggambar ulang hanya menempel gambar
+     itu + garis grid, bukan per frame (mode hemat HP aman).
+     Playhead pratinjau adalah garis HTML yang digeser. */
+  function heroComputePeaks(buffer){
+    var buckets=720, peaks=new Float32Array(buckets);
+    var ch0=buffer.getChannelData(0);
+    var ch1=buffer.numberOfChannels>1 ? buffer.getChannelData(1) : null;
+    var per=Math.max(1,Math.floor(ch0.length/buckets));
+    var stride=Math.max(1,Math.floor(per/64));
+    for(var b=0;b<buckets;b++){
+      var start=b*per, max=0;
+      for(var i=start;i<Math.min(ch0.length,start+per);i+=stride){
+        var v=Math.abs(ch0[i]);
+        if(ch1) v=Math.max(v,Math.abs(ch1[i]));
+        if(v>max) max=v;
+      }
+      peaks[b]=max;
+    }
+    return peaks;
+  }
+  function heroWaveDraw(){
+    var wrap=$("heroWaveWrap"), canvas=$("heroWaveCanvas");
+    if(!wrap || !canvas) return;
+    if(!hero.fileBuffer || !hero.filePeaks){
+      wrap.hidden=true;
+      $("heroWaveInfo").hidden=true;
+      return;
+    }
+    wrap.hidden=false;
+    var info=$("heroWaveInfo");
+    info.hidden=false;
+    info.textContent="Gelombang "+heroFmtDur(hero.fileDur)+
+      " · garis emas = ketukan "+heroFmtBpm(hero.fileBpm||0)+
+      " BPM dari offset "+heroFmtMs(hero.songOffsetMs)+
+      " · ketuk gelombang buat memindah pratinjau.";
+    var cssW=wrap.clientWidth||canvas.clientWidth||320, cssH=88;
+    if(cssW<40) return; /* panel tersembunyi: gambar saat dibuka */
+    var dpr=Math.min(window.devicePixelRatio||1, perfLite?1.3:2);
+    var W=Math.round(cssW*dpr), H=Math.round(cssH*dpr);
+    if(canvas.width!==W || canvas.height!==H){
+      canvas.width=W; canvas.height=H;
+      hero.wavePeaksCanvas=null;
+    }
+    if(!hero.wavePeaksCanvas){
+      var pc=document.createElement("canvas");
+      pc.width=W; pc.height=H;
+      var pctx=pc.getContext("2d");
+      pctx.fillStyle="#241609"; pctx.fillRect(0,0,W,H);
+      pctx.fillStyle="#e8d9b8";
+      var mid=H/2, bw=W/hero.filePeaks.length;
+      for(var i=0;i<hero.filePeaks.length;i++){
+        var h=Math.max(1,hero.filePeaks[i]*(H-8));
+        pctx.fillRect(i*bw,mid-h/2,Math.max(1,bw*0.8),h);
+      }
+      hero.wavePeaksCanvas=pc;
+    }
+    var ctx=canvas.getContext("2d");
+    ctx.drawImage(hero.wavePeaksCanvas,0,0);
+    if(hero.fileBpm>0 && hero.fileDur>0){
+      var beatDur=60/hero.fileBpm, first=hero.songOffsetMs/1000;
+      var kStart=Math.max(0,Math.floor((0-first)/beatDur));
+      for(var k=kStart;;k++){
+        var t=first+k*beatDur;
+        if(t>hero.fileDur) break;
+        if(t<0) continue;
+        var x=t/hero.fileDur*W;
+        if(k===0){
+          ctx.fillStyle="#e0653a";
+          ctx.fillRect(x-1,0,2.5,H);
+        } else {
+          ctx.fillStyle=k%4===0 ? "rgba(224,168,60,.75)"
+                                 : "rgba(245,234,211,.32)";
+          ctx.fillRect(x,0,k%4===0?1.6:1,H);
+        }
+      }
+    }
+    heroWavePlayhead(hero.previewing ? heroPreviewPos()
+      : (hero.state==="playing" && hero.mode==="file"
+         ? heroBufferPos() : hero.previewPos));
+  }
+  function heroWavePlayhead(pos){
+    var head=$("heroWavePlayhead");
+    if(!head) return;
+    if(!hero.fileDur || pos===null || pos===undefined ||
+       pos<0 || pos>hero.fileDur){
+      head.style.opacity="0";
+      return;
+    }
+    head.style.opacity="1";
+    head.style.left=(pos/hero.fileDur*100)+"%";
+  }
+
+  /* ----- Klik metronom (preview click / live click track) ----- */
+  function heroClickSound(when, accent, gainMul){
+    if(!actx) return;
+    var osc=actx.createOscillator(), g=actx.createGain();
+    osc.type="sine";
+    osc.frequency.value=accent ? 2000 : 1400;
+    var peak=(accent?0.2:0.13)*(gainMul||1);
+    g.gain.setValueAtTime(0,when);
+    g.gain.linearRampToValueAtTime(peak,when+0.003);
+    g.gain.exponentialRampToValueAtTime(0.0001,when+0.055);
+    osc.connect(g); g.connect(bandBus||master||actx.destination);
+    osc.start(when); osc.stop(when+0.08);
+  }
+  function heroResetClick(){ hero.clickNextBeat=null; }
+  /* Jadwalkan klik grid ketukan sampai 0,18 dtk ke depan dari
+     posisi file sekarang. Dipanggil dari requestAnimationFrame
+     (loop game / loop pratinjau), jamnya jam AudioContext. */
+  function heroScheduleClicks(bufferPos){
+    if(!hero.clickOn || !actx || !hero.fileBpm) return;
+    var beatDur=60/hero.fileBpm, first=hero.songOffsetMs/1000;
+    var k=Math.max(0,Math.ceil((bufferPos-first)/beatDur-1e-6));
+    if(hero.clickNextBeat!==null && hero.clickNextBeat>k)
+      k=hero.clickNextBeat;
+    for(;;k++){
+      var beatPos=first+k*beatDur;
+      var when=actx.currentTime+(beatPos-bufferPos);
+      if(when>actx.currentTime+0.18) break;
+      if(when>=actx.currentTime-0.03)
+        heroClickSound(when,k%4===0,1);
+    }
+    hero.clickNextBeat=k;
+  }
+
+  /* ----- Tap Tempo -----
+     Ketuk mengikuti ketukan lagu selagi pratinjau diputar.
+     Rata-rata interval ketukan terakhir (minimal 4 ketukan),
+     outlier/jeda panjang dibuang, hasil 1 desimal. */
+  function heroTapTempo(){
+    if(!hero.fileId) return;
+    ensureAudio(); if(!actx) return;
+    if(actx.resume) actx.resume();
+    var now=actx.currentTime, times=hero.tapTempoTimes;
+    if(times.length && now-times[times.length-1]>2.5) times=[];
+    times.push(now);
+    if(times.length>12) times=times.slice(times.length-12);
+    hero.tapTempoTimes=times;
+    var info=$("heroTapTempoInfo");
+    if(times.length<4){
+      info.textContent="Ketuk terus mengikuti ketukan lagu… "+
+        times.length+"/4 ketukan.";
+      return;
+    }
+    var intervals=[];
+    for(var i=1;i<times.length;i++) intervals.push(times[i]-times[i-1]);
+    intervals=intervals.slice(-8);
+    var sorted=intervals.slice().sort(function(a,b){ return a-b; });
+    var median=sorted[Math.floor(sorted.length/2)];
+    var kept=intervals.filter(function(v){
+      return v>median*0.6 && v<median*1.67;
+    });
+    if(!kept.length) kept=[median];
+    var avg=kept.reduce(function(a,b){ return a+b; },0)/kept.length;
+    var bpm=60/avg;
+    heroSetFileBpm(bpm,false);
+    info.textContent=times.length+" ketukan · tempo file "+
+      heroFmtBpm(hero.fileBpm)+" BPM (tersimpan). "+
+      "Kalau rasanya setengah/dua kali lipat, pakai tombol 0,5×/2×.";
+  }
+  /* Deteksi BPM otomatis sederhana: envelope onset energi
+     low-pass (hentakan bass/kick) + autokorelasi. Hasilnya
+     tebakan awal berlabel perkiraan, bukan kebenaran. */
+  function heroAutoDetectBpm(){
+    if(!hero.fileBuffer) return;
+    var info=$("heroTapTempoInfo");
+    info.textContent="Mendeteksi tempo dari gelombang lagu…";
+    var buffer=hero.fileBuffer, sr=buffer.sampleRate;
+    var ch0=buffer.getChannelData(0);
+    var ch1=buffer.numberOfChannels>1 ? buffer.getChannelData(1) : null;
+    var hop=Math.max(64,Math.round(sr*0.01)); /* 10 ms */
+    var frames=Math.floor(ch0.length/hop);
+    if(frames<200){
+      info.textContent="File terlalu pendek buat deteksi otomatis.";
+      return;
+    }
+    var energy=new Float32Array(frames);
+    var lp=0, alpha=1-Math.exp(-2*Math.PI*150/sr);
+    for(var f=0;f<frames;f++){
+      var sum=0, base=f*hop;
+      for(var i=0;i<hop;i+=2){
+        var x=ch0[base+i]+(ch1?ch1[base+i]:0);
+        lp+=alpha*(x-lp);
+        sum+=lp*lp;
+      }
+      energy[f]=Math.log(1+sum/(hop/2)*1000);
+    }
+    var onset=new Float32Array(frames);
+    for(var j=1;j<frames;j++)
+      onset[j]=Math.max(0,energy[j]-energy[j-1]);
+    var hopSec=hop/sr;
+    var lagMin=Math.floor(60/220/hopSec), lagMax=Math.ceil(60/40/hopSec);
+    var bestLag=0, bestScore=-1;
+    var corr={};
+    for(var lag=lagMin;lag<=lagMax;lag++){
+      var ssum=0;
+      for(var n=lag;n<frames;n++) ssum+=onset[n]*onset[n-lag];
+      corr[lag]=ssum/(frames-lag);
+    }
+    for(var lag2=lagMin;lag2<=lagMax;lag2++){
+      var score=corr[lag2]+(corr[lag2*2]?0.5*corr[lag2*2]:0);
+      if(score>bestScore){ bestScore=score; bestLag=lag2; }
+    }
+    if(!bestLag){
+      info.textContent="Deteksi otomatis tidak menemukan tempo. "+
+        "Pakai Tap Tempo saja.";
+      return;
+    }
+    var bpm=60/(bestLag*hopSec);
+    while(bpm<70) bpm*=2;
+    while(bpm>180) bpm/=2;
+    heroSetFileBpm(bpm,false);
+    info.textContent="Perkiraan deteksi otomatis: "+
+      heroFmtBpm(hero.fileBpm)+" BPM. Ini tebakan awal — cek "+
+      "pakai klik metronom sampai akhir lagu, lalu haluskan "+
+      "dengan Tap Tempo / tombol ±0,1.";
+    elLive.textContent="Perkiraan BPM otomatis "+
+      heroFmtBpm(hero.fileBpm)+".";
+  }
+
+  /* ----- Kalibrasi global: tap-to-calibrate metronom ----- */
+  function heroGlobalCalStop(msg){
+    if(hero.globalCal && hero.globalCal.raf)
+      cancelAnimationFrame(hero.globalCal.raf);
+    hero.globalCal=null;
+    $("heroGlobalCalTap").hidden=true;
+    $("heroGlobalCalStart").textContent=
+      "Mulai kalibrasi ketuk (metronom)";
+    if(msg) $("heroGlobalCalInfo").textContent=msg;
+  }
+  function heroGlobalCalStart(){
+    if(hero.globalCal){ heroGlobalCalStop("Kalibrasi dibatalkan."); return; }
+    ensureAudio(); if(!actx) return;
+    if(actx.resume) actx.resume();
+    heroStopPreview();
+    var cal={clicks:[], taps:[], nextClick:actx.currentTime+0.7,
+      startedAt:actx.currentTime, raf:0};
+    hero.globalCal=cal;
+    $("heroGlobalCalTap").hidden=false;
+    $("heroGlobalCalStart").textContent="Batalkan kalibrasi";
+    $("heroGlobalCalInfo").textContent=
+      "Dengarkan tik-nya, lalu ketuk tombol besar tepat pas "+
+      "bunyi tik. Butuh 6 ketukan yang pas.";
+    function loop(){
+      if(hero.globalCal!==cal) return;
+      cal.raf=requestAnimationFrame(loop);
+      while(cal.nextClick<actx.currentTime+0.35){
+        heroClickSound(cal.nextClick,true,1.4);
+        cal.clicks.push(cal.nextClick);
+        cal.nextClick+=1.0;
+      }
+      cal.clicks=cal.clicks.filter(function(t){
+        return t>actx.currentTime-1.2;
+      });
+      if(actx.currentTime-cal.startedAt>30)
+        heroGlobalCalStop("Kalibrasi berhenti sendiri setelah "+
+          "30 detik. Coba lagi, ketuk tepat pas bunyi tik.");
+    }
+    loop();
+  }
+  function heroGlobalCalTap(){
+    var cal=hero.globalCal;
+    if(!cal || !actx) return;
+    var now=actx.currentTime, best=null;
+    cal.clicks.forEach(function(t){
+      var d=(now-t)*1000;
+      if(best===null || Math.abs(d)<Math.abs(best)) best=d;
+    });
+    if(best===null || Math.abs(best)>450){
+      $("heroGlobalCalInfo").textContent=
+        "Ketukan itu terlalu jauh dari bunyi tik, tidak dihitung. "+
+        "Ketuk tepat pas tik berikutnya.";
+      return;
+    }
+    cal.taps.push(best);
+    if(cal.taps.length<6){
+      $("heroGlobalCalInfo").textContent="Bagus, "+cal.taps.length+
+        "/6 ketukan. Terus ketuk pas bunyi tik.";
+      return;
+    }
+    var sorted=cal.taps.slice().sort(function(a,b){ return a-b; });
+    var median=sorted[Math.floor(sorted.length/2)];
+    heroSetGlobalOffset(median,false);
+    heroGlobalCalStop("Offset global perangkat terpasang "+
+      heroFmtMs(hero.globalOffsetMs)+" dari kalibrasi ketuk. "+
+      "Kalau masih terasa meleset, geser halus pakai tombol ± di atas.");
+    elLive.textContent="Kalibrasi perangkat selesai, offset global "+
+      Math.round(hero.globalOffsetMs)+" milidetik.";
+  }
+
+  /* ----- Sumber audio file (AudioBufferSourceNode) ----- */
+  function heroStopFileSource(){
+    if(hero.fileSrc){
+      hero.fileSrcToken++;
+      try{ hero.fileSrc.onended=null; hero.fileSrc.stop(); }catch(e){}
+      hero.fileSrc=null;
+    }
+  }
+  /* Putar buffer mulai ctx time atCtx pada posisi file bufferPos
+     (bufferPos negatif = mulai nanti saat posisi mencapai 0). */
+  function heroStartFileSource(atCtx, bufferPos){
+    heroStopFileSource();
+    if(!hero.fileBuffer || !actx) return false;
+    heroEnsureFileGraph();
+    var src=actx.createBufferSource();
+    src.buffer=hero.fileBuffer;
+    src.connect(fileGain||bandBus||master);
+    var token=++hero.fileSrcToken;
+    hero.fileSrc=src;
+    src.onended=function(){
+      if(token!==hero.fileSrcToken) return;
+      hero.fileSrc=null;
+      if(hero.state==="playing" && !hero.paused &&
+         hero.mode==="file") heroFinish();
+    };
+    if(bufferPos>=0) src.start(atCtx,Math.min(bufferPos,
+      Math.max(0,hero.fileBuffer.duration-0.01)));
+    else src.start(atCtx-bufferPos,0);
+    heroResetClick();
+    return true;
+  }
+
+  /* ----- Pratinjau file ----- */
+  function heroStopPreview(){
+    if(hero.previewSrc){
+      hero.previewSrcToken++;
+      try{ hero.previewSrc.onended=null; hero.previewSrc.stop(); }
+      catch(e){}
+      hero.previewSrc=null;
+    }
+    if(hero.previewing){
+      hero.previewPos=heroPreviewPos();
+      hero.previewing=false;
+    }
+    if(hero.previewRaf){
+      cancelAnimationFrame(hero.previewRaf);
+      hero.previewRaf=0;
+    }
+    var btn=$("heroPreviewBtn");
+    if(btn) btn.textContent="▶ Putar pratinjau";
+    heroWavePlayhead(hero.previewPos);
+  }
+  function heroStartPreview(pos){
+    if(!hero.fileBuffer || hero.state==="playing") return;
+    heroEnsureFileGraph(); if(!actx) return;
+    heroStopPreview();
+    pos=Math.max(0,Math.min(pos||0,
+      Math.max(0,hero.fileDur-0.05)));
+    var src=actx.createBufferSource();
+    src.buffer=hero.fileBuffer;
+    src.connect(fileGain||bandBus||master);
+    var token=++hero.previewSrcToken;
+    hero.previewSrc=src;
+    hero.previewStartCtx=actx.currentTime+0.04;
+    hero.previewStartPos=pos;
+    hero.previewPos=pos;
+    hero.previewing=true;
+    heroResetClick();
+    src.onended=function(){
+      if(token!==hero.previewSrcToken) return;
+      hero.previewSrc=null;
+      hero.previewing=false;
+      hero.previewPos=0;
+      $("heroPreviewBtn").textContent="▶ Putar pratinjau";
+      if(hero.previewRaf){
+        cancelAnimationFrame(hero.previewRaf);
+        hero.previewRaf=0;
+      }
+      heroWavePlayhead(0);
+    };
+    src.start(hero.previewStartCtx,pos);
+    $("heroPreviewBtn").textContent="❚❚ Jeda pratinjau";
+    function loop(){
+      if(!hero.previewing) return;
+      hero.previewRaf=requestAnimationFrame(loop);
+      var p=heroPreviewPos();
+      heroWavePlayhead(p);
+      heroScheduleClicks(p);
+    }
+    loop();
   }
   function heroTapCalibrate(){
-    var audio=heroFileAudio();
     if(hero.state==="playing" && hero.mode==="file" && !hero.paused){
-      /* Ketuk di ketukan yang terdengar: geser offset ke birama
-         terdekat dari posisi chart saat ketukan. */
+      /* Ketuk di ketukan yang terdengar: geser offset lagu ke
+         birama terdekat dari posisi chart saat ketukan. */
       var st=heroSongTime(), best=null, bestDt=1e9;
       hero.bars.forEach(function(bar){
         var dt=st-bar.t;
         if(Math.abs(dt)<Math.abs(bestDt)){ best=bar; bestDt=dt; }
       });
       if(best && Math.abs(bestDt)<=0.75){
-        heroSetOffset(hero.offsetMs+bestDt*1000,false);
-        elLive.textContent="Kalibrasi ketuk: offset sekarang "+
-          Math.round(hero.offsetMs)+" milidetik.";
+        heroSetSongOffset(hero.songOffsetMs+bestDt*1000,false);
+        elLive.textContent="Kalibrasi ketuk: offset lagu sekarang "+
+          Math.round(hero.songOffsetMs)+" milidetik, tersimpan.";
       } else {
         elLive.textContent="Ketukan terlalu jauh dari birama terdekat, offset tidak diubah.";
       }
       return;
     }
-    if(hero.previewing && !audio.paused){
-      /* Pratinjau: titik ini = birama pertama chart. */
-      heroSetOffset(audio.currentTime*1000,false);
+    if(hero.previewing){
+      /* Pratinjau: titik yang terdengar ini = ketukan pertama
+         chart. Delay perangkat (global) dikurangkan supaya
+         offset lagu tetap posisi sebenarnya di dalam file. */
+      heroSetSongOffset(heroPreviewPos()*1000-hero.globalOffsetMs,false);
       elLive.textContent="Titik awal chart ditandai di "+
-        Math.round(hero.offsetMs)+" milidetik dari awal file.";
+        Math.round(hero.songOffsetMs)+" milidetik dari awal file, tersimpan.";
       return;
     }
     elLive.textContent="Putar pratinjau dulu, atau ketuk selagi main, buat kalibrasi.";
   }
-  function heroStopPreview(){
-    var audio=heroFileAudio();
-    if(hero.previewing){ audio.pause(); hero.previewing=false; }
-    $("heroPreviewBtn").textContent="▶ Putar pratinjau";
-  }
   function heroFileUiRefresh(){
-    var has=!!hero.fileUrl;
+    var has=!!hero.fileId, decoded=!!hero.fileBuffer;
     $("heroFileRemove").hidden=!has;
     $("heroPreviewBtn").disabled=!has || hero.state==="playing";
     $("heroPreviewStartBtn").disabled=!has || hero.state==="playing";
     $("heroTapBtn").disabled=!has;
+    $("heroTapTempoBtn").disabled=!has;
+    $("heroBpmAuto").disabled=!decoded || hero.state==="playing";
     $("heroFileInput").disabled=hero.state==="playing";
     $("heroSyncBar").className="hero-sync-bar"+
       (hero.mode==="file" && has ? " on" : "");
+    if(!decoded){
+      $("heroWaveWrap").hidden=true;
+      $("heroWaveInfo").hidden=true;
+    }
     heroRefreshInfo();
   }
 
@@ -14603,18 +15487,28 @@ three/build/three.module.js:
     if(hero.mode==="band"){
       /* Lookahead lebih jauh di mode hemat: frame yang
          tersendat tidak membuat bunyi band terlambat/
-         menumpuk sekaligus. */
-      var horizon=songTime+(perfLite?0.24:0.14);
+         menumpuk sekaligus. Penjadwalan memakai waktu mentah
+         jam audio (tanpa offset global): bunyi band dijadwalkan
+         persis di playbackStartTime+t, sedangkan posisi nada
+         visual mengurangi offset global supaya nada menyentuh
+         garis pukul saat bunyinya terdengar di perangkat ini. */
+      var rawTime=actx.currentTime-hero.playbackStartTime;
+      var horizon=rawTime+(perfLite?0.24:0.14);
       while(hero.backingIdx<hero.backing.length &&
             hero.backing[hero.backingIdx].t<=horizon){
         var bev=hero.backing[hero.backingIdx++];
-        heroBackingSound(bev, Math.max(actx.currentTime+0.003, hero.startAt+bev.t));
+        heroBackingSound(bev, Math.max(actx.currentTime+0.003, hero.playbackStartTime+bev.t));
       }
       while(hero.bandIdx<hero.band.length &&
             hero.band[hero.bandIdx].t<=horizon){
         var dev=hero.band[hero.bandIdx++];
-        heroBandSound(dev, Math.max(actx.currentTime+0.003, hero.startAt+dev.t));
+        heroBandSound(dev, Math.max(actx.currentTime+0.003, hero.playbackStartTime+dev.t));
       }
+    } else {
+      /* Klik metronom live + playhead gelombang mengikuti
+         posisi file dari jam audio yang sama. */
+      heroScheduleClicks(heroBufferPos());
+      heroWavePlayhead(heroBufferPos());
     }
     /* Nada yang lewat tanpa dipukul = meleset */
     while(hero.missIdx<hero.notes.length &&
@@ -14660,13 +15554,11 @@ three/build/three.module.js:
     heroUpdateHolds(songTime);
     heroDraw(songTime);
     if(songTime>hero.duration+0.9) heroFinish();
-    else if(hero.mode==="file" && songTime>0 && heroFileAudio().ended)
-      heroFinish();
   }
 
   function heroSetPlayingUI(playing){
     $("heroStart").disabled=playing ||
-      (hero.mode==="file" && !hero.fileUrl);
+      (hero.mode==="file" && !hero.fileBuffer);
     $("heroStart").textContent=playing ? "♪ Sedang main…" : "▶ Mulai main";
     $("heroSong").disabled=playing;
     Array.prototype.forEach.call(
@@ -14679,19 +15571,30 @@ three/build/three.module.js:
     $("heroPauseBtn").hidden=!playing;
     $("heroRestartBtn").hidden=!playing;
     $("heroStopBtn").hidden=!playing;
+    heroRenderLibrary();
     heroFileUiRefresh();
   }
 
   function heroStart(){
     ensureAudio(); if(!actx) return;
     if(actx.resume) actx.resume();
-    if(hero.mode==="file" && !hero.fileUrl){
-      elLive.textContent="Pilih file lagu dari perangkatmu dulu.";
-      $("heroFileInput").focus();
+    if(hero.mode==="file" && !hero.fileBuffer){
+      if(hero.fileId){
+        elLive.textContent="Memuat file terpilih dari perpustakaan…";
+        heroEnsureDecoded().then(function(ok){
+          if(ok && hero.state!=="playing") heroStart();
+        });
+      } else {
+        elLive.textContent="Pilih file dari perpustakaan, atau tambah file lagu dari perangkatmu dulu.";
+        $("heroFileInput").focus();
+      }
       return;
     }
     stopPattern();
     heroStopPreview();
+    heroStopFileSource();
+    hero.pausedSongTime=null;
+    hero.pausedBufferPos=null;
     heroStopLeadVoices();
     heroStopStringVoices();
     hero.prewarmToken++;
@@ -14732,34 +15635,21 @@ three/build/three.module.js:
     var approach=HERO_DIFF[hero.diff].approach;
     var countIn=Math.max(4*60/hero.bpm, approach+0.35);
     if(hero.mode==="file"){
+      /* Jangkar jam audio: playbackStartTime = saat posisi file
+         0 berbunyi. Chart t=0 menyentuh garis pukul tepat
+         countIn detik dari sekarang, setelah offset lagu +
+         offset global diperhitungkan. Sumber buffer dijadwalkan
+         persis di jam AudioContext (tanpa setTimeout): bila
+         titik awal chart dekat awal file, sumbernya mulai nanti
+         selama hitung mundur. */
       heroEnsureFileGraph();
-      var audio=heroFileAudio();
-      if(hero.fileWait){ clearTimeout(hero.fileWait.timer); hero.fileWait=null; }
-      hero.fileFrozenSong=null;
-      audio.pause();
-      var offsetSec=hero.offsetMs/1000;
-      var startPos=offsetSec-countIn;
-      if(startPos>=0){
-        /* Ada ruang sebelum titik awal chart di file: putar dari sana. */
-        try{ audio.currentTime=startPos; }catch(e){}
-        var pr=audio.play(); if(pr && pr.catch) pr.catch(function(){});
-      } else {
-        /* Titik awal chart dekat awal file: diam dulu selama
-           hitung mundur, baru file jalan dari 0. */
-        try{ audio.currentTime=0; }catch(e){}
-        hero.fileWait={ctxStart:actx.currentTime, songStart:-countIn,
-          timer:setTimeout(function(){
-            hero.fileWait=null;
-            if(hero.state==="playing" && !hero.paused){
-              var p2=heroFileAudio().play();
-              if(p2 && p2.catch) p2.catch(function(){});
-            }
-          }, Math.max(0,(countIn-offsetSec)*1000))};
-      }
-      hero.startAt=actx.currentTime+countIn;
+      var t0=actx.currentTime+0.06;
+      hero.playbackStartTime=t0+countIn
+        -hero.songOffsetMs/1000-hero.globalOffsetMs/1000;
+      heroStartFileSource(t0, t0-hero.playbackStartTime);
     } else {
-      heroFileAudio().pause();
-      hero.startAt=actx.currentTime+countIn;
+      heroStopFileSource();
+      hero.playbackStartTime=actx.currentTime+countIn;
     }
     elLive.textContent="Senara Hero: "+song.artist+" — "+song.title+
       ", part "+(hero.part==="melodi"?"Melodi":"Ritme/Chord")+
@@ -14776,6 +15666,9 @@ three/build/three.module.js:
 
   function heroPause(){
     if(hero.state!=="playing" || hero.paused || !actx) return;
+    hero.pausedSongTime=heroSongTime();
+    hero.pausedBufferPos=hero.mode==="file"
+      ? actx.currentTime-hero.playbackStartTime : null;
     hero.paused=true;
     /* Loop gambar berhenti total selama jeda (dulu canvas
        tetap digambar 60x/detik di belakang overlay). */
@@ -14786,13 +15679,9 @@ three/build/three.module.js:
        dibekukan di bawah. */
     if(hero.mode==="file") heroStopLeadVoices();
     if(hero.mode==="file"){
-      /* File user ikut berhenti; jam chart-nya posisi file itu. */
-      if(hero.fileWait){
-        hero.fileFrozenSong=heroSongTime();
-        clearTimeout(hero.fileWait.timer);
-        hero.fileWait=null;
-      }
-      heroFileAudio().pause();
+      /* Sumber buffer berhenti; posisi file + waktu chart
+         dibekukan di atas, lanjut nanti dari titik yang sama. */
+      heroStopFileSource();
     } else if(actx.suspend) actx.suspend();
     $("heroPauseOverlay").hidden=false;
     $("heroPauseBtn").textContent="▶ Lanjut";
@@ -14802,29 +15691,18 @@ three/build/three.module.js:
     hero.paused=false;
     if(actx && actx.resume) actx.resume();
     if(hero.mode==="file"){
+      /* Jangkar jam audio digeser supaya posisi file persis
+         menyambung titik jeda (termasuk bila jeda saat hitung
+         mundur, posisi file masih negatif). */
       heroEnsureFileGraph();
-      var audio=heroFileAudio();
-      if(hero.fileFrozenSong!==null){
-        var frozen=hero.fileFrozenSong;
-        hero.fileFrozenSong=null;
-        var target=frozen+hero.offsetMs/1000;
-        if(target>=0){
-          try{ audio.currentTime=target; }catch(e){}
-          var pr=audio.play(); if(pr && pr.catch) pr.catch(function(){});
-        } else {
-          hero.fileWait={ctxStart:actx.currentTime, songStart:frozen,
-            timer:setTimeout(function(){
-              hero.fileWait=null;
-              if(hero.state==="playing" && !hero.paused){
-                var p2=heroFileAudio().play();
-                if(p2 && p2.catch) p2.catch(function(){});
-              }
-            }, Math.max(0,-target*1000))};
-        }
-      } else {
-        var pr2=audio.play(); if(pr2 && pr2.catch) pr2.catch(function(){});
-      }
+      var resumePos=hero.pausedBufferPos!==null
+        ? hero.pausedBufferPos : hero.songOffsetMs/1000;
+      var rt0=actx.currentTime+0.05;
+      hero.playbackStartTime=rt0-resumePos;
+      heroStartFileSource(rt0,resumePos);
     }
+    hero.pausedSongTime=null;
+    hero.pausedBufferPos=null;
     $("heroPauseOverlay").hidden=true;
     $("heroPauseBtn").textContent="❚❚ Jeda";
     /* Ekor yang sedang ditahan tidak dihukum karena jeda:
@@ -14854,9 +15732,10 @@ three/build/three.module.js:
     heroStopLeadVoices();
     heroStopStringVoices();
     heroResetLanes();
-    if(hero.fileWait){ clearTimeout(hero.fileWait.timer); hero.fileWait=null; }
-    hero.fileFrozenSong=null;
-    heroFileAudio().pause();
+    heroStopFileSource();
+    hero.pausedSongTime=null;
+    hero.pausedBufferPos=null;
+    heroWavePlayhead(hero.previewPos);
     heroResetHud();
     cancelAnimationFrame(hero.raf);
     if(actx && actx.resume) actx.resume();
@@ -14877,9 +15756,10 @@ three/build/three.module.js:
     heroStopLeadVoices();
     heroStopStringVoices();
     heroResetLanes();
-    if(hero.fileWait){ clearTimeout(hero.fileWait.timer); hero.fileWait=null; }
-    hero.fileFrozenSong=null;
-    heroFileAudio().pause();
+    heroStopFileSource();
+    hero.pausedSongTime=null;
+    hero.pausedBufferPos=null;
+    heroWavePlayhead(hero.previewPos);
     cancelAnimationFrame(hero.raf);
     $("heroCount").hidden=true;
     heroSetPlayingUI(false);
@@ -14936,7 +15816,7 @@ three/build/three.module.js:
       selectSong(parseInt(this.value,10)||0, false, false);
       hero.songIdx=parseInt(this.value,10)||0;
       heroApplySongOffset();
-      heroLoadSavedFile();
+      heroLoadSavedFile(hero.mode==="file");
       if(hero.state!=="playing"){ hero.state="idle"; $("heroResults").hidden=true; heroResetHud(); heroDraw(-99); }
       heroRefreshInfo();
     });
@@ -15001,97 +15881,176 @@ three/build/three.module.js:
             });
           $("heroFilePanel").hidden=hero.mode!=="file";
           if(hero.mode!=="file") heroStopPreview();
-          else heroLoadSavedFile();
+          else {
+            heroLoadLibrary();
+            heroLoadSavedFile(true);
+            heroEnsureDecoded();
+            heroWaveDraw();
+          }
           heroFileUiRefresh();
         });
       });
-    /* File lagu user: diputar lokal, lalu disimpan di IndexedDB
-       perangkat ini per lagu (tidak diunggah, tidak ditanam di web) */
+    /* Tambah file ke perpustakaan persisten perangkat ini:
+       Blob asli + metadata {id,title,bpm,songOffsetMs,createdAt}
+       di IndexedDB, tidak diunggah, tidak ditanam di web. */
     $("heroFileInput").addEventListener("change", function(){
       var file=this.files && this.files[0];
       if(!file) return;
       var song=SONGS[hero.songIdx];
-      hero.fileLoadToken++;
-      heroSetFileBlob(file, file.name, false);
-      /* Lagu terselaraskan: preset offset terpasang otomatis,
-         kecuali user sudah menggesernya manual di sesi ini. */
-      if(hero.offsets[song.id]===undefined) heroApplySongOffset();
+      var existing=null;
+      hero.library.forEach(function(item){
+        if(item.catalogSongId===song.id && item.name===file.name &&
+           item.size===file.size) existing=item;
+      });
+      if(existing){
+        elLive.textContent="File itu sudah ada di perpustakaan, "+
+          "langsung dipilihkan dengan kalibrasi tersimpannya.";
+        heroSelectLibraryItem(existing.id);
+        this.value="";
+        return;
+      }
+      var firstSave=hero.libraryLoaded && hero.library.length===0;
+      var rec={
+        id:"lib-"+Date.now().toString(36)+"-"+
+          Math.random().toString(36).slice(2,8),
+        title:file.name.replace(/\.[^.]+$/,""),
+        name:file.name, catalogSongId:song.id,
+        audioBlob:file, guitarBlob:null, beatmap:null,
+        bpm:heroCatalogBpm(song),
+        songOffsetMs:heroDefaultOffset(song),
+        createdAt:Date.now(), size:file.size||0, type:file.type||""
+      };
+      heroApplyFileRecord(rec,true);
+      hero.fileSaved=false;
+      heroFileNameUi(" · menyimpan ke perpustakaan…");
       elLive.textContent="File lagu dipilih: "+file.name+
-        ". Menyimpan di perangkat ini…";
+        ". Menyimpan ke perpustakaan perangkat ini…";
       heroIdbOp("readwrite", function(store){
-        return store.put({name:file.name, type:file.type,
-          blob:file, savedAt:Date.now()}, song.id);
+        return store.put(rec);
       }).then(function(){
-        if(hero.fileSongId!==song.id) return;
-        hero.fileSaved=true;
-        if(hero.fileDur) heroFileNameUi();
-        elLive.textContent="File lagu tersimpan di perangkat ini untuk "+
-          song.title+". Kunjungan berikutnya otomatis termuat; "+
+        if(firstSave) heroRequestPersist();
+        hero.library.unshift(heroLibMeta(rec));
+        hero.libraryLoaded=true;
+        if(hero.fileId===rec.id){
+          hero.fileSaved=true;
+          if(hero.fileDur) heroFileNameUi();
+        }
+        heroRenderLibrary();
+        elLive.textContent="“"+rec.title+"” tersimpan di "+
+          "perpustakaan perangkat ini untuk "+song.title+
+          ". Kunjungan berikutnya tinggal pilih dari daftar; "+
           "file tidak diunggah ke server.";
       }).catch(function(){
         elLive.textContent="File lagu dipilih: "+file.name+
           ". Browser tidak bisa menyimpannya di perangkat ini, "+
           "jadi file hanya dipakai selama halaman ini terbuka.";
       });
-    });
-    heroFileAudio().addEventListener("loadedmetadata", function(){
-      hero.fileDur=this.duration||0;
-      if(hero.fileUrl) heroFileNameUi();
-    });
-    heroFileAudio().addEventListener("ended", function(){
-      if(hero.previewing) heroStopPreview();
+      this.value="";
     });
     $("heroFileRemove").addEventListener("click", function(){
-      var song=SONGS[hero.songIdx];
-      hero.fileLoadToken++;
-      heroClearFile();
-      heroIdbOp("readwrite", function(store){
-        return store.delete(song.id);
-      }).then(function(){
-        elLive.textContent="File tersimpan untuk "+song.title+
-          " dihapus dari perangkat ini.";
-      }).catch(function(){
-        elLive.textContent="File dilepas dari Senara.";
-      });
+      if(hero.fileId) heroDeleteLibraryItem(hero.fileId);
     });
     $("heroPreviewBtn").addEventListener("click", function(){
-      if(!hero.fileUrl || hero.state==="playing") return;
-      heroEnsureFileGraph();
-      var audio=heroFileAudio();
-      if(hero.previewing && !audio.paused){ heroStopPreview(); return; }
-      if(audio.ended) { try{ audio.currentTime=0; }catch(e){} }
-      hero.previewing=true;
-      this.textContent="❚❚ Jeda pratinjau";
-      var pr=audio.play();
-      if(pr && pr.catch) pr.catch(function(){ heroStopPreview(); });
+      if(!hero.fileId || hero.state==="playing") return;
+      if(hero.previewing){ heroStopPreview(); return; }
+      heroEnsureDecoded().then(function(ok){
+        if(!ok || hero.state==="playing") return;
+        heroStartPreview(hero.previewPos>=hero.fileDur-0.1
+          ? 0 : hero.previewPos);
+      });
     });
     $("heroPreviewStartBtn").addEventListener("click", function(){
-      if(!hero.fileUrl || hero.state==="playing") return;
-      heroEnsureFileGraph();
-      var audio=heroFileAudio();
-      try{ audio.currentTime=Math.max(0,hero.offsetMs/1000-2); }catch(e){}
-      hero.previewing=true;
-      $("heroPreviewBtn").textContent="❚❚ Jeda pratinjau";
-      var pr=audio.play();
-      if(pr && pr.catch) pr.catch(function(){ heroStopPreview(); });
-      elLive.textContent="Memutar dari 2 detik sebelum titik awal chart.";
+      if(!hero.fileId || hero.state==="playing") return;
+      heroEnsureDecoded().then(function(ok){
+        if(!ok || hero.state==="playing") return;
+        heroStartPreview(Math.max(0,hero.songOffsetMs/1000-2));
+        elLive.textContent="Memutar dari 2 detik sebelum titik awal chart.";
+      });
+    });
+    /* Ketuk gelombang: pindah posisi pratinjau. */
+    $("heroWaveCanvas").addEventListener("click", function(e){
+      if(!hero.fileDur || hero.state==="playing") return;
+      var r=this.getBoundingClientRect();
+      if(!r.width) return;
+      var pos=Math.max(0,Math.min(hero.fileDur,
+        (e.clientX-r.left)/r.width*hero.fileDur));
+      if(hero.previewing) heroStartPreview(pos);
+      else { hero.previewPos=pos; heroWavePlayhead(pos); }
     });
     $("heroTapBtn").addEventListener("click", heroTapCalibrate);
     $("heroSyncTap").addEventListener("click", heroTapCalibrate);
-    $("heroSyncMinus").addEventListener("click", function(){ heroSetOffset(hero.offsetMs-100,true); });
-    $("heroSyncPlus").addEventListener("click", function(){ heroSetOffset(hero.offsetMs+100,true); });
+    $("heroSyncMinus").addEventListener("click", function(){
+      heroSetSongOffset(hero.songOffsetMs-100,true);
+    });
+    $("heroSyncPlus").addEventListener("click", function(){
+      heroSetSongOffset(hero.songOffsetMs+100,true);
+    });
     $("heroOffsetRange").addEventListener("input", function(){
-      heroSetOffset(parseInt(this.value,10)||0,false);
+      heroSetSongOffset(parseInt(this.value,10)||0,false);
     });
     Array.prototype.forEach.call(
       document.querySelectorAll(".hero-offset-delta"), function(btn){
         btn.addEventListener("click", function(){
-          heroSetOffset(hero.offsetMs+(parseInt(btn.dataset.delta,10)||0),true);
+          heroSetSongOffset(hero.songOffsetMs+
+            (parseInt(btn.dataset.delta,10)||0),true);
         });
       });
     $("heroOffsetReset").addEventListener("click", function(){
-      heroSetOffset(heroDefaultOffset(SONGS[hero.songIdx]),true);
+      heroSetSongOffset(heroDefaultOffset(SONGS[hero.songIdx]),true);
     });
+    /* BPM Calibration Tool: tap tempo, nudge halus, 0,5x/2x,
+       deteksi otomatis perkiraan, klik metronom live. Semua
+       perubahan auto-save ke record lagu di IndexedDB. */
+    $("heroTapTempoBtn").addEventListener("click", heroTapTempo);
+    document.addEventListener("keydown", function(e){
+      if(hero.mode!=="file" || !hero.fileId || e.repeat) return;
+      if(e.target && (e.target.tagName==="INPUT"||
+                      e.target.tagName==="TEXTAREA"||
+                      e.target.tagName==="SELECT")) return;
+      if((e.key||"").toLowerCase()==="t") heroTapTempo();
+    });
+    Array.prototype.forEach.call(
+      document.querySelectorAll(".hero-bpm-delta"), function(btn){
+        btn.addEventListener("click", function(){
+          heroSetFileBpm((hero.fileBpm||heroCatalogBpm(SONGS[hero.songIdx]))+
+            (parseFloat(btn.dataset.bpmDelta)||0),true);
+        });
+      });
+    $("heroBpmHalf").addEventListener("click", function(){
+      heroSetFileBpm((hero.fileBpm||heroCatalogBpm(SONGS[hero.songIdx]))/2,true);
+    });
+    $("heroBpmDouble").addEventListener("click", function(){
+      heroSetFileBpm((hero.fileBpm||heroCatalogBpm(SONGS[hero.songIdx]))*2,true);
+    });
+    $("heroBpmAuto").addEventListener("click", heroAutoDetectBpm);
+    $("heroBpmReset").addEventListener("click", function(){
+      heroSetFileBpm(heroCatalogBpm(SONGS[hero.songIdx]),true);
+    });
+    $("heroClickToggle").addEventListener("click", function(){
+      hero.clickOn=!hero.clickOn;
+      heroResetClick();
+      this.setAttribute("aria-pressed",hero.clickOn?"true":"false");
+      this.textContent="Klik metronom: "+(hero.clickOn?"nyala":"mati");
+      elLive.textContent=hero.clickOn
+        ? "Klik metronom nyala: kliknya harus menempel di ketukan lagu sampai akhir."
+        : "Klik metronom mati.";
+    });
+    /* Kalibrasi global perangkat (localStorage). */
+    $("heroGlobalRange").addEventListener("input", function(){
+      heroSetGlobalOffset(parseInt(this.value,10)||0,false);
+    });
+    Array.prototype.forEach.call(
+      document.querySelectorAll(".hero-global-delta"), function(btn){
+        btn.addEventListener("click", function(){
+          heroSetGlobalOffset(hero.globalOffsetMs+
+            (parseInt(btn.dataset.globalDelta,10)||0),true);
+        });
+      });
+    $("heroGlobalReset").addEventListener("click", function(){
+      heroSetGlobalOffset(0,true);
+    });
+    $("heroGlobalCalStart").addEventListener("click", heroGlobalCalStart);
+    $("heroGlobalCalTap").addEventListener("click", heroGlobalCalTap);
     $("heroStart").addEventListener("click", heroStart);
     $("heroAgain").addEventListener("click", heroStart);
     $("heroRestartBtn").addEventListener("click", function(){
@@ -15204,7 +16163,9 @@ three/build/three.module.js:
       new ResizeObserver(heroResize).observe($("heroStage"));
     }
     window.addEventListener("resize", heroResize);
+    heroLoadGlobalOffset();
     heroApplySongOffset();
+    heroLoadLibrary();
     heroLoadSavedFile();
     heroRefreshInfo();
     heroResize();
@@ -16284,6 +17245,7 @@ three/build/three.module.js:
       if(currentView==="hero"){
         heroPause();
         heroStopPreview();
+        if(hero.globalCal) heroGlobalCalStop();
       }
       if(currentView==="gitar") stopPattern();
       currentView=view;
@@ -16329,7 +17291,18 @@ three/build/three.module.js:
     });
     /* Arena game & gitar 3D tadinya tersembunyi (ukuran 0):
        ukur ulang supaya langsung tampil benar. */
-    if(view==="hero") heroResize();
+    if(view==="hero"){
+      heroResize();
+      /* Perpustakaan file lagu tampil segar tiap Hero dibuka;
+         audio file terpilih baru di-decode saat panel file
+         memang dipakai. */
+      heroLoadLibrary();
+      if(hero.mode==="file"){
+        heroLoadSavedFile(true);
+        heroEnsureDecoded();
+        heroWaveDraw();
+      }
+    }
     if(view==="gitar"){
       /* Gitar 3D dibangun malas: hanya saat mode Main Gitar
          pertama dibuka. Pengguna yang langsung main Hero
