@@ -8,6 +8,6 @@ Live: https://diqzhk.github.io/senara/
 
 ## Lisensi
 
-Copyright (c) 2026 Nursidiq Muzahidin Taufiq. All rights reserved.
-Lihat file LICENSE. Kode tidak boleh disalin, diubah, didistribusikan,
-atau dipakai untuk tujuan komersial tanpa izin tertulis.
+Kode Senara dirilis di bawah lisensi MIT. Lihat file LICENSE.
+Judul lagu, nama artis, lirik, dan progresi chord milik pemiliknya masing-masing
+dan dirujuk untuk tujuan edukasi saja.
